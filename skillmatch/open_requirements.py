@@ -56,13 +56,17 @@ _NOT_A_SKILL = re.compile(
     r"^(?:un|une|le|la|les|ce|cette|des|de|du|notre|vous|vos|nous|profil|candidature|disponibilite|"
     r"poste|stage|alternance|emploi|experience|connaissances?|competences?|formation|conditions?|"
     r"equipe|cdi|cdd|interim|contrat|salaire|remuneration|localisation|mobilite|teletravail|"
-    r"horaires?|avantages?|entreprise|prise|minimum|requis|exige|souhaite|sens)\b"
+    r"horaires?|avantages?|entreprise|prise|minimum|requis|exige|souhaite|sens|notamment|"
+    r"freelance|ville|pays|societe|reference|secteur d'activite|date|non definie?|"
+    r"professionnelle?(?: de)?$|confirmee?(?: de)?$|bon(?:ne)?s?$|obligatoires?$)\b"
 )
 _UNCONFIRMED = re.compile(
     r"\b(?:sans|aucun|aucune|jamais|pas de|pas d'|ne (?:connais|maitrise|pratique) pas|n'ai pas|"
     r"a apprendre|a developper|a venir|decouverte|debutant|initiation|notions?|en cours|"
     r"j'apprends|je prepare|je vise|je souhaite|je prevois|je compte|j'envisage|objectif|formation prevue|"
-    r"je (?:re)?cherche|a la recherche|je voudrais|j'aimerais|interet pour|environnement de l'equipe)\b"
+    r"je (?:re)?cherche|a la recherche|je voudrais|j'aimerais|interet pour|environnement de l'equipe|"
+    r"je veux|je vais|je souhaiterais|j'espere|sans avoir|a acquerir|a approfondir|a maitriser|"
+    r"(?:prerequis|exigences) (?:du poste|de l'offre))\b"
 )
 _OTHER_ACTOR = re.compile(
     r"\b(?:un(?:e)? autre (?:equipe|personne|service)|(?:mes|nos|des|les) (?:collegues|clients|prestataires|formateurs|fournisseurs|partenaires)|"
@@ -119,7 +123,10 @@ _SCOPE_BREAK = re.compile(
     r"[;!?]|\.(?=\s|$)|,\s+(?=(?:mais|je|j'ai|le|la|les|un|une|mon|ma|mes|notre|nos)\b)"
     r"|\b(?:mais|tandis que|alors que)\b"
 )
-_LEARNING_HEADING = re.compile(r"^(?:a apprendre|objectifs? d'apprentissage|competences? a developper|apprentissages?|formations? en cours)\s*:?")
+_LEARNING_HEADING = re.compile(
+    r"^(?:a apprendre|objectifs?(?: d'apprentissage| professionnels?)?|souhaits?|competences? a (?:developper|acquerir)|"
+    r"apprentissages?|formations? en cours|poste (?:recherche|vise))\s*(?::|$)"
+)
 _CV_HEADING = re.compile(r'^(?:experiences?|projets?|competences?|langues?|formations?|certifications?)(?: [a-z]+){0,2}\s*:')
 _CREDENTIAL = re.compile(r'\b(?:certification|certifie|certificat|habilitation|attestation|diplome|obtenu|titulaire)e?s?\b')
 _TECHNICAL = re.compile(r'[a-z][A-Z]|[A-Z]{2,}|\d|[+#./-](?=\w)|\b\w*\d')
@@ -161,7 +168,8 @@ def _find_cv(term, cv, credential, qualifier, experience):
     for line in cv.splitlines():
         folded = _fold(line)
         inline = _INLINE_CV_SKILLS.match(folded)
-        if _LEARNING_HEADING.search(folded):
+        goal = _LEARNING_HEADING.match(folded)
+        if goal:
             learning, certified, skills_list = True, False, False
         elif _SKILLS_HEADING.fullmatch(folded) or inline:
             learning, skills_list = False, True
@@ -216,6 +224,8 @@ def _find_cv(term, cv, credential, qualifier, experience):
             if reason is None:
                 return 'matched', evidence, 'Le terme de l’offre apparaît explicitement dans le CV.'
             fallback = ('uncertain', evidence, reason)
+        if goal and folded[goal.end():].strip():
+            learning = False
         if inline:
             # Une liste introduite et renseignée sur la même ligne ne couvre pas le récit suivant.
             skills_list = certified = False
@@ -223,6 +233,10 @@ def _find_cv(term, cv, credential, qualifier, experience):
 
 
 def _candidate(part):
+    # Une parenthèse ouverte par un exemple ou une liste d'outils ne peut
+    # constituer, avec son seul premier élément, une compétence autonome.
+    if part.count('(') > part.count(')'):
+        return None
     raw = part.strip(' \t:-–—()')
     folded = _fold(raw)
     qualifier = _QUALIFIER.search(folded)

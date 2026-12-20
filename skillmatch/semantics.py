@@ -14,6 +14,9 @@ def _action_object(action: str, target: str) -> str:
 
 
 _CONCEPTS = {
+    "organisation": (
+        r"\borganisation(?=(?:,| et) (?:rigueur|discretion|autonomie|polyvalence|reactivite)\b)",
+    ),
     "gestion_budget": (
         _action_object(r"preparation|prepar(?:er|ees?|es?|ent|ons|ais|ait)|elaboration|elabor(?:er|ees?|es?|ent|ons|ais|ait)|"
                        r"suivi|suivre|suiv(?:i|is|ait|aient|ons)|control(?:er|ees?|es?|ent)|"
@@ -25,16 +28,51 @@ _CONCEPTS = {
     "rapprochement_bancaire": (
         _action_object(r"rapproch(?:er|e|ais|ons|ions)", r"ecritures?\s+(?:avec|des)\s+(?:les\s+)?releves?\s+bancaires?"),
     ),
+    "facturation": (
+        _action_object(r"(?:ger|trait|control|verifi|edit|enregistr)(?:er|e|es|ait|ais|ons|ent)|"
+                       r"etablir|etabli|emettre|emis|saisi|saisir", r"factures?"),
+        r"\bfactures? (?:clients?|fournisseurs?)(?: et (?:clients?|fournisseurs?))?\b",
+    ),
+    "suivi_reglements": (
+        _action_object(r"suivi|suivre|suiv(?:ais|ait|ons|aient)|control(?:er|e|ais|ait)|pointer|pointe",
+                       r"(?:encaissements?|paiements?|reglements?)(?! (?:interieurs?|internes?|sportifs?|de securite))"),
+    ),
+    "cloture_comptable": (
+        _action_object(r"clotur(?:er|e|ais|ait|ons)", r"(?:comptes|exercice comptable)"),
+    ),
+    "archivage_comptable": (
+        _action_object(r"(?:archiv|class)(?:er|e|ais|ait|ons|ent)", r"(?:pieces|documents|justificatifs) comptables"),
+    ),
+    "controle_justificatifs": (
+        _action_object(r"(?:verifi|control)(?:er|e|ais|ait|ons|ent)", r"(?:pieces )?justificati(?:fs?|ves?)"),
+    ),
     "service_client": (
         r"\brelations?\s+(?:avec\s+(?:la\s+|les\s+)?)?(?:clientele|clients?)\b",
         _action_object(r"traitement|trait(?:er|ees?|es?|ent|ais|ons)|reponses?|repond(?:re|u|s|ent|ais|ons)|resolution|prise\s+en\s+charge",
                        r"(?:demandes?|reclamations?|requetes?)\s+(?:des\s+|de\s+la\s+)?(?:clients?|clientele)"),
     ),
     "gestion_stocks": (
-        _action_object(r"control(?:er|ees?|es?|ent)|controle|inventori(?:er|ees?|es?|ent)|inventaire|suivi|suivre",
+        _action_object(r"control(?:er|ees?|es?|ent)|controle|inventori(?:er|ees?|es?|ent)|inventaires?|suivi|suivre|"
+                       r"ger(?:er|e|ais|ait|ons|ent)",
                        r"(?:niveaux?\s+de\s+)?stocks?"),
     ),
+    "operations_entrepot": (
+        r"\breception(?: des? (?:marchandises|colis))?,? (?:le )?stockage,? "
+        r"(?:(?:la )?preparation (?:de commandes )?)?et (?:l')?expedition\b",
+        r"\breception (?:des? marchandises |des? colis )?(?:et |a l')expedition\b",
+        _action_object(r"(?:pilot|ger|supervis|coordonn)(?:er|e|ais|ait|ons|ent)", r"entrepots?"),
+    ),
+    "gestion_transport": (
+        _action_object(r"(?:organis|planifi|ger|coordonn)(?:er|e|ais|ait|ons|ent)", r"transports?\b(?! (?:en commun|scolaire))"),
+    ),
+    "negociation": (
+        _action_object(r"negoci(?:er|e|ais|ait|ons|ent)", r"(?:transporteurs?|fournisseurs?|prestataires?|tarifs?|contrats?)"),
+    ),
+    "leadership": (
+        _action_object(r"(?:encadr|dirig|supervis|manag)(?:er|e|ais|ait|ons|ent)", r"equipes?"),
+    ),
     "gestion_projet": (
+        r"\bsuivi des projets (?:informatiques|techniques|industriels)\b",
         _action_object(r"(?:coordin|pilot|planifi|organis)(?:er|ees?|es?|ent|ais|ons)|planification",
                        r"(?:jalons?\s+(?:de|du|des)\s+(?:nos\s+|[dl]')?)?projets?"),
     ),
@@ -75,7 +113,18 @@ _CONCEPTS = {
         r"(?:isolement|en isolation)\b",
     ),
     "community_management": (
-        _action_object(r"anim(?:er|e|ais|ons)|ger(?:er|e|ais|ons)", r"reseaux sociaux"),
+        _action_object(r"(?:anim|ger)(?:er|e|ais|ait|ons|ent|aient)", r"reseaux sociaux"),
+        r"\b(?:maitrise|gestion et (?:le )?developpement) des (?:differents )?reseaux sociaux\b",
+    ),
+    "publicite_en_ligne": (
+        r"\bcampagnes?(?= (?:google|meta|facebook) ads\b)",
+    ),
+    "creation_visuels": (
+        _action_object(r"cre(?:er|e|ais|ait|ons|ent)|concu|concevoir|concev(?:ais|ait|ons)|"
+                       r"realis(?:er|e|ais|ait|ons)", r"visuels"),
+    ),
+    "redaction_publicitaire": (
+        _action_object(r"redig(?:er|e|eais|eait|eons)|ecrit|ecrire", r"(?:textes?|annonces?|messages?) publicitaires?"),
     ),
     "redaction_web": (
         _action_object(r"redig(?:er|e|eais|eons)|ecriv(?:ais|ons)|ecrire|ecrit", r"(?:contenus?|articles?)\s+"
@@ -94,6 +143,7 @@ _MODEL_PAIR = re.compile(
     r"\bmodeles? (?:descriptifs? (?:et|ou) (?P<predictif>predictifs?)|"
     r"predictifs? (?:et|ou) (?P<descriptif>descriptifs?))\b"
 )
+_TEST_PAIR = re.compile(r"\btests? unitaires? et (d'integration)\b")
 
 
 def concept_spans(folded: str):
@@ -106,6 +156,8 @@ def concept_spans(folded: str):
     for match in _MODEL_PAIR.finditer(folded):
         adjective = match.lastgroup
         yield match.start(adjective), match.end(adjective), f"modeles_{adjective}s"
+    for match in _TEST_PAIR.finditer(folded):
+        yield match.start(1), match.end(1), "tests_integration"
 
 
 def _deletions(word: str):

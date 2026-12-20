@@ -1,10 +1,10 @@
-# SkillMatch IA 6.2.1
+# SkillMatch IA 6.3.0
 
 **Recherchez des annonces publiées, puis comparez-les à votre CV.**
 
 SkillMatch IA interroge en ligne un fournisseur d’annonces et analyse le CV sur l’ordinateur du candidat. Les annonces comportent leur source et un lien lorsque le fournisseur en fournit un. Le bilan s’appuie sur les exigences de la description et les extraits du CV.
 
-La version 6.2.1 distingue mieux la pratique personnelle des projets futurs, des observations et des tâches réalisées par des tiers. Elle reconnaît notamment Ab Initio, les modèles descriptifs et prédictifs, le traitement, la gouvernance, la qualité et la traçabilité des données. Elle conserve les demandes de tarif journalier hors du score. Les suggestions de MiniLM aident à relire le CV et ne donnent aucun point.
+La version 6.3 étend la reconnaissance des compétences en comptabilité, logistique, marketing digital et développement Java. Elle distingue mieux les diplômes obtenus des formations en projet, et les missions personnelles des tâches réalisées par des tiers. Les suggestions de MiniLM aident à relire le CV et ne donnent aucun point.
 
 ## Démarrer
 
@@ -50,6 +50,8 @@ Si le bilan indique qu’aucune exigence n’a été reconnue, consultez la fich
 Une exigence obligatoire pèse **3**, une exigence de priorité standard **2**, un atout **1**. Les exigences confirmées dans le texte du CV apportent leur poids entier. Les autres exigences conservées apportent zéro point. Le score affiche le rapport, en pourcentage arrondi, entre les points obtenus et la somme des poids retenus. Il est indisponible quand cette somme est nulle. Il mesure la **couverture documentaire** et sert à préparer la candidature.
 
 Une alternative explicite telle que « Python ou R » forme une seule exigence. Une option retrouvée suffit à couvrir le groupe. Les extraits et les niveaux de chaque option restent consultables. Les formulations qui mélangent plusieurs conditions ou qui utilisent une barre oblique méritent une relecture de l’offre.
+
+Les niveaux de diplôme alternatifs, comme « Bac+2 ou Bac+3 », comptent une seule fois. Un intervalle « Bac+3 à Bac+5 » inclut Bac+4. La spécialité du diplôme reste à vérifier dans le CV. Une durée associée à une compétence est contrôlée sur cette compétence. Pour une durée professionnelle isolée, le moteur cherche une activité de l’offre accompagnée de sa durée, sans additionner les périodes. La ville, le salaire et les instructions de candidature sont écartés quand leurs rubriques sont reconnues.
 
 Les formulations « modèles descriptifs et prédictifs » et « analyse et traitement des données » expriment chacune deux exigences. À l’inverse, « traitement des données (Data Processing) » n’en exprime qu’une. Le total des points possibles peut donc changer avec la reconnaissance des exigences. Pour un poste qui demande une expérience confirmée, un simple intitulé ou une première mission courte reste à vérifier.
 
