@@ -1,0 +1,276 @@
+{
+  "version": "challenge-fr-1.0",
+  "description": "Paires CV–offre fictives en français et annotations rédigées par un agent d’évaluation avant l’examen du moteur amélioré. Corpus de difficulté ciblée, sans données de candidats.",
+  "cases": [
+    {
+      "id": "CH01",
+      "domain": "Développement logiciel",
+      "scenario": "Durée en mois, environnement observé, compétence effectivement pratiquée.",
+      "cv": "Pendant 18 mois, j’ai développé en Python des outils de saisie dans un laboratoire.\nL’équipe d’exploitation utilisait Docker, que je n’ai pas manipulé.\nJ’ai versionné les modifications de mes scripts avec Git.",
+      "offer": "Prérequis\nDeux ans d’expérience en Python sont exigés.\nPratique de Docker exigée.\nAtout : Git.",
+      "cv_skills": ["python", "docker", "git"],
+      "requirements": {"python": ["required", "uncertain"], "docker": ["required", "uncertain"], "git": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH02",
+      "domain": "Systèmes et cybersécurité",
+      "scenario": "Coordination dans une négation suivie d’une pratique affirmative.",
+      "cv": "Je n’ai jamais administré Kubernetes ni Linux, mais j’ai construit et publié plusieurs images Docker pour le cours de systèmes.\nUn binôme a déployé les images.",
+      "offer": "Compétences requises : Docker et Linux.\nSouhaité : Kubernetes.",
+      "cv_skills": ["kubernetes", "linux", "docker"],
+      "requirements": {"docker": ["required", "matched"], "linux": ["required", "uncertain"], "kubernetes": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "CH03",
+      "domain": "Données et BI",
+      "scenario": "Une énumération affirmative introduite par « non seulement ».",
+      "cv": "Non seulement j’utilise Excel pour suivre les mesures, mais je maintiens aussi deux rapports Power BI.\nLes indicateurs et leurs filtres ont été validés avec les équipes métier.",
+      "offer": "Prérequis\nExcel et Power BI.\nCompétences souhaitées : Tableau Desktop.",
+      "cv_skills": ["excel", "power_bi"],
+      "requirements": {"excel": ["required", "matched"], "power_bi": ["required", "matched"], "tableau": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH04",
+      "domain": "Finance et comptabilité",
+      "scenario": "Reformulation d’une action budgétaire à partir de preuves concrètes.",
+      "cv": "Je préparais chaque trimestre le budget des trois antennes, puis j’actualisais leurs prévisions de dépenses.\nJe rapprochais les écritures avec les relevés bancaires.",
+      "offer": "Missions : assurer le suivi budgétaire des antennes et le rapprochement bancaire.\nPrérequis : Microsoft Excel.",
+      "cv_skills": ["gestion_budget", "rapprochement_bancaire"],
+      "requirements": {"gestion_budget": ["standard", "matched"], "rapprochement_bancaire": ["standard", "matched"], "excel": ["required", "missing"]}
+    },
+    {
+      "id": "CH05",
+      "domain": "Développement logiciel",
+      "scenario": "Reformulation verbale de tests unitaires et d’intégration continue, avec preuve d’outillage.",
+      "cv": "J’ai testé chaque fonction isolément en simulant ses dépendances.\nÀ chaque demande de fusion, GitHub Actions compilait le projet et exécutait les tests que j’avais configurés.",
+      "offer": "Prérequis : tests unitaires.\nMissions\nAssurer l’intégration continue.\nAtouts : GitHub Actions et Kubernetes.",
+      "cv_skills": ["tests_unitaires", "ci_cd", "github_actions"],
+      "requirements": {"tests_unitaires": ["required", "matched"], "ci_cd": ["standard", "matched"], "github_actions": ["preferred", "matched"], "kubernetes": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH06",
+      "domain": "Marketing numérique",
+      "scenario": "Graphie perturbée par un retour à la ligne, alias et faute dans un nom distinctif.",
+      "cv": "Optimisation du référencement naturel de douze pages produit.\nAnalyse des visites avec Google\nAnalytics 4.\nJe publiais les pages avec Wordpres.",
+      "offer": "Prérequis\nSEO et Google Analytics obligatoires.\nAtout : WordPress.",
+      "cv_skills": ["seo", "google_analytics", "wordpress"],
+      "requirements": {"seo": ["required", "matched"], "google_analytics": ["required", "matched"], "wordpress": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH07",
+      "domain": "Services administratifs",
+      "scenario": "Technologies citées par l’employeur à titre de contexte et dispense explicite.",
+      "cv": "J’ai préparé des présentations internes dans PowerPoint.\nTableaux de suivi hebdomadaires dans Excel.",
+      "offer": "À propos de nous\nLe groupe possède une filiale qui édite des compléments PowerPoint.\nPrérequis\nAucune maîtrise d’Excel n’est exigée, le service forme les stagiaires.\nSavoir réceptionner le courrier.",
+      "cv_skills": ["powerpoint", "excel"],
+      "requirements": {"reception_courrier": ["required", "missing"]}
+    },
+    {
+      "id": "CH08",
+      "domain": "Données et BI",
+      "scenario": "Nom courant en majuscule sans rapport avec le produit Tableau.",
+      "cv": "Tableau récapitulatif mensuel construit dans Excel.\nAnalyse des données de consommation par zone.",
+      "offer": "Compétences indispensables : Tableau Desktop et Excel.\nAtouts : analyse de données.",
+      "cv_skills": ["excel", "analyse_donnees"],
+      "requirements": {"tableau": ["required", "missing"], "excel": ["required", "matched"], "analyse_donnees": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH09",
+      "domain": "Développement logiciel",
+      "scenario": "Distinction Java, JavaScript et TypeScript.",
+      "cv": "Composants React codés en TypeScript.\nModules JavaScript pour la recherche instantanée.",
+      "offer": "Prérequis\nJava SE exigé pour maintenir les services.\nAtouts\nTypeScript et React JS.",
+      "cv_skills": ["react", "typescript", "javascript"],
+      "requirements": {"java": ["required", "missing"], "typescript": ["preferred", "matched"], "react": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH10",
+      "domain": "Données et BI",
+      "scenario": "Plateforme hors catalogue obligatoire avec contrôle de l’inflation du score.",
+      "cv": "J’ai créé des rapports Power BI et corrigé les jointures dans des requêtes SQL.\nL’entrepôt de la précédente équipe était Snowflake, administré exclusivement par l’équipe infrastructure.",
+      "offer": "Prérequis\nMicrosoft Fabric est obligatoire.\nSQL et Power BI exigés.",
+      "cv_skills": ["power_bi", "sql", "snowflake"],
+      "requirements": {"microsoft_fabric": ["required", "missing"], "sql": ["required", "matched"], "power_bi": ["required", "matched"]}
+    },
+    {
+      "id": "CH11",
+      "domain": "Données et BI",
+      "scenario": "Noms d’outils très proches, avec distinction Power Query et Power BI.",
+      "cv": "J’ai nettoyé et joint les fichiers mensuels via Power Query dans Excel.\nAprès la migration, j’ai produit les graphiques avec Tableau Public.",
+      "offer": "Prérequis : Power BI.\nMissions : maintenir les traitements Power Query.\nAtouts : Excel.",
+      "cv_skills": ["power_query", "excel", "tableau"],
+      "requirements": {"power_bi": ["required", "missing"], "power_query": ["standard", "matched"], "excel": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH12",
+      "domain": "Relation client",
+      "scenario": "Activités de relation client paraphrasées sans libellé canonique.",
+      "cv": "Je répondais aux demandes des clients par téléphone, résolvais leurs réclamations et consignais chaque échange dans le CRM.\nMes collègues me transmettaient les dossiers à clôturer.",
+      "offer": "Vos missions\nAssurer le service à la clientèle et mettre à jour le CRM.\nPrérequis : français B2.",
+      "cv_skills": ["service_client", "crm"],
+      "requirements": {"service_client": ["standard", "matched"], "crm": ["standard", "matched"], "francais": ["required", "missing"]}
+    },
+    {
+      "id": "CH13",
+      "domain": "Relation client",
+      "scenario": "Niveaux CECRL associés à la bonne langue et objectif distinct du niveau acquis.",
+      "cv": "Langues\nC1 en français et B1 en anglais.\nJe prépare l’épreuve B2 d’anglais pour juin prochain.\nUtilisation du CRM pour orienter les demandes.",
+      "offer": "Compétences obligatoires\nAnglais B2 et français C1.\nAtout : utilisation d’un CRM.",
+      "cv_skills": ["francais", "anglais", "crm"],
+      "requirements": {"anglais": ["required", "uncertain"], "francais": ["required", "matched"], "crm": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH14",
+      "domain": "Services administratifs",
+      "scenario": "Variantes CECRL typographiques et langue seulement envisagée.",
+      "cv": "Anglais : B‑2, attestation obtenue en 2024.\nEspagnol : début des cours prévu à la rentrée.\nFrançais : langue maternelle.",
+      "offer": "Prérequis : anglais de niveau B2 et français de niveau C1.\nAtout : espagnol opérationnel.",
+      "cv_skills": ["anglais", "espagnol", "francais"],
+      "requirements": {"anglais": ["required", "matched"], "francais": ["required", "matched"], "espagnol": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "CH15",
+      "domain": "Gestion de projet",
+      "scenario": "Diplôme terminé, diplôme en cours et certification préparée.",
+      "cv": "Bac +3 obtenu en 2024.\nBac +5 en cours, obtention prévue l’an prochain.\nJe prépare la certification PMP.\nJ’ai piloté le projet de déménagement d’un centre documentaire.",
+      "offer": "Prérequis : Bac +5 et gestion de projet.\nAtouts : certification PMP.",
+      "cv_skills": ["diplome_bac3", "diplome_bac5", "certification_pmp", "gestion_projet"],
+      "requirements": {"diplome_bac5": ["required", "uncertain"], "gestion_projet": ["required", "matched"], "certification_pmp": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "CH16",
+      "domain": "Développement logiciel",
+      "scenario": "Années globales et durée courte d’un langage dans le même passage.",
+      "cv": "Cinq ans dans le développement, principalement en Java.\nDepuis six mois, je code des modules Kotlin.\nJe n’ai pas encore travaillé avec Spring Boot.",
+      "offer": "Profil recherché\nTrois ans d’expérience en Kotlin.\nMaîtrise de Java.\nAtouts\nSpring Boot.",
+      "cv_skills": ["java", "kotlin", "spring_boot"],
+      "requirements": {"kotlin": ["required", "uncertain"], "java": ["required", "matched"], "spring_boot": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "CH17",
+      "domain": "Systèmes et cybersécurité",
+      "scenario": "Certification ITIL obtenue, outil lié à des collègues et outils absents.",
+      "cv": "Certification ITIL 4 Foundation obtenue.\nLa supervision est assurée dans Zabbix par l’équipe réseau, je consulte seulement les bilans qu’elle m’envoie.\nJe gère les demandes dans Jira.",
+      "offer": "Prérequis : certification ITIL, pratique de Zabbix.\nCompétences souhaitées : Ansible et Jira.",
+      "cv_skills": ["certification_itil", "zabbix", "jira"],
+      "requirements": {"certification_itil": ["required", "matched"], "zabbix": ["required", "uncertain"], "ansible": ["preferred", "missing"], "jira": ["preferred", "matched"]}
+    },
+    {
+      "id": "CH18",
+      "domain": "Géomatique",
+      "scenario": "Famille métier spécialisée hors catalogue.",
+      "cv": "J’ai importé les parcelles dans QGIS et joint les couches géographiques avec PostGIS.\nLes contrôles de géométrie étaient automatisés lors de l’import.",
+      "offer": "Prérequis\nQGIS et PostGIS exigés.\nAtouts : FME Flow.",
+      "cv_skills": ["qgis", "postgis"],
+      "requirements": {"qgis": ["required", "matched"], "postgis": ["required", "matched"], "fme_flow": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH19",
+      "domain": "Logistique",
+      "scenario": "Gestion des stocks exprimée par des tâches et achat seulement observé.",
+      "cv": "Je comptais les références en réserve, suivais les entrées et sorties et déclenchais les réassorts selon le seuil disponible.\nJ’ai observé l’équipe pendant une négociation avec un fournisseur.",
+      "offer": "Prérequis : gestion des stocks.\nSouhaité : négociation commerciale et Microsoft Excel.",
+      "cv_skills": ["gestion_stocks", "negociation"],
+      "requirements": {"gestion_stocks": ["required", "matched"], "negociation": ["preferred", "uncertain"], "excel": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH20",
+      "domain": "Systèmes et cybersécurité",
+      "scenario": "Alias cloud et piège de la substitution entre fournisseurs.",
+      "cv": "J’ai déployé des fonctions et configuré des alertes sur Amazon Web Services.\nMon binôme prenait en charge Microsoft Azure.\nJe maintenais les machines Linux.",
+      "offer": "Prérequis : Azure, Linux.\nAtouts : AWS et Google Cloud.",
+      "cv_skills": ["aws", "azure", "linux"],
+      "requirements": {"azure": ["required", "uncertain"], "linux": ["required", "matched"], "aws": ["preferred", "matched"], "gcp": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH21",
+      "domain": "Développement logiciel",
+      "scenario": "Une preuve de pratique prime sur une mention de perfectionnement.",
+      "cv": "Formation Django de perfectionnement en cours.\nPendant deux ans, j’ai maintenu un intranet Django utilisé chaque semaine.\nJe débute avec FastAPI.",
+      "offer": "Prérequis\nDjango avec au moins un an d’expérience.\nMissions : maintenir des services REST.\nAtouts : FastAPI.",
+      "cv_skills": ["django", "fastapi"],
+      "requirements": {"django": ["required", "matched"], "api_rest": ["standard", "missing"], "fastapi": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "CH22",
+      "domain": "Finance et comptabilité",
+      "scenario": "Durée exprimée en mois équivalente à un an, compétence préférée absente.",
+      "cv": "Alternance de 14 mois : tenue comptable des factures et rapprochements bancaires.\nExtraction des écritures avec SAP S/4HANA.",
+      "offer": "Prérequis\nUn an de tenue comptable demandé.\nSAP obligatoire.\nAtout : analyse financière.",
+      "cv_skills": ["comptabilite", "rapprochement_bancaire", "sap"],
+      "requirements": {"comptabilite": ["required", "matched"], "sap": ["required", "matched"], "analyse_financiere": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH23",
+      "domain": "Systèmes et cybersécurité",
+      "scenario": "Mots du catalogue présents seulement dans un e-mail et une URL.",
+      "cv": "Email : docker.git@example.test\nPortfolio : https://example.test/projets/kubernetes\nMaintenance du parc Linux et écriture de scripts Bash.",
+      "offer": "Prérequis : Linux, Bash et Docker.\nAtouts : Git et Kubernetes.",
+      "cv_skills": ["linux", "bash"],
+      "requirements": {"linux": ["required", "matched"], "bash": ["required", "matched"], "docker": ["required", "missing"], "git": ["preferred", "missing"], "kubernetes": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH24",
+      "domain": "Systèmes et cybersécurité",
+      "scenario": "Coquille sur nom long et alias court sur la même paire.",
+      "cv": "Déploiement d’une application sur un cluster Kubernets de recette.\nTests des migrations PostgreSQL.\nÉcriture d’un script de sauvegarde en Bash.",
+      "offer": "Prérequis\nK8s, PostgreSQL et Bash.\nAtout : Docker.",
+      "cv_skills": ["kubernetes", "postgresql", "bash"],
+      "requirements": {"kubernetes": ["required", "matched"], "postgresql": ["required", "matched"], "bash": ["required", "matched"], "docker": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH25",
+      "domain": "Données et BI",
+      "scenario": "Approches parentes mais exigences distinctes : statistique, visualisation et modèle prédictif.",
+      "cv": "J’ai calculé les quartiles et les écarts-types des mesures.\nJe transformais les séries en graphiques d’évolution pour le rapport, avec Python.",
+      "offer": "Compétences attendues : statistiques et visualisation des données.\nAtouts : machine learning.",
+      "cv_skills": ["statistiques", "visualisation_donnees", "python"],
+      "requirements": {"statistiques": ["required", "matched"], "visualisation_donnees": ["required", "matched"], "machine_learning": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH26",
+      "domain": "Gestion de projet",
+      "scenario": "Niveau de responsabilité, ancrage dans un projet mené et outils non mentionnés.",
+      "cv": "J’ai défini le calendrier du projet, attribué les responsabilités et suivi les jalons avec les trois intervenants.\nLe chef de service gardait le management hiérarchique de l’équipe.",
+      "offer": "Prérequis\nGestion de projet et management d’équipe.\nAtouts\nJira et méthodes agiles.",
+      "cv_skills": ["gestion_projet", "leadership"],
+      "requirements": {"gestion_projet": ["required", "matched"], "leadership": ["required", "uncertain"], "jira": ["preferred", "missing"], "agile": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH27",
+      "domain": "Marketing numérique",
+      "scenario": "Expérience de rédaction pour le web et publication sur des réseaux sans animation implicite.",
+      "cv": "J’ai écrit et mis à jour les fiches de la boutique en ligne.\nJ’ai publié une fois l’annonce d’ouverture sur le compte Instagram du magasin.",
+      "offer": "Missions : rédiger des contenus pour le web.\nPrérequis : community management et SEO.\nAtout : Google Ads.",
+      "cv_skills": ["redaction_web"],
+      "requirements": {"redaction_web": ["standard", "matched"], "community_management": ["required", "missing"], "seo": ["required", "missing"], "google_ads": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH28",
+      "domain": "Conception industrielle",
+      "scenario": "Exigence facultative explicitement opposée à deux prérequis.",
+      "cv": "Modélisation de pièces dans Solid Works.\nMises en plan avec AutoCAD, intégrées au dossier de production.",
+      "offer": "SOLIDWORKS et AutoCAD sont requis. CATIA reste facultatif.\nNous accompagnons les nouveaux arrivants la première semaine.",
+      "cv_skills": ["solidworks", "autocad"],
+      "requirements": {"solidworks": ["required", "matched"], "autocad": ["required", "matched"], "catia": ["preferred", "missing"]}
+    },
+    {
+      "id": "CH29",
+      "domain": "Services administratifs",
+      "scenario": "Témoin sans compétence demandée ni mention comptabilisable dans l’offre.",
+      "cv": "Élaboration de deux présentations sur PowerPoint.\nJ’ai recueilli les impressions des participants en fin d’atelier.",
+      "offer": "Stage de découverte\nConditions\nStage à temps partiel. Deux semaines possibles en juin.\nComment postuler\nEnvoyer votre candidature à stage@example.test.",
+      "cv_skills": ["powerpoint"],
+      "requirements": {}
+    },
+    {
+      "id": "CH30",
+      "domain": "Développement logiciel",
+      "scenario": "Technologie dans une liste de futurs apprentissages, API métier réellement livrée.",
+      "cv": "J’ai livré des endpoints HTTP REST documentés pour créer et modifier des commandes, avec Flask.\nObjectifs d’apprentissage\nReact et TypeScript l’année prochaine.",
+      "offer": "Prérequis\nAPI REST et Flask.\nSouhaité : React et TypeScript.",
+      "cv_skills": ["api_rest", "flask", "react", "typescript"],
+      "requirements": {"api_rest": ["required", "matched"], "flask": ["required", "matched"], "react": ["preferred", "uncertain"], "typescript": ["preferred", "uncertain"]}
+    }
+  ]
+}

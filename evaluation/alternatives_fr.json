@@ -1,0 +1,114 @@
+{
+  "version": "alternatives-fr-1.0",
+  "description": "Cas fictifs ciblant les exigences alternatives. Chaque clé dans requirements représente un seul critère de score. Le préfixe one_of: réunit les options dans l’ordre alphabétique de leur identifiant.",
+  "cases": [
+    {
+      "id": "ALT01",
+      "scenario": "Une seule option suffit, avec une exigence distincte également couverte.",
+      "cv": "J’ai réalisé une analyse dans le langage R, puis versionné les scripts avec Git.",
+      "offer": "Prérequis : Python ou R.\nAtouts : Git.",
+      "requirements": {"one_of:python|r": ["required", "matched"], "git": ["preferred", "matched"]},
+      "options": {"one_of:python|r": {"python": "missing", "r": "matched"}},
+      "score": 100
+    },
+    {
+      "id": "ALT02",
+      "scenario": "Aucune option trouvée et seul un atout indépendant couvert.",
+      "cv": "J’ai préparé les supports dans PowerPoint et géré le versionnement avec Git.",
+      "offer": "Prérequis : Java ou C#.\nAtout : Git.",
+      "requirements": {"one_of:csharp|java": ["required", "missing"], "git": ["preferred", "matched"]},
+      "options": {"one_of:csharp|java": {"java": "missing", "csharp": "missing"}},
+      "score": 25
+    },
+    {
+      "id": "ALT03",
+      "scenario": "Les deux options sont couvertes, avec un seul poids attribué.",
+      "cv": "Je déploie nos rapports dans Power BI et je maintiens deux tableaux de bord avec Tableau Desktop.",
+      "offer": "Compétences requises : Power BI ou bien Tableau Desktop.\nAtout : SQL.",
+      "requirements": {"one_of:power_bi|tableau": ["required", "matched"], "sql": ["preferred", "missing"]},
+      "options": {"one_of:power_bi|tableau": {"power_bi": "matched", "tableau": "matched"}},
+      "score": 75
+    },
+    {
+      "id": "ALT04",
+      "scenario": "Seuils de pratique différents pour chaque option.",
+      "cv": "Trois ans de pratique de Java.\nUn an d’expérience en Python.\nUtilisation quotidienne de Git.",
+      "offer": "Prérequis : deux ans d’expérience en Python ou trois ans d’expérience en Java.\nAtout : Git.",
+      "requirements": {"one_of:java|python": ["required", "matched"], "git": ["preferred", "matched"]},
+      "options": {"one_of:java|python": {"python": "uncertain", "java": "matched"}},
+      "score": 100
+    },
+    {
+      "id": "ALT05",
+      "scenario": "Une option seulement à confirmer, l’autre absente.",
+      "cv": "J’ai utilisé PostgreSQL pendant six mois pour un outil interne.\nJ’ai écrit les scripts de migration en Python.",
+      "offer": "Prérequis : deux ans d’expérience en PostgreSQL ou un an d’expérience en MySQL.\nAtout : Python.",
+      "requirements": {"one_of:mysql|postgresql": ["required", "uncertain"], "python": ["preferred", "matched"]},
+      "options": {"one_of:mysql|postgresql": {"postgresql": "uncertain", "mysql": "missing"}},
+      "score": 25
+    },
+    {
+      "id": "ALT06",
+      "scenario": "Une exigence indépendante répétant une option reste distincte.",
+      "cv": "Je préparais les rapports mensuels dans Google Sheets et j’écrivais les requêtes SQL.",
+      "offer": "Prérequis\nExcel ou Google Sheets.\nExcel est obligatoire pour les tableaux du siège.\nAtout : SQL.",
+      "requirements": {"one_of:excel|google_sheets": ["required", "matched"], "excel": ["required", "missing"], "sql": ["preferred", "matched"]},
+      "options": {"one_of:excel|google_sheets": {"excel": "missing", "google_sheets": "matched"}},
+      "score": 57
+    },
+    {
+      "id": "ALT07",
+      "scenario": "Connecteurs et et ou mélangés sans parenthèses. La segmentation conserve les mentions individuelles lorsque la portée est ambiguë.",
+      "cv": "J’ai préparé l’application avec Python et les requêtes SQL, puis écrit la documentation.",
+      "offer": "Prérequis : Python et SQL ou Java.",
+      "requirements": {"python": ["required", "matched"], "sql": ["required", "matched"], "java": ["required", "missing"]},
+      "options": {},
+      "score": 67
+    },
+    {
+      "id": "ALT08",
+      "scenario": "Une option spécialisée hors catalogue figure avec un outil courant dans l’offre.",
+      "cv": "J’ai automatisé la validation des couches géographiques dans FME Flow puis livré la procédure de reprise.",
+      "offer": "Compétences requises : FME Flow ou QGIS.",
+      "requirements": {"one_of:fme_flow|qgis": ["required", "matched"]},
+      "options": {"one_of:fme_flow|qgis": {"fme_flow": "matched", "qgis": "missing"}},
+      "score": 100
+    },
+    {
+      "id": "ALT09",
+      "scenario": "Choix entre deux langues, avec des niveaux distincts et une option insuffisante.",
+      "cv": "Anglais B1.\nEspagnol C1.\nJ’utilise le CRM pour orienter les demandes.",
+      "offer": "Prérequis : anglais B2 ou espagnol C1.\nAtout : CRM.",
+      "requirements": {"one_of:anglais|espagnol": ["required", "matched"], "crm": ["preferred", "matched"]},
+      "options": {"one_of:anglais|espagnol": {"anglais": "uncertain", "espagnol": "matched"}},
+      "score": 100
+    },
+    {
+      "id": "ALT10",
+      "scenario": "Deux groupes différents sont des critères indépendants.",
+      "cv": "J’ai analysé les anomalies dans PostgreSQL, puis déployé l’application sur Google Cloud.",
+      "offer": "Prérequis\nMySQL ou PostgreSQL.\nAWS ou Google Cloud.\nAtout : Docker.",
+      "requirements": {"one_of:mysql|postgresql": ["required", "matched"], "one_of:aws|gcp": ["required", "matched"], "docker": ["preferred", "missing"]},
+      "options": {"one_of:mysql|postgresql": {"mysql": "missing", "postgresql": "matched"}, "one_of:aws|gcp": {"aws": "missing", "gcp": "matched"}},
+      "score": 86
+    },
+    {
+      "id": "ALT11",
+      "scenario": "Barre oblique sans choix explicite. Les deux langages restent des exigences séparées.",
+      "cv": "J’ai réalisé les pages HTML d’un site, à partir d’un kit graphique fourni.",
+      "offer": "Prérequis : HTML/CSS.",
+      "requirements": {"html": ["required", "matched"], "css": ["required", "missing"]},
+      "options": {},
+      "score": 50
+    },
+    {
+      "id": "ALT12",
+      "scenario": "Alternative annoncée par une paire de soit et séparée d’un atout.",
+      "cv": "J’ai déployé des conteneurs Docker pour isoler chaque environnement de test.",
+      "offer": "Prérequis : soit Docker, soit Kubernetes.\nAtout : Linux.",
+      "requirements": {"one_of:docker|kubernetes": ["required", "matched"], "linux": ["preferred", "missing"]},
+      "options": {"one_of:docker|kubernetes": {"docker": "matched", "kubernetes": "missing"}},
+      "score": 75
+    }
+  ]
+}

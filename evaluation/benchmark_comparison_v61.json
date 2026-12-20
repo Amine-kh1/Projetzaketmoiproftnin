@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows",
+    "machine": "AMD64"
+  },
+  "fixtures_sha256": {
+    "alternatives_fr.json": "49d8699e086b1f8f2df51f29ec0690033adffaad67ee4e06af20fc683f70b92f",
+    "challenge_fr.json": "c7c4090de34a2fe435aa4cad3650436e0f3fce44c59e1fba377e9d656e052905",
+    "reserve_fr.json": "5e8975597ad67b589cc332df3a38bae9d48f781afac1a1141105a238c8cca4b9",
+    "confirmation_fr.json": "92ec9b8fb2d119c62262abeebe1149a38306338d56455f69b32103b93ab3ff16",
+    "corpus.json": "ab7715edcccc803f197a17119d4866c08596133078412f7dd82e3132a9e4a726"
+  },
+  "parity": {
+    "cv_count": 84,
+    "offer_results_equal": 420
+  },
+  "timing_scenario": {
+    "corpus": "alternatives_fr.json",
+    "cases": [
+      "ALT01",
+      "ALT02",
+      "ALT03",
+      "ALT04",
+      "ALT05"
+    ],
+    "cv_chars": 463,
+    "offers": 5,
+    "warmup": 8,
+    "repetitions_per_method": 200,
+    "scope": "engine_only"
+  },
+  "timings": {
+    "individual": {
+      "p50_ms": 17.692,
+      "p95_ms": 21.804
+    },
+    "batch": {
+      "p50_ms": 7.045,
+      "p95_ms": 8.788
+    }
+  }
+}

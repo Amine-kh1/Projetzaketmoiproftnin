@@ -1,0 +1,33 @@
+{
+  "model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "scenarios": {
+    "exclusion_avec_recherche_semantique": {
+      "documents": {
+        "requests": 32,
+        "p50_ms": 155.384,
+        "p95_ms": 211.443
+      },
+      "contexte": {
+        "requests": 32,
+        "p50_ms": 2.924,
+        "p95_ms": 4.964
+      },
+      "identical_responses": true,
+      "score": 50
+    },
+    "confirmation_avec_extrait": {
+      "documents": {
+        "requests": 32,
+        "p50_ms": 4.666,
+        "p95_ms": 5.247
+      },
+      "contexte": {
+        "requests": 32,
+        "p50_ms": 2.962,
+        "p95_ms": 3.795
+      },
+      "identical_responses": true,
+      "score": 86
+    }
+  }
+}

@@ -1,0 +1,3853 @@
+{
+  "baseline_sha256": {
+    "__init__.py": "c5c80d02288365122faf6d479a67dbcd99a5d8c34903828e91eb4a3eac83c3e8",
+    "catalog.json": "2c29f482717a8c599551dbcb08d5142c7e127d8755d3d08f7e6a1317a999235f",
+    "documents.py": "8003d1a627e40515fc9a95a6e47bf891b61798cd84f8230776c176c197829801",
+    "engine.py": "ca2712a3cbec34b715fb49220855743d914c2286676969d42203b5bbce95cb91",
+    "open_requirements.py": "d43dbcbdc92ee895ca6ab1b11d253888378c7115ac493aa718c73daf7a34ed9f",
+    "semantics.py": "2e82c5035747620b7c089962c0da36d3fa00b7901b46903a65c2a6337aa683ce"
+  },
+  "current_sha256": {
+    "__init__.py": "c5c80d02288365122faf6d479a67dbcd99a5d8c34903828e91eb4a3eac83c3e8",
+    "__main__.py": "9932aee3f77d393efbd275508a7448e4fa31c718b7f1433b1fbab4c485718d26",
+    "alternatives.py": "83dd81363e1a8849545891e4725f998f992fe0c0aaf4412fb6e49aeea63734b7",
+    "catalog.json": "2c29f482717a8c599551dbcb08d5142c7e127d8755d3d08f7e6a1317a999235f",
+    "documents.py": "8003d1a627e40515fc9a95a6e47bf891b61798cd84f8230776c176c197829801",
+    "embeddings.py": "378b7c30f6deec68865005f1770799a4e6697ac0aabd5dec6c8884a003dc783e",
+    "engine.py": "a2faeef01c9b34dc74ac8a3ff117e8b6fa7100176d2285cf409346ff8cdbea36",
+    "open_requirements.py": "7b31259b5fab5dc94a5f21e39b0893ebe04317685242041e4b78b972d09d86d2",
+    "review.py": "8bbfcdd70aa7f5d59989d87935aef0096bb51a4994188e8c9c1b0549595109f5",
+    "scoring.py": "733fb1ebed9a7e9bf973ed68ee6c7d099fde3626d1c8915594c58ea178111fba",
+    "semantics.py": "2e82c5035747620b7c089962c0da36d3fa00b7901b46903a65c2a6337aa683ce",
+    "server.py": "864dacc9f5a73d5075f09728e956fe63eaf5836e5c67e8773aa4d512e61c2d13"
+  },
+  "repeats_per_regression_pair": 5,
+  "alternatives": {
+    "pairs": 12,
+    "expected_groups": 11,
+    "expected_options": 22,
+    "sha256": "49d8699e086b1f8f2df51f29ec0690033adffaad67ee4e06af20fc683f70b92f",
+    "baseline_v2": {
+      "exact_scores": 3,
+      "exact_weights": 3,
+      "exact_criteria_sets": 2,
+      "detected_expected_groups": 0,
+      "unexpected_groups": 0,
+      "correct_option_statuses": 0,
+      "score_mae_points": 25.18,
+      "comparable_scores": 11,
+      "cases": [
+        {
+          "id": "ALT01",
+          "score": 57,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "python": [
+              "required",
+              "missing"
+            ],
+            "r": [
+              "required",
+              "matched"
+            ],
+            "git": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT02",
+          "score": 14,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "java": [
+              "required",
+              "missing"
+            ],
+            "csharp": [
+              "required",
+              "missing"
+            ],
+            "git": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT03",
+          "score": 86,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "power_bi": [
+              "required",
+              "matched"
+            ],
+            "tableau": [
+              "required",
+              "matched"
+            ],
+            "sql": [
+              "preferred",
+              "missing"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT04",
+          "score": 14,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "python": [
+              "required",
+              "uncertain"
+            ],
+            "java": [
+              "required",
+              "uncertain"
+            ],
+            "git": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT05",
+          "score": 14,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "postgresql": [
+              "required",
+              "uncertain"
+            ],
+            "mysql": [
+              "required",
+              "missing"
+            ],
+            "python": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT06",
+          "score": 57,
+          "score_correct": true,
+          "total_weight": 7,
+          "weight_correct": true,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "excel": [
+              "required",
+              "missing"
+            ],
+            "google_sheets": [
+              "required",
+              "matched"
+            ],
+            "sql": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT07",
+          "score": 67,
+          "score_correct": true,
+          "total_weight": 9,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "python": [
+              "required",
+              "matched"
+            ],
+            "sql": [
+              "required",
+              "matched"
+            ],
+            "java": [
+              "required",
+              "missing"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT08",
+          "score": null,
+          "score_correct": false,
+          "total_weight": 0,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {},
+          "options": {}
+        },
+        {
+          "id": "ALT09",
+          "score": 57,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "anglais": [
+              "required",
+              "uncertain"
+            ],
+            "espagnol": [
+              "required",
+              "matched"
+            ],
+            "crm": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT10",
+          "score": 46,
+          "score_correct": false,
+          "total_weight": 13,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "mysql": [
+              "required",
+              "missing"
+            ],
+            "postgresql": [
+              "required",
+              "matched"
+            ],
+            "aws": [
+              "required",
+              "missing"
+            ],
+            "gcp": [
+              "required",
+              "matched"
+            ],
+            "docker": [
+              "preferred",
+              "missing"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT11",
+          "score": 50,
+          "score_correct": true,
+          "total_weight": 6,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "html": [
+              "required",
+              "matched"
+            ],
+            "css": [
+              "required",
+              "missing"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT12",
+          "score": 43,
+          "score_correct": false,
+          "total_weight": 7,
+          "weight_correct": false,
+          "criteria_correct": false,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "docker": [
+              "required",
+              "matched"
+            ],
+            "kubernetes": [
+              "required",
+              "missing"
+            ],
+            "linux": [
+              "preferred",
+              "missing"
+            ]
+          },
+          "options": {}
+        }
+      ]
+    },
+    "current": {
+      "exact_scores": 12,
+      "exact_weights": 12,
+      "exact_criteria_sets": 12,
+      "detected_expected_groups": 11,
+      "unexpected_groups": 0,
+      "correct_option_statuses": 22,
+      "score_mae_points": 0,
+      "comparable_scores": 12,
+      "cases": [
+        {
+          "id": "ALT01",
+          "score": 100,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:python|r": [
+              "required",
+              "matched"
+            ],
+            "git": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:python|r": {
+              "python": "missing",
+              "r": "matched"
+            }
+          }
+        },
+        {
+          "id": "ALT02",
+          "score": 25,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:csharp|java": [
+              "required",
+              "missing"
+            ],
+            "git": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:csharp|java": {
+              "java": "missing",
+              "csharp": "missing"
+            }
+          }
+        },
+        {
+          "id": "ALT03",
+          "score": 75,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:power_bi|tableau": [
+              "required",
+              "matched"
+            ],
+            "sql": [
+              "preferred",
+              "missing"
+            ]
+          },
+          "options": {
+            "one_of:power_bi|tableau": {
+              "power_bi": "matched",
+              "tableau": "matched"
+            }
+          }
+        },
+        {
+          "id": "ALT04",
+          "score": 100,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:java|python": [
+              "required",
+              "matched"
+            ],
+            "git": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:java|python": {
+              "python": "uncertain",
+              "java": "matched"
+            }
+          }
+        },
+        {
+          "id": "ALT05",
+          "score": 25,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:mysql|postgresql": [
+              "required",
+              "uncertain"
+            ],
+            "python": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:mysql|postgresql": {
+              "postgresql": "uncertain",
+              "mysql": "missing"
+            }
+          }
+        },
+        {
+          "id": "ALT06",
+          "score": 57,
+          "score_correct": true,
+          "total_weight": 7,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "excel": [
+              "required",
+              "missing"
+            ],
+            "one_of:excel|google_sheets": [
+              "required",
+              "matched"
+            ],
+            "sql": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:excel|google_sheets": {
+              "excel": "missing",
+              "google_sheets": "matched"
+            }
+          }
+        },
+        {
+          "id": "ALT07",
+          "score": 67,
+          "score_correct": true,
+          "total_weight": 9,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "python": [
+              "required",
+              "matched"
+            ],
+            "sql": [
+              "required",
+              "matched"
+            ],
+            "java": [
+              "required",
+              "missing"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT08",
+          "score": 100,
+          "score_correct": true,
+          "total_weight": 3,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:fme_flow|qgis": [
+              "required",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:fme_flow|qgis": {
+              "fme_flow": "matched",
+              "qgis": "missing"
+            }
+          }
+        },
+        {
+          "id": "ALT09",
+          "score": 100,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:anglais|espagnol": [
+              "required",
+              "matched"
+            ],
+            "crm": [
+              "preferred",
+              "matched"
+            ]
+          },
+          "options": {
+            "one_of:anglais|espagnol": {
+              "anglais": "uncertain",
+              "espagnol": "matched"
+            }
+          }
+        },
+        {
+          "id": "ALT10",
+          "score": 86,
+          "score_correct": true,
+          "total_weight": 7,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 2,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 4,
+          "requirements": {
+            "one_of:mysql|postgresql": [
+              "required",
+              "matched"
+            ],
+            "one_of:aws|gcp": [
+              "required",
+              "matched"
+            ],
+            "docker": [
+              "preferred",
+              "missing"
+            ]
+          },
+          "options": {
+            "one_of:mysql|postgresql": {
+              "mysql": "missing",
+              "postgresql": "matched"
+            },
+            "one_of:aws|gcp": {
+              "aws": "missing",
+              "gcp": "matched"
+            }
+          }
+        },
+        {
+          "id": "ALT11",
+          "score": 50,
+          "score_correct": true,
+          "total_weight": 6,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 0,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 0,
+          "requirements": {
+            "html": [
+              "required",
+              "matched"
+            ],
+            "css": [
+              "required",
+              "missing"
+            ]
+          },
+          "options": {}
+        },
+        {
+          "id": "ALT12",
+          "score": 75,
+          "score_correct": true,
+          "total_weight": 4,
+          "weight_correct": true,
+          "criteria_correct": true,
+          "detected_expected_groups": 1,
+          "unexpected_groups": 0,
+          "correct_option_statuses": 2,
+          "requirements": {
+            "one_of:docker|kubernetes": [
+              "required",
+              "matched"
+            ],
+            "linux": [
+              "preferred",
+              "missing"
+            ]
+          },
+          "options": {
+            "one_of:docker|kubernetes": {
+              "docker": "matched",
+              "kubernetes": "missing"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "regression": {
+    "challenge": {
+      "pairs": 30,
+      "sha256": "c7c4090de34a2fe435aa4cad3650436e0f3fce44c59e1fba377e9d656e052905",
+      "baseline_v2": {
+        "extraction": {
+          "cv": {
+            "tp": 61,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1.0,
+            "recall": 0.7922,
+            "f1": 0.8841
+          },
+          "offer": {
+            "tp": 90,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.989,
+            "recall": 0.9574,
+            "f1": 0.973
+          },
+          "combined": {
+            "tp": 151,
+            "fp": 1,
+            "fn": 20,
+            "precision": 0.9934,
+            "recall": 0.883,
+            "f1": 0.935
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 94,
+          "status_correct": 73,
+          "status_agreement": 0.7766,
+          "priority_correct": 90,
+          "priority_agreement": 0.9574,
+          "per_status": {
+            "matched": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 18,
+              "precision": 1.0,
+              "recall": 0.6471,
+              "f1": 0.7857
+            },
+            "missing": {
+              "tp": 25,
+              "fp": 13,
+              "fn": 1,
+              "precision": 0.6579,
+              "recall": 0.9615,
+              "f1": 0.7812
+            },
+            "uncertain": {
+              "tp": 15,
+              "fp": 5,
+              "fn": 2,
+              "precision": 0.75,
+              "recall": 0.8824,
+              "f1": 0.8108
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 33,
+              "missing": 11,
+              "uncertain": 5,
+              "undetected": 2
+            },
+            "missing": {
+              "missing": 25,
+              "undetected": 1
+            },
+            "uncertain": {
+              "uncertain": 15,
+              "undetected": 1,
+              "missing": 1
+            },
+            "extra_requirement": {
+              "missing": 1
+            }
+          }
+        },
+        "coverage": {
+          "comparable": 29,
+          "exact_scores": 14,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 23.21,
+          "mean_signed_error_points": -21,
+          "max_abs_error_points": 86
+        },
+        "latency_ms": {
+          "runs": 150,
+          "p50": 3.037,
+          "p95": 5.772
+        },
+        "cases": [
+          {
+            "id": "CH01",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 14,
+            "predicted_score": 14
+          },
+          {
+            "id": "CH02",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CH03",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH04",
+            "cv_missing": [
+              "gestion_budget",
+              "rapprochement_bancaire"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_budget",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "rapprochement_bancaire",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH05",
+            "cv_missing": [
+              "ci_cd",
+              "tests_unitaires"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "ci_cd",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "tests_unitaires",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 14
+          },
+          {
+            "id": "CH06",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "wordpress",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [
+              "reception_courrier"
+            ],
+            "requirements_extra": [
+              "receptionner_le_courrier"
+            ],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 0,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH08",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "CH09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 40,
+            "predicted_score": 40
+          },
+          {
+            "id": "CH10",
+            "cv_missing": [
+              "snowflake"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 67,
+            "predicted_score": 67
+          },
+          {
+            "id": "CH11",
+            "cv_missing": [
+              "power_query"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "power_query"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 25
+          },
+          {
+            "id": "CH12",
+            "cv_missing": [
+              "service_client"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "service_client",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 29
+          },
+          {
+            "id": "CH13",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "CH14",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "francais",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 43
+          },
+          {
+            "id": "CH15",
+            "cv_missing": [
+              "gestion_projet"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_projet",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH16",
+            "cv_missing": [
+              "kotlin"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "kotlin"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 75
+          },
+          {
+            "id": "CH17",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CH18",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "postgis",
+                "expected": "matched",
+                "actual": "uncertain"
+              },
+              {
+                "id": "qgis",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH19",
+            "cv_missing": [
+              "gestion_stocks"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_stocks",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 60,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH20",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CH21",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CH22",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH23",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 55,
+            "predicted_score": 55
+          },
+          {
+            "id": "CH24",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "kubernetes",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 90,
+            "predicted_score": 60
+          },
+          {
+            "id": "CH25",
+            "cv_missing": [
+              "statistiques",
+              "visualisation_donnees"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "statistiques",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "visualisation_donnees",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH26",
+            "cv_missing": [
+              "gestion_projet",
+              "leadership"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_projet",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "leadership",
+                "expected": "uncertain",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 38,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH27",
+            "cv_missing": [
+              "redaction_web"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "redaction_web"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 22,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH28",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH29",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": null,
+            "predicted_score": null
+          },
+          {
+            "id": "CH30",
+            "cv_missing": [
+              "api_rest"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "api_rest",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 75,
+            "predicted_score": 38
+          }
+        ],
+        "recommendation_checks": {
+          "total": 91,
+          "structurally_linked": 91,
+          "grounded_in_reference": 73,
+          "gap_requirements": 43,
+          "gap_requirements_with_advice": 40,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 0.8022,
+          "reference_gap_advice_rate": 0.9302,
+          "discrepancies": [
+            {
+              "case": "CH04",
+              "requirement": "gestion_budget",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH04",
+              "requirement": "rapprochement_bancaire",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH05",
+              "requirement": "tests_unitaires",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH05",
+              "requirement": "ci_cd",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH06",
+              "requirement": "wordpress",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH07",
+              "requirement": "receptionner_le_courrier",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH12",
+              "requirement": "service_client",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH14",
+              "requirement": "francais",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH15",
+              "requirement": "gestion_projet",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH18",
+              "requirement": "qgis",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH18",
+              "requirement": "postgis",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH19",
+              "requirement": "gestion_stocks",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH24",
+              "requirement": "kubernetes",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH25",
+              "requirement": "statistiques",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH25",
+              "requirement": "visualisation_donnees",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH26",
+              "requirement": "gestion_projet",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH26",
+              "requirement": "leadership",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH30",
+              "requirement": "api_rest",
+              "structurally_linked": true
+            }
+          ]
+        }
+      },
+      "current": {
+        "extraction": {
+          "cv": {
+            "tp": 61,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1.0,
+            "recall": 0.7922,
+            "f1": 0.8841
+          },
+          "offer": {
+            "tp": 90,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.989,
+            "recall": 0.9574,
+            "f1": 0.973
+          },
+          "combined": {
+            "tp": 151,
+            "fp": 1,
+            "fn": 20,
+            "precision": 0.9934,
+            "recall": 0.883,
+            "f1": 0.935
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 94,
+          "status_correct": 73,
+          "status_agreement": 0.7766,
+          "priority_correct": 90,
+          "priority_agreement": 0.9574,
+          "per_status": {
+            "matched": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 18,
+              "precision": 1.0,
+              "recall": 0.6471,
+              "f1": 0.7857
+            },
+            "missing": {
+              "tp": 25,
+              "fp": 13,
+              "fn": 1,
+              "precision": 0.6579,
+              "recall": 0.9615,
+              "f1": 0.7812
+            },
+            "uncertain": {
+              "tp": 15,
+              "fp": 5,
+              "fn": 2,
+              "precision": 0.75,
+              "recall": 0.8824,
+              "f1": 0.8108
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 33,
+              "missing": 11,
+              "uncertain": 5,
+              "undetected": 2
+            },
+            "missing": {
+              "missing": 25,
+              "undetected": 1
+            },
+            "uncertain": {
+              "uncertain": 15,
+              "undetected": 1,
+              "missing": 1
+            },
+            "extra_requirement": {
+              "missing": 1
+            }
+          }
+        },
+        "coverage": {
+          "comparable": 29,
+          "exact_scores": 14,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 23.21,
+          "mean_signed_error_points": -21,
+          "max_abs_error_points": 86
+        },
+        "latency_ms": {
+          "runs": 150,
+          "p50": 2.304,
+          "p95": 4.188
+        },
+        "cases": [
+          {
+            "id": "CH01",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 14,
+            "predicted_score": 14
+          },
+          {
+            "id": "CH02",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CH03",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH04",
+            "cv_missing": [
+              "gestion_budget",
+              "rapprochement_bancaire"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_budget",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "rapprochement_bancaire",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH05",
+            "cv_missing": [
+              "ci_cd",
+              "tests_unitaires"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "ci_cd",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "tests_unitaires",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 14
+          },
+          {
+            "id": "CH06",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "wordpress",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [
+              "reception_courrier"
+            ],
+            "requirements_extra": [
+              "receptionner_le_courrier"
+            ],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 0,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH08",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "CH09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 40,
+            "predicted_score": 40
+          },
+          {
+            "id": "CH10",
+            "cv_missing": [
+              "snowflake"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 67,
+            "predicted_score": 67
+          },
+          {
+            "id": "CH11",
+            "cv_missing": [
+              "power_query"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "power_query"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 25
+          },
+          {
+            "id": "CH12",
+            "cv_missing": [
+              "service_client"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "service_client",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 29
+          },
+          {
+            "id": "CH13",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "CH14",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "francais",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 43
+          },
+          {
+            "id": "CH15",
+            "cv_missing": [
+              "gestion_projet"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_projet",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH16",
+            "cv_missing": [
+              "kotlin"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "kotlin"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 75
+          },
+          {
+            "id": "CH17",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CH18",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "postgis",
+                "expected": "matched",
+                "actual": "uncertain"
+              },
+              {
+                "id": "qgis",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH19",
+            "cv_missing": [
+              "gestion_stocks"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_stocks",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 60,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH20",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CH21",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CH22",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH23",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 55,
+            "predicted_score": 55
+          },
+          {
+            "id": "CH24",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "kubernetes",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 90,
+            "predicted_score": 60
+          },
+          {
+            "id": "CH25",
+            "cv_missing": [
+              "statistiques",
+              "visualisation_donnees"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "statistiques",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "visualisation_donnees",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH26",
+            "cv_missing": [
+              "gestion_projet",
+              "leadership"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "gestion_projet",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "leadership",
+                "expected": "uncertain",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 38,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH27",
+            "cv_missing": [
+              "redaction_web"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "redaction_web"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 22,
+            "predicted_score": 0
+          },
+          {
+            "id": "CH28",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "CH29",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": null,
+            "predicted_score": null
+          },
+          {
+            "id": "CH30",
+            "cv_missing": [
+              "api_rest"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "api_rest",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 75,
+            "predicted_score": 38
+          }
+        ],
+        "recommendation_checks": {
+          "total": 91,
+          "structurally_linked": 91,
+          "grounded_in_reference": 73,
+          "gap_requirements": 43,
+          "gap_requirements_with_advice": 40,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 0.8022,
+          "reference_gap_advice_rate": 0.9302,
+          "discrepancies": [
+            {
+              "case": "CH04",
+              "requirement": "gestion_budget",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH04",
+              "requirement": "rapprochement_bancaire",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH05",
+              "requirement": "tests_unitaires",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH05",
+              "requirement": "ci_cd",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH06",
+              "requirement": "wordpress",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH07",
+              "requirement": "receptionner_le_courrier",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH12",
+              "requirement": "service_client",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH14",
+              "requirement": "francais",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH15",
+              "requirement": "gestion_projet",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH18",
+              "requirement": "qgis",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH18",
+              "requirement": "postgis",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH19",
+              "requirement": "gestion_stocks",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH24",
+              "requirement": "kubernetes",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH25",
+              "requirement": "statistiques",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH25",
+              "requirement": "visualisation_donnees",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH26",
+              "requirement": "gestion_projet",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH26",
+              "requirement": "leadership",
+              "structurally_linked": true
+            },
+            {
+              "case": "CH30",
+              "requirement": "api_rest",
+              "structurally_linked": true
+            }
+          ]
+        }
+      }
+    },
+    "reserve": {
+      "pairs": 10,
+      "sha256": "5e8975597ad67b589cc332df3a38bae9d48f781afac1a1141105a238c8cca4b9",
+      "baseline_v2": {
+        "extraction": {
+          "cv": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.8846,
+            "f1": 0.9388
+          },
+          "offer": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "combined": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 31,
+          "status_correct": 27,
+          "status_agreement": 0.871,
+          "priority_correct": 31,
+          "priority_agreement": 1.0,
+          "per_status": {
+            "matched": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "missing": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692
+            },
+            "uncertain": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 16,
+              "missing": 3,
+              "uncertain": 1
+            },
+            "missing": {
+              "missing": 5
+            },
+            "uncertain": {
+              "uncertain": 6
+            },
+            "extra_requirement": {}
+          }
+        },
+        "coverage": {
+          "comparable": 10,
+          "exact_scores": 6,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 13.2,
+          "mean_signed_error_points": -13.2,
+          "max_abs_error_points": 43
+        },
+        "latency_ms": {
+          "runs": 50,
+          "p50": 2.53,
+          "p95": 6.724
+        },
+        "cases": [
+          {
+            "id": "RE01",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "RE02",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "RE03",
+            "cv_missing": [
+              "achats"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "achats",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 17
+          },
+          {
+            "id": "RE04",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 90,
+            "predicted_score": 90
+          },
+          {
+            "id": "RE05",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "metabase",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 43
+          },
+          {
+            "id": "RE06",
+            "cv_missing": [
+              "etl"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "etl",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 67,
+            "predicted_score": 44
+          },
+          {
+            "id": "RE07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "RE08",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "RE09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 100
+          },
+          {
+            "id": "RE10",
+            "cv_missing": [
+              "community_management"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "community_management",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 83,
+            "predicted_score": 50
+          }
+        ],
+        "recommendation_checks": {
+          "total": 31,
+          "structurally_linked": 31,
+          "grounded_in_reference": 27,
+          "gap_requirements": 11,
+          "gap_requirements_with_advice": 11,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 0.871,
+          "reference_gap_advice_rate": 1.0,
+          "discrepancies": [
+            {
+              "case": "RE03",
+              "requirement": "achats",
+              "structurally_linked": true
+            },
+            {
+              "case": "RE05",
+              "requirement": "metabase",
+              "structurally_linked": true
+            },
+            {
+              "case": "RE06",
+              "requirement": "etl",
+              "structurally_linked": true
+            },
+            {
+              "case": "RE10",
+              "requirement": "community_management",
+              "structurally_linked": true
+            }
+          ]
+        }
+      },
+      "current": {
+        "extraction": {
+          "cv": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.8846,
+            "f1": 0.9388
+          },
+          "offer": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "combined": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 31,
+          "status_correct": 27,
+          "status_agreement": 0.871,
+          "priority_correct": 31,
+          "priority_agreement": 1.0,
+          "per_status": {
+            "matched": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "missing": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692
+            },
+            "uncertain": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 16,
+              "missing": 3,
+              "uncertain": 1
+            },
+            "missing": {
+              "missing": 5
+            },
+            "uncertain": {
+              "uncertain": 6
+            },
+            "extra_requirement": {}
+          }
+        },
+        "coverage": {
+          "comparable": 10,
+          "exact_scores": 6,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 13.2,
+          "mean_signed_error_points": -13.2,
+          "max_abs_error_points": 43
+        },
+        "latency_ms": {
+          "runs": 50,
+          "p50": 3.884,
+          "p95": 5.315
+        },
+        "cases": [
+          {
+            "id": "RE01",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "RE02",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "RE03",
+            "cv_missing": [
+              "achats"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "achats",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 17
+          },
+          {
+            "id": "RE04",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 90,
+            "predicted_score": 90
+          },
+          {
+            "id": "RE05",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "metabase",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 43
+          },
+          {
+            "id": "RE06",
+            "cv_missing": [
+              "etl"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "etl",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 67,
+            "predicted_score": 44
+          },
+          {
+            "id": "RE07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "RE08",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "RE09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 100
+          },
+          {
+            "id": "RE10",
+            "cv_missing": [
+              "community_management"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "community_management",
+                "expected": "matched",
+                "actual": "missing"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 83,
+            "predicted_score": 50
+          }
+        ],
+        "recommendation_checks": {
+          "total": 31,
+          "structurally_linked": 31,
+          "grounded_in_reference": 27,
+          "gap_requirements": 11,
+          "gap_requirements_with_advice": 11,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 0.871,
+          "reference_gap_advice_rate": 1.0,
+          "discrepancies": [
+            {
+              "case": "RE03",
+              "requirement": "achats",
+              "structurally_linked": true
+            },
+            {
+              "case": "RE05",
+              "requirement": "metabase",
+              "structurally_linked": true
+            },
+            {
+              "case": "RE06",
+              "requirement": "etl",
+              "structurally_linked": true
+            },
+            {
+              "case": "RE10",
+              "requirement": "community_management",
+              "structurally_linked": true
+            }
+          ]
+        }
+      }
+    },
+    "confirmation": {
+      "pairs": 10,
+      "sha256": "92ec9b8fb2d119c62262abeebe1149a38306338d56455f69b32103b93ab3ff16",
+      "baseline_v2": {
+        "extraction": {
+          "cv": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.8929,
+            "f1": 0.9434
+          },
+          "offer": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9697,
+            "f1": 0.9846
+          },
+          "combined": {
+            "tp": 57,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.9344,
+            "f1": 0.9661
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 33,
+          "status_correct": 25,
+          "status_agreement": 0.7576,
+          "priority_correct": 32,
+          "priority_agreement": 0.9697,
+          "per_status": {
+            "matched": {
+              "tp": 14,
+              "fp": 4,
+              "fn": 4,
+              "precision": 0.7778,
+              "recall": 0.7778,
+              "f1": 0.7778
+            },
+            "missing": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231
+            },
+            "uncertain": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 4,
+              "precision": 0.7143,
+              "recall": 0.5556,
+              "f1": 0.625
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 14,
+              "uncertain": 2,
+              "undetected": 1,
+              "missing": 1
+            },
+            "missing": {
+              "missing": 6
+            },
+            "uncertain": {
+              "uncertain": 5,
+              "matched": 4
+            },
+            "extra_requirement": {}
+          }
+        },
+        "coverage": {
+          "comparable": 10,
+          "exact_scores": 6,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 8.9,
+          "mean_signed_error_points": 7.3,
+          "max_abs_error_points": 38
+        },
+        "latency_ms": {
+          "runs": 50,
+          "p50": 3.671,
+          "p95": 6.446
+        },
+        "cases": [
+          {
+            "id": "CF01",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "CF02",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "azure",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 88
+          },
+          {
+            "id": "CF03",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "moodle",
+                "expected": "matched",
+                "actual": "uncertain"
+              },
+              {
+                "id": "sql",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CF04",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "cegid",
+                "expected": "matched",
+                "actual": "uncertain"
+              },
+              {
+                "id": "sap",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 86
+          },
+          {
+            "id": "CF05",
+            "cv_missing": [
+              "service_client"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 70,
+            "predicted_score": 70
+          },
+          {
+            "id": "CF06",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CF07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CF08",
+            "cv_missing": [
+              "scada"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "scada"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 83,
+            "predicted_score": 75
+          },
+          {
+            "id": "CF09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CF10",
+            "cv_missing": [
+              "redaction_web"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "redaction_web",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "seo",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 71
+          }
+        ],
+        "recommendation_checks": {
+          "total": 32,
+          "structurally_linked": 32,
+          "grounded_in_reference": 25,
+          "gap_requirements": 15,
+          "gap_requirements_with_advice": 11,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 0.7812,
+          "reference_gap_advice_rate": 0.7333,
+          "discrepancies": [
+            {
+              "case": "CF02",
+              "requirement": "azure",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF03",
+              "requirement": "moodle",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF03",
+              "requirement": "sql",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF04",
+              "requirement": "sap",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF04",
+              "requirement": "cegid",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF10",
+              "requirement": "seo",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF10",
+              "requirement": "redaction_web",
+              "structurally_linked": true
+            }
+          ]
+        }
+      },
+      "current": {
+        "extraction": {
+          "cv": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.8929,
+            "f1": 0.9434
+          },
+          "offer": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9697,
+            "f1": 0.9846
+          },
+          "combined": {
+            "tp": 57,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.9344,
+            "f1": 0.9661
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 33,
+          "status_correct": 24,
+          "status_agreement": 0.7273,
+          "priority_correct": 32,
+          "priority_agreement": 0.9697,
+          "per_status": {
+            "matched": {
+              "tp": 13,
+              "fp": 4,
+              "fn": 5,
+              "precision": 0.7647,
+              "recall": 0.7222,
+              "f1": 0.7429
+            },
+            "missing": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231
+            },
+            "uncertain": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 4,
+              "precision": 0.625,
+              "recall": 0.5556,
+              "f1": 0.5882
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 13,
+              "uncertain": 3,
+              "undetected": 1,
+              "missing": 1
+            },
+            "missing": {
+              "missing": 6
+            },
+            "uncertain": {
+              "uncertain": 5,
+              "matched": 4
+            },
+            "extra_requirement": {}
+          }
+        },
+        "coverage": {
+          "comparable": 10,
+          "exact_scores": 5,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 13.2,
+          "mean_signed_error_points": 3,
+          "max_abs_error_points": 43
+        },
+        "latency_ms": {
+          "runs": 50,
+          "p50": 4.341,
+          "p95": 10.811
+        },
+        "cases": [
+          {
+            "id": "CF01",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "CF02",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "azure",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 88
+          },
+          {
+            "id": "CF03",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "moodle",
+                "expected": "matched",
+                "actual": "uncertain"
+              },
+              {
+                "id": "sql",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CF04",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "cegid",
+                "expected": "matched",
+                "actual": "uncertain"
+              },
+              {
+                "id": "sap",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 86
+          },
+          {
+            "id": "CF05",
+            "cv_missing": [
+              "service_client"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 70,
+            "predicted_score": 70
+          },
+          {
+            "id": "CF06",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "CF07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "autocad",
+                "expected": "matched",
+                "actual": "uncertain"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 0
+          },
+          {
+            "id": "CF08",
+            "cv_missing": [
+              "scada"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [
+              "scada"
+            ],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 83,
+            "predicted_score": 75
+          },
+          {
+            "id": "CF09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "CF10",
+            "cv_missing": [
+              "redaction_web"
+            ],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [
+              {
+                "id": "redaction_web",
+                "expected": "matched",
+                "actual": "missing"
+              },
+              {
+                "id": "seo",
+                "expected": "uncertain",
+                "actual": "matched"
+              }
+            ],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 71
+          }
+        ],
+        "recommendation_checks": {
+          "total": 32,
+          "structurally_linked": 32,
+          "grounded_in_reference": 24,
+          "gap_requirements": 15,
+          "gap_requirements_with_advice": 11,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 0.75,
+          "reference_gap_advice_rate": 0.7333,
+          "discrepancies": [
+            {
+              "case": "CF02",
+              "requirement": "azure",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF03",
+              "requirement": "moodle",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF03",
+              "requirement": "sql",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF04",
+              "requirement": "sap",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF04",
+              "requirement": "cegid",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF07",
+              "requirement": "autocad",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF10",
+              "requirement": "seo",
+              "structurally_linked": true
+            },
+            {
+              "case": "CF10",
+              "requirement": "redaction_web",
+              "structurally_linked": true
+            }
+          ]
+        }
+      }
+    },
+    "original": {
+      "pairs": 22,
+      "sha256": "ab7715edcccc803f197a17119d4866c08596133078412f7dd82e3132a9e4a726",
+      "baseline_v2": {
+        "extraction": {
+          "cv": {
+            "tp": 65,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9701,
+            "recall": 1.0,
+            "f1": 0.9848
+          },
+          "offer": {
+            "tp": 76,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "combined": {
+            "tp": 141,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.986,
+            "recall": 1.0,
+            "f1": 0.993
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 76,
+          "status_correct": 76,
+          "status_agreement": 1.0,
+          "priority_correct": 76,
+          "priority_agreement": 1.0,
+          "per_status": {
+            "matched": {
+              "tp": 50,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "missing": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "uncertain": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 50
+            },
+            "missing": {
+              "missing": 16
+            },
+            "uncertain": {
+              "uncertain": 10
+            },
+            "extra_requirement": {}
+          }
+        },
+        "coverage": {
+          "comparable": 21,
+          "exact_scores": 21,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 0,
+          "mean_signed_error_points": 0,
+          "max_abs_error_points": 0
+        },
+        "latency_ms": {
+          "runs": 110,
+          "p50": 2.695,
+          "p95": 5.966
+        },
+        "cases": [
+          {
+            "id": "SM01",
+            "cv_missing": [],
+            "cv_extra": [
+              "statistiques"
+            ],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 75,
+            "predicted_score": 75
+          },
+          {
+            "id": "SM02",
+            "cv_missing": [],
+            "cv_extra": [
+              "autonomie"
+            ],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "SM03",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 89,
+            "predicted_score": 89
+          },
+          {
+            "id": "SM04",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 69,
+            "predicted_score": 69
+          },
+          {
+            "id": "SM05",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "SM06",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 69,
+            "predicted_score": 69
+          },
+          {
+            "id": "SM07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 56,
+            "predicted_score": 56
+          },
+          {
+            "id": "SM08",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 100
+          },
+          {
+            "id": "SM09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 60,
+            "predicted_score": 60
+          },
+          {
+            "id": "SM10",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 88,
+            "predicted_score": 88
+          },
+          {
+            "id": "SM11",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 89,
+            "predicted_score": 89
+          },
+          {
+            "id": "SM12",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 70,
+            "predicted_score": 70
+          },
+          {
+            "id": "SM13",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 100
+          },
+          {
+            "id": "SM14",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 89,
+            "predicted_score": 89
+          },
+          {
+            "id": "SM15",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 63,
+            "predicted_score": 63
+          },
+          {
+            "id": "SM16",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "SM17",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 70,
+            "predicted_score": 70
+          },
+          {
+            "id": "SM18",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": null,
+            "predicted_score": null
+          },
+          {
+            "id": "SM19",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "SM20",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "SM21",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "SM22",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 0,
+            "predicted_score": 0
+          }
+        ],
+        "recommendation_checks": {
+          "total": 76,
+          "structurally_linked": 76,
+          "grounded_in_reference": 76,
+          "gap_requirements": 26,
+          "gap_requirements_with_advice": 26,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 1.0,
+          "reference_gap_advice_rate": 1.0,
+          "discrepancies": []
+        }
+      },
+      "current": {
+        "extraction": {
+          "cv": {
+            "tp": 65,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9701,
+            "recall": 1.0,
+            "f1": 0.9848
+          },
+          "offer": {
+            "tp": 76,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "combined": {
+            "tp": 141,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.986,
+            "recall": 1.0,
+            "f1": 0.993
+          }
+        },
+        "comparison": {
+          "requirements_in_reference": 76,
+          "status_correct": 76,
+          "status_agreement": 1.0,
+          "priority_correct": 76,
+          "priority_agreement": 1.0,
+          "per_status": {
+            "matched": {
+              "tp": 50,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "missing": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "uncertain": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "confusion": {
+            "matched": {
+              "matched": 50
+            },
+            "missing": {
+              "missing": 16
+            },
+            "uncertain": {
+              "uncertain": 10
+            },
+            "extra_requirement": {}
+          }
+        },
+        "coverage": {
+          "comparable": 21,
+          "exact_scores": 21,
+          "missing_scores": 0,
+          "unexpected_scores": 0,
+          "mae_points": 0,
+          "mean_signed_error_points": 0,
+          "max_abs_error_points": 0
+        },
+        "latency_ms": {
+          "runs": 110,
+          "p50": 3.123,
+          "p95": 7.952
+        },
+        "cases": [
+          {
+            "id": "SM01",
+            "cv_missing": [],
+            "cv_extra": [
+              "statistiques"
+            ],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 75,
+            "predicted_score": 75
+          },
+          {
+            "id": "SM02",
+            "cv_missing": [],
+            "cv_extra": [
+              "autonomie"
+            ],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "SM03",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 89,
+            "predicted_score": 89
+          },
+          {
+            "id": "SM04",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 69,
+            "predicted_score": 69
+          },
+          {
+            "id": "SM05",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "SM06",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 69,
+            "predicted_score": 69
+          },
+          {
+            "id": "SM07",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 56,
+            "predicted_score": 56
+          },
+          {
+            "id": "SM08",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 100
+          },
+          {
+            "id": "SM09",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 60,
+            "predicted_score": 60
+          },
+          {
+            "id": "SM10",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 88,
+            "predicted_score": 88
+          },
+          {
+            "id": "SM11",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 89,
+            "predicted_score": 89
+          },
+          {
+            "id": "SM12",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 70,
+            "predicted_score": 70
+          },
+          {
+            "id": "SM13",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 100,
+            "predicted_score": 100
+          },
+          {
+            "id": "SM14",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 89,
+            "predicted_score": 89
+          },
+          {
+            "id": "SM15",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 63,
+            "predicted_score": 63
+          },
+          {
+            "id": "SM16",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 50,
+            "predicted_score": 50
+          },
+          {
+            "id": "SM17",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 70,
+            "predicted_score": 70
+          },
+          {
+            "id": "SM18",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": null,
+            "predicted_score": null
+          },
+          {
+            "id": "SM19",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 57,
+            "predicted_score": 57
+          },
+          {
+            "id": "SM20",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 43,
+            "predicted_score": 43
+          },
+          {
+            "id": "SM21",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 86,
+            "predicted_score": 86
+          },
+          {
+            "id": "SM22",
+            "cv_missing": [],
+            "cv_extra": [],
+            "requirements_missing": [],
+            "requirements_extra": [],
+            "status_errors": [],
+            "priority_errors": [],
+            "reference_score": 0,
+            "predicted_score": 0
+          }
+        ],
+        "recommendation_checks": {
+          "total": 76,
+          "structurally_linked": 76,
+          "grounded_in_reference": 76,
+          "gap_requirements": 26,
+          "gap_requirements_with_advice": 26,
+          "structurally_linked_rate": 1.0,
+          "grounded_in_reference_rate": 1.0,
+          "reference_gap_advice_rate": 1.0,
+          "discrepancies": []
+        }
+      }
+    }
+  }
+}

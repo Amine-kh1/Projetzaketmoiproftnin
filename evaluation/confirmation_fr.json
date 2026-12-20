@@ -1,0 +1,96 @@
+{
+  "version": "confirmation-fr-1.0",
+  "description": "Dernière série de paires fictives figée avant l’évaluation finale. Les scénarios diffèrent des exemples déjà utilisés pour le diagnostic.",
+  "cases": [
+    {
+      "id": "CF01",
+      "domain": "Supervision informatique",
+      "scenario": "Équipe externe chargée seule de l’outil et missions propres au candidat.",
+      "cv": "La société mandatée exploitait seule Splunk. Je gérais les droits Linux et j’ai écrit deux scripts Bash pour nos sauvegardes.",
+      "offer": "Prérequis : Splunk et Linux.\nAtout : Bash.",
+      "cv_skills": ["splunk", "linux", "bash"],
+      "requirements": {"splunk": ["required", "uncertain"], "linux": ["required", "matched"], "bash": ["preferred", "matched"]}
+    },
+    {
+      "id": "CF02",
+      "domain": "Infrastructures cloud",
+      "scenario": "Manque d’occasion de pratiquer et séparation entre fournisseurs.",
+      "cv": "J’ai provisionné quatre instances sur Google Cloud. Je n’ai pas eu l’occasion de configurer Azure. J’ai utilisé Terraform pour répliquer l’environnement de test.",
+      "offer": "Prérequis : Azure et Terraform.\nAtouts : GCP et AWS.",
+      "cv_skills": ["gcp", "azure", "terraform"],
+      "requirements": {"azure": ["required", "uncertain"], "terraform": ["required", "matched"], "gcp": ["preferred", "matched"], "aws": ["preferred", "missing"]}
+    },
+    {
+      "id": "CF03",
+      "domain": "Formation numérique",
+      "scenario": "Inscription à un futur atelier et pratique affirmative d’une plateforme distincte.",
+      "cv": "J’ai publié et mis à jour les exercices de deux cours dans Moodle. Je suis inscrit au prochain atelier sur SQL, prévu dans six semaines.",
+      "offer": "Compétences indispensables : Moodle et SQL.\nAtouts : WordPress.",
+      "cv_skills": ["moodle", "sql"],
+      "requirements": {"moodle": ["required", "matched"], "sql": ["required", "uncertain"], "wordpress": ["preferred", "missing"]}
+    },
+    {
+      "id": "CF04",
+      "domain": "Gestion de la paie",
+      "scenario": "Tâche réalisée sur un produit et deuxième outil seulement administré ailleurs.",
+      "cv": "Je préparais les écritures de paie dans Cegid. Le siège utilise SAP sans que j’y sois intervenu. Je vérifiais les totaux dans Excel.",
+      "offer": "Prérequis : SAP et Excel.\nAtout : Cegid.",
+      "cv_skills": ["cegid", "sap", "excel"],
+      "requirements": {"sap": ["required", "uncertain"], "excel": ["required", "matched"], "cegid": ["preferred", "matched"]}
+    },
+    {
+      "id": "CF05",
+      "domain": "Tourisme et hôtellerie",
+      "scenario": "Réservation en anglais, niveau explicite suffisant et niveau français inférieur au minimum.",
+      "cv": "Je traitais les réservations et demandes des clients dans Salesforce. Anglais C1, français B2, espagnol B1.",
+      "offer": "Prérequis : anglais B2, français C1 et Salesforce.\nSouhaité : espagnol B1.",
+      "cv_skills": ["service_client", "salesforce", "anglais", "francais", "espagnol"],
+      "requirements": {"anglais": ["required", "matched"], "francais": ["required", "uncertain"], "salesforce": ["required", "matched"], "espagnol": ["preferred", "matched"]}
+    },
+    {
+      "id": "CF06",
+      "domain": "Systèmes embarqués",
+      "scenario": "Une compétence spécialisée acquise et une expérience de durée insuffisante sur un autre langage.",
+      "cv": "J’ai développé un lecteur série en Rust 1.80. J’ai pratiqué le C++ pendant cinq mois pour mettre à jour le micrologiciel du banc de test.",
+      "offer": "Prérequis : Rust.\nUn an d’expérience en C++ est nécessaire.\nAtout : Bash.",
+      "cv_skills": ["rust", "cpp"],
+      "requirements": {"rust": ["required", "matched"], "cpp": ["required", "uncertain"], "bash": ["preferred", "missing"]}
+    },
+    {
+      "id": "CF07",
+      "domain": "Gestion de chantier",
+      "scenario": "Deux logiciels du même métier et une durée supérieure à un an.",
+      "cv": "Pendant quinze mois, j’ai mis à jour les plans de réservation dans AutoCAD. La maquette BIM était modifiée par l’ingénieur de l’équipe sur Revit.",
+      "offer": "Prérequis : un an de pratique d’AutoCAD.\nRevit obligatoire.\nAtout : Tekla Structures.",
+      "cv_skills": ["autocad", "revit"],
+      "requirements": {"autocad": ["required", "matched"], "revit": ["required", "uncertain"], "tekla_structures": ["preferred", "missing"]}
+    },
+    {
+      "id": "CF08",
+      "domain": "Énergie et maintenance",
+      "scenario": "Technologie citée comme contexte de l’employeur et trace d’un outil utilisé par le candidat.",
+      "cv": "J’ai contrôlé des alarmes de consommation depuis le système SCADA et comparé les écarts journaliers dans Excel.",
+      "offer": "À propos de nous\nLa maison mère commercialise des connecteurs Tableau Software.\nMissions : exploitation de SCADA.\nPrérequis : Excel.\nAtout : Power BI.",
+      "cv_skills": ["scada", "excel"],
+      "requirements": {"scada": ["standard", "matched"], "excel": ["required", "matched"], "power_bi": ["preferred", "missing"]}
+    },
+    {
+      "id": "CF09",
+      "domain": "Qualité logicielle",
+      "scenario": "Réalisation de tests fonctionnels et négation explicite d’un outil d’automatisation.",
+      "cv": "J’ai exécuté la recette fonctionnelle des parcours de commande et documenté les anomalies dans Jira. Aucune pratique de Playwright à ce jour.",
+      "offer": "Prérequis : tests logiciels, Playwright.\nAtouts : Jira et Git.",
+      "cv_skills": ["tests_logiciels", "jira", "playwright"],
+      "requirements": {"tests_logiciels": ["required", "matched"], "playwright": ["required", "uncertain"], "jira": ["preferred", "matched"], "git": ["preferred", "missing"]}
+    },
+    {
+      "id": "CF10",
+      "domain": "Édition et communication",
+      "scenario": "Action de rédaction réelle, collaboration sans mise en œuvre du référencement.",
+      "cv": "Je rédigeais les contenus du site et mettais en ligne les articles dans WordPress. Je participais aux réunions SEO sans réaliser d’optimisation.",
+      "offer": "Missions : rédaction web et publication sur WordPress.\nPrérequis : SEO.",
+      "cv_skills": ["redaction_web", "wordpress", "seo"],
+      "requirements": {"redaction_web": ["standard", "matched"], "wordpress": ["standard", "matched"], "seo": ["required", "uncertain"]}
+    }
+  ]
+}

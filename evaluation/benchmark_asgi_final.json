@@ -1,0 +1,254 @@
+{
+  "release": "5.0.0",
+  "description": "Comparaison de deux chemins de sérialisation de la réponse HTTP avec le même moteur.",
+  "setup": {
+    "platform": "Windows",
+    "python": "3.13.5",
+    "uvicorn": "0.52.0",
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.4",
+    "starlette": "1.3.1",
+    "server": "Un seul processus Uvicorn et un port éphémère sur 127.0.0.1. Boucle événementielle, pool de threads et moteur partagés. Ordre des variantes inversé entre les tours.",
+    "baseline": "Validation stricte dans la route, retour du modèle Pydantic, traitement de la réponse par FastAPI.",
+    "candidate": "Validation stricte et encodage TypeAdapter en octets JSON dans la même exécution de la route synchrone.",
+    "workloads": {
+      "documents": "52 paires fictives en rotation, avec une référence neutre différente par requête. CV texte et offre texte.",
+      "context_replay": "Contexte chiffré de l’exemple de vérification sur la même instance, exclusion de Power BI."
+    },
+    "corpora": [
+      "alternatives_fr.json",
+      "challenge_fr.json",
+      "confirmation_fr.json"
+    ],
+    "semantic_search": false,
+    "rounds_per_variant": 6,
+    "requests_per_round": 64,
+    "warmup_requests_per_variant": 24,
+    "requests_per_variant_and_profile": 384,
+    "measured_interval": "Aller-retour HTTP et lecture du JSON, connexions réutilisées. Premier chargement du modèle et émission du contexte hors chronométrage.",
+    "measurement_driver": "evaluation.benchmark_http.timed_round et summarize, pilotés par un script de comparaison temporaire."
+  },
+  "compatibility": {
+    "complete_json_equal_cases": 52,
+    "total_cases": 52
+  },
+  "scenarios": [
+    {
+      "profile": "documents",
+      "concurrency": 1,
+      "baseline": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 3.756,
+        "p95_ms": 5.108,
+        "successful_requests_per_second": 251.14,
+        "round_seconds": [
+          0.2547,
+          0.275,
+          0.3035,
+          0.2013,
+          0.2544,
+          0.2402
+        ]
+      },
+      "candidate": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 3.726,
+        "p95_ms": 5.101,
+        "successful_requests_per_second": 255.32,
+        "round_seconds": [
+          0.272,
+          0.2495,
+          0.2389,
+          0.2453,
+          0.2469,
+          0.2514
+        ]
+      }
+    },
+    {
+      "profile": "documents",
+      "concurrency": 4,
+      "baseline": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 14.557,
+        "p95_ms": 19.53,
+        "successful_requests_per_second": 265.53,
+        "round_seconds": [
+          0.2577,
+          0.2154,
+          0.2256,
+          0.2712,
+          0.2492,
+          0.2271
+        ]
+      },
+      "candidate": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 13.059,
+        "p95_ms": 19.701,
+        "successful_requests_per_second": 284.72,
+        "round_seconds": [
+          0.2396,
+          0.211,
+          0.2414,
+          0.2367,
+          0.2058,
+          0.2141
+        ]
+      }
+    },
+    {
+      "profile": "documents",
+      "concurrency": 8,
+      "baseline": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 28.483,
+        "p95_ms": 38.768,
+        "successful_requests_per_second": 269.15,
+        "round_seconds": [
+          0.2274,
+          0.2429,
+          0.2233,
+          0.2634,
+          0.2333,
+          0.2364
+        ]
+      },
+      "candidate": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 25.73,
+        "p95_ms": 36.704,
+        "successful_requests_per_second": 286.87,
+        "round_seconds": [
+          0.2045,
+          0.2133,
+          0.2114,
+          0.2673,
+          0.2283,
+          0.2137
+        ]
+      }
+    },
+    {
+      "profile": "context_replay",
+      "concurrency": 1,
+      "baseline": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 2.55,
+        "p95_ms": 3.523,
+        "successful_requests_per_second": 363.83,
+        "round_seconds": [
+          0.1578,
+          0.1533,
+          0.1999,
+          0.176,
+          0.1716,
+          0.1968
+        ]
+      },
+      "candidate": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 2.327,
+        "p95_ms": 3.308,
+        "successful_requests_per_second": 380.41,
+        "round_seconds": [
+          0.1559,
+          0.1613,
+          0.1587,
+          0.2006,
+          0.1682,
+          0.1647
+        ]
+      }
+    },
+    {
+      "profile": "context_replay",
+      "concurrency": 4,
+      "baseline": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 11.339,
+        "p95_ms": 18.236,
+        "successful_requests_per_second": 321.25,
+        "round_seconds": [
+          0.2371,
+          0.2115,
+          0.1944,
+          0.1673,
+          0.1571,
+          0.2279
+        ]
+      },
+      "candidate": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 9.915,
+        "p95_ms": 14.616,
+        "successful_requests_per_second": 373.95,
+        "round_seconds": [
+          0.1563,
+          0.1708,
+          0.2085,
+          0.1515,
+          0.1485,
+          0.1913
+        ]
+      }
+    },
+    {
+      "profile": "context_replay",
+      "concurrency": 8,
+      "baseline": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 20.868,
+        "p95_ms": 29.771,
+        "successful_requests_per_second": 351.39,
+        "round_seconds": [
+          0.1528,
+          0.2015,
+          0.1707,
+          0.1671,
+          0.1938,
+          0.207
+        ]
+      },
+      "candidate": {
+        "requests": 384,
+        "successes": 384,
+        "errors": {},
+        "p50_ms": 17.784,
+        "p95_ms": 30.801,
+        "successful_requests_per_second": 391.35,
+        "round_seconds": [
+          0.1527,
+          0.14,
+          0.1453,
+          0.1399,
+          0.1897,
+          0.2137
+        ]
+      }
+    }
+  ],
+  "limitation": "Les mesures caractérisent le poste de développement et ce protocole. Un diagnostic séparé avec deux processus Uvicorn a donné des résultats mixtes et des latences plus élevées pour la variante sur les textes distincts."
+}

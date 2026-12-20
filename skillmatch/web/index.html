@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Recherchez des offres publiées et comparez les exigences avec votre CV.">
+  <title>SkillMatch IA · Analyse de candidature</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#main" aria-label="SkillMatch IA, début de page">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>SkillMatch<span class="brand-ai"> IA</span></span>
+      </a>
+      <button type="button" class="button button-quiet" id="reset-button" disabled>
+        <span class="reset-icon" aria-hidden="true"></span> Tout effacer
+      </button>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <div class="hero">
+      <div>
+        <h1>Comparez votre CV <span>aux offres publiées.</span></h1>
+        <p>Recherchez un poste, sélectionnez les annonces qui vous intéressent et comparez leurs exigences avec votre CV.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-doc art-doc-cv"><i></i><b></b><b></b><b></b></div>
+        <div class="art-doc art-doc-offer"><i></i><b></b><b></b><b></b></div>
+        <div class="art-match"><span></span></div>
+      </div>
+    </div>
+
+    <nav class="workspace-nav" aria-label="Étapes de l’analyse">
+      <div class="workspace-steps">
+        <button class="step active" id="documents-step" type="button" aria-current="step" aria-controls="documents-panel">
+          <span class="step-count">1</span> Recherche et CV
+        </button>
+        <span class="step-divider" aria-hidden="true"></span>
+        <button class="step" id="results-step" type="button" aria-controls="results-panel" disabled>
+          <span class="step-count">2</span> Résultats
+        </button>
+      </div>
+    </nav>
+
+    <section id="documents-panel" class="workspace" aria-label="Recherche d’offres et préparation du CV">
+        <div class="input-grid">
+          <div class="input-column">
+            <div class="input-heading">
+              <span class="panel-icon icon-file" aria-hidden="true"></span>
+              <h2>Votre CV</h2>
+            </div>
+            <div class="mode-bar">
+              <div class="segmented" role="group" aria-label="Mode de saisie du CV">
+                <button type="button" id="mode-file" aria-pressed="true" aria-controls="file-mode">Importer un fichier</button>
+                <button type="button" id="mode-text" aria-pressed="false" aria-controls="text-mode">Coller le texte</button>
+              </div>
+            </div>
+            <div id="file-mode">
+              <input class="visually-hidden" type="file" id="cv-file" accept=".pdf,.docx" aria-label="Importer un CV au format PDF ou DOCX" tabindex="-1">
+              <button type="button" class="dropzone" id="dropzone" aria-describedby="file-help">
+                <span class="upload-icon" aria-hidden="true"></span>
+                <strong id="drop-title">Glissez votre CV ici</strong>
+                <span id="drop-text">ou <span class="drop-link">choisissez un fichier</span></span>
+                <small id="file-help">PDF ou DOCX · 8 Mio maximum</small>
+              </button>
+              <div class="file-actions" id="file-actions" hidden>
+                <button type="button" class="button button-secondary preview-button" id="preview-cv" aria-expanded="false" aria-controls="cv-preview">Vérifier le texte extrait</button>
+                <button type="button" class="button button-quiet clear-file" id="clear-file">Retirer le fichier</button>
+              </div>
+              <div class="cv-preview" id="cv-preview" hidden>
+                <p class="preview-status" id="preview-status" role="status"></p>
+                <p class="notice notice-error" id="preview-error" role="alert" hidden></p>
+                <div id="preview-warnings"></div>
+                <label for="preview-text" id="preview-label" hidden>Texte extrait du CV</label>
+                <textarea id="preview-text" rows="7" readonly hidden></textarea>
+                <button type="button" class="button button-secondary preview-button" id="edit-extracted-cv" hidden>Modifier ce texte</button>
+              </div>
+            </div>
+            <div id="text-mode" hidden>
+              <label class="visually-hidden" for="cv-text">Texte de votre CV</label>
+              <textarea id="cv-text" maxlength="40000" placeholder="Collez les expériences, projets, formations et compétences figurant dans votre CV." aria-describedby="cv-count"></textarea>
+              <p class="counter" id="cv-count">0 / 40 000 caractères</p>
+            </div>
+            <div class="cv-suggestions">
+              <button type="button" class="button button-secondary" id="suggest-jobs" aria-controls="suggestion-list suggestion-status">Suggérer des recherches à partir de mon CV</button>
+              <p id="suggestion-status" class="provider-note" role="status"></p>
+              <div id="suggestion-list" class="suggestion-list" role="group" aria-label="Mots-clés proposés"></div>
+              <div id="suggestion-warnings"></div>
+              <p id="suggestion-error" class="notice notice-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="input-column">
+            <div class="input-heading">
+              <span class="panel-icon icon-offer" aria-hidden="true"></span>
+              <h2>Rechercher des offres</h2>
+            </div>
+            <form id="jobs-form" class="jobs-form" autocomplete="off">
+              <label for="jobs-query">Poste ou mots-clés</label>
+              <input id="jobs-query" type="search" maxlength="120" placeholder="Ex. stage data analyst" required>
+              <label for="jobs-location">Ville ou région</label>
+              <input id="jobs-location" type="text" maxlength="100" value="Casablanca, Maroc" required>
+              <button class="button button-primary search-jobs" id="jobs-search" type="submit"><span class="search-icon" aria-hidden="true"></span><span id="jobs-search-label">Rechercher les offres</span></button>
+            </form>
+            <p class="provider-note" id="jobs-provider" role="status">Vérification des sources d’offres…</p>
+            <p class="provider-note">Votre CV et les suggestions sont traités sur cet ordinateur. Vous choisissez les mots-clés avant de lancer la recherche.</p>
+            <p class="notice notice-error jobs-error" id="jobs-error" role="alert" hidden></p>
+          </div>
+        </div>
+        <section id="jobs-panel" class="jobs-panel" aria-labelledby="jobs-title" hidden>
+          <div class="jobs-header">
+            <div><h2 id="jobs-title" tabindex="-1" aria-describedby="jobs-summary">Résultats de recherche</h2><p id="jobs-summary"></p></div>
+            <p id="jobs-selected" class="selected-count" role="status">0 / 5 sélectionnées</p>
+          </div>
+          <p class="jobs-guidance" id="jobs-guidance" hidden>Sélectionnez jusqu’à cinq offres dont la description est disponible.</p>
+          <div class="jobs-list" id="jobs-list"></div>
+        </section>
+        <p class="notice notice-error form-error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <p class="privacy-note"><span class="privacy-icon" aria-hidden="true"></span> Traitement local · Aucun document enregistré par l’application.</p>
+          <button type="button" class="button button-primary" id="analyze-button" disabled>
+            <span id="analyze-label">Analyser les offres sélectionnées</span><span class="action-arrow" aria-hidden="true"></span>
+          </button>
+        </div>
+    </section>
+
+    <section id="results-panel" aria-label="Résultats de l’analyse" hidden>
+      <div class="batch-actions" id="batch-actions" hidden>
+        <button type="button" class="button button-secondary" id="back-comparison"><span aria-hidden="true">‹</span> Toutes les offres</button>
+      </div>
+      <div class="result-toolbar">
+        <div><h2 id="results-title" tabindex="-1">Bilan de correspondance</h2><p id="analysis-context" hidden></p><p id="result-job-link" hidden></p></div>
+        <button type="button" id="export-button" class="button button-secondary">
+          <span class="download-icon" aria-hidden="true"></span><span>Exporter le bilan HTML</span>
+        </button>
+      </div>
+      <p class="notice notice-info" id="edits-notice" hidden>Ce bilan correspond à la dernière analyse. Relancez l’analyse pour appliquer vos modifications.</p>
+      <p class="notice notice-error" id="result-error" role="alert" hidden></p>
+      <div id="result-warnings"></div>
+      <div class="comparison-overview" id="comparison-overview" hidden></div>
+      <div id="result-content"></div>
+    </section>
+    <p class="visually-hidden" id="live-status" role="status" aria-atomic="true"></p>
+  </main>
+
+</body>
+</html>

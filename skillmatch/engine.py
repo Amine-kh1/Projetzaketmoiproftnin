@@ -1,0 +1,902 @@
+"""Transparent French-first extraction and comparison of CV and offer text."""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from bisect import bisect_right
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import NamedTuple
+
+from .alternatives import partition_alternatives
+from .documents import prepare_text
+from .open_requirements import find_open_requirements
+from .scoring import calculate_coverage
+from .semantics import concept_spans, spelling_index, spelling_spans
+
+
+_CATALOG = {
+    item["id"]: item
+    for item in json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
+}
+_WEIGHTS = {"required": 3, "standard": 2, "preferred": 1}
+_SECTION_TITLES = {
+    "other": "Autres informations",
+    "missions": "Missions",
+    "required": "Prérequis",
+    "preferred": "Compétences souhaitées",
+}
+_SECTION_HEADINGS = {
+    "missions": (
+        "missions", "vos missions", "les missions", "principales missions",
+        "missions principales", "missions et responsabilités", "responsabilités", "vos responsabilités", "activités",
+        "activités principales", "ce que vous ferez",
+    ),
+    "required": (
+        "prérequis", "pré requis", "profil recherché", "profil requis", "profil attendu",
+        "votre profil", "profil souhaité", "critères de sélection", "profil et compétences",
+        "profil", "exigences", "exigences du poste", "exigences obligatoires",
+        "compétence requise", "compétences requises", "compétences attendues", "compétences obligatoires",
+        "compétences indispensables", "qualifications requises", "critères obligatoires",
+        "critères requis", "critères indispensables", "qualités requises", "obligatoire", "indispensable",
+        "formation et expérience",
+    ),
+    "preferred": (
+        "compétence souhaitée", "compétences souhaitées", "qualifications souhaitées", "critères souhaités",
+        "compétences appréciées", "compétences facultatives", "compétences optionnelles", "qualités souhaitées",
+        "souhaité", "souhaitée", "souhaités", "souhaitées", "atout", "atouts", "atouts appréciés", "atouts souhaités",
+        "serait un plus", "un plus", "les plus", "bonus", "apprécié", "facultatif", "optionnel",
+    ),
+    "other": (
+        "autres informations", "à propos", "à propos de nous", "contexte", "notre entreprise", "l'entreprise",
+        "l'offre", "présentation", "présentation de l'entreprise", "avantages", "conditions",
+        "conditions de travail", "candidature", "comment postuler", "compétences",
+        "compétences techniques", "compétences recherchées", "environnement technique",
+        "stack", "stack technique", "technologies", "outils", "logiciels", "langages",
+    ),
+}
+_ENGLISH_SECTION_HEADINGS = {
+    "missions": (
+        "responsibilities", "key responsibilities", "your responsibilities", "job responsibilities",
+        "what you'll do", "what you will do", "what you'll be doing", "your role", "about the role",
+        "duties and responsibilities",
+    ),
+    "required": (
+        "requirements", "job requirements", "minimum requirements", "required qualifications",
+        "minimum qualifications", "basic qualifications", "required skills", "essential skills",
+        "must have", "must haves", "what you'll need", "what you will need",
+    ),
+    "preferred": (
+        "preferred qualifications", "preferred skills", "desirable qualifications", "desired skills",
+        "nice to have", "nice to haves", "bonus points",
+    ),
+    "other": (
+        "qualifications", "skills", "technical skills", "what you bring", "what you'll bring",
+        "what we are looking for", "what we're looking for", "what we look for",
+        "your skills", "your profile", "the role",
+    ),
+}
+_ENGLISH_INFORMATIONAL_HEADINGS = {
+    "about us", "about the company", "about our company", "company overview", "who we are", "our team",
+    "benefits", "our benefits", "employee benefits", "what we offer", "perks", "perks and benefits",
+    "perks & benefits", "benefits and perks", "salary and benefits", "compensation and benefits",
+    "compensation & benefits", "why join us", "how to apply",
+    "equal opportunity", "equal opportunity statement",
+}
+_ENGLISH_HEADINGS = {heading: kind for kind, headings in _ENGLISH_SECTION_HEADINGS.items() for heading in headings}
+_ENGLISH_HEADINGS.update(dict.fromkeys(_ENGLISH_INFORMATIONAL_HEADINGS, "other"))
+_ENGLISH_WAIVER = re.compile(
+    r"\bno\b[^\n;!?]{0,160}?\b(?:required|needed|necessary|mandatory|expected)\b"
+    r"|\b(?:not|never)\s+(?:strictly\s+)?(?:required|needed|necessary|mandatory|essential|expected)\b"
+    r"|\b(?:do(?:es)? not|do(?:es)?n['’]t)\s+(?:need|require)\b|\bno need (?:for|to)\b",
+    re.IGNORECASE,
+)
+_ENGLISH_CLAUSE_BREAK = re.compile(r"[;\n]|[.!?](?=\s|$)|\b(?:but|however|whereas)\b", re.IGNORECASE)
+_DASHES = str.maketrans("’‘‐‑‒–—−", "''------")
+_NON_ASCII = re.compile(r"[^\x00-\x7f]")
+_ALIAS_SPACES = re.compile(r"[\s-]+")
+_BREAK = re.compile(r"\n|[.!?;](?=\s|$)|\b(?:mais|tandis que|alors que|en revanche|cependant|toutefois)\b")
+_JOIN = re.compile(r"(?:[\s,/&+•-]|\b(?:et|ou|ni|ainsi que)\b)+")
+_REQUIRED = re.compile(
+    r"\b(?:obligatoire|imperative?|indispensable|exigee?|necessaire|requise?)s?\b"
+    r"|\bau (?:moins|minimum)\b|\bminimum requis\b"
+)
+_PREFERRED = re.compile(
+    r"\b(?:souhaite|apprecie|facultatif|facultative|optionnel|optionnelle|privilegie|"
+    r"bienvenu|ideal)(?:e?s?|les)?\b|\b(?:atout|un plus|bonus|si possible)\b"
+)
+_OPTIONAL = re.compile(
+    r"\b(?:non|pas)\s+(?:obligatoire|indispensable|exigee?|requise?)s?\b"
+)
+_NOT_REQUESTED = re.compile(
+    r"\b(?:pas besoin|sans necessite|aucune? besoin)\s+(?:de\b|d')"
+    r"|\bn'est pas (?:demande|necessaire|exige|requis)e?s?\b"
+    r"|\baucune?\s+(?:experience|connaissance|maitrise)\b.{0,45}\b(?:requise?|exigee?|demandee?)\b"
+)
+_NEGATED_BEFORE = re.compile(
+    r"\b(?:pas|jamais)\s+(?:encore\s+)?(?:eu\s+l'occasion\s+d(?:e\s+|')|pu\s+)"
+    r"(?:utiliser|pratiquer|configurer|administrer|installer|deployer|travailler|programmer)"
+    r"(?:\s+(?:avec|sur|en))?\s*$"
+    r"|\b(?:aucune?|sans|pas de|pas d')\s*"
+    r"(?:(?:experience|pratique|connaissances?|maitrise|formation|usage)\s+)?"
+    r"(?:(?:en|de|du|sur|avec|dans)\s+|d')?$"
+    r"|\b(?:jamais|pas(?: encore)?|sans avoir)\s+"
+    r"(?:utilise|pratique|appris|etudie|travaille|administre|deploye|installe|configure|manipule|gere|developpe)"
+    r"(?:\s+(?:avec|sur|en))?\s*$"
+    r"|\b(?:ne |n')\s*(?:connais|connait|maitrise|pratique|utilise|possede|sais|ai)\b"
+    r".{0,22}\b(?:pas|jamais)\s*(?:encore\s+)?$"
+    r"|\bni(?:\s+(?:sur|en|avec|dans|a|pour))?\s*$"
+)
+_NEGATED_AFTER = re.compile(
+    r"^\W*(?:sans\s+(?:que\s+(?:je|j'y)\s+sois\s+intervenue?\b|(?:y\s+)?(?:participer|intervenir)\b)|"
+    r"(?:non|pas)\s+(?:encore\s+)?(?:maitris|pratiqu|utilis|connu|acquis)|"
+    r"jamais\s+(?:pratiqu|utilis)|inconnu|(?:que\s+je\s+)?n[' ](?:ai|est)\s+"
+    r"(?:jamais|pas(?:\s+encore)?)\s+(?:utilis|pratiqu|connu|maitris|appris|"
+    r"administr|deploy|install|configur|manipul|ger|developp))"
+)
+_GROUP_NEGATED_AFTER = re.compile(
+    r"^\W*(?:(?:non|pas|jamais)\s+(?:encore\s+)?(?:maitrises|pratiques|utilises|connus|acquis)|inconnus)\b"
+)
+_LEARNING_BEFORE = re.compile(
+    r"\b(?:initiation|notions?|bases?\s+(?!de\s+donnees)|en cours d'apprentissage|en formation|formation en cours|"
+    r"decouverte|je debute|j'apprends|a apprendre|souhaite apprendre|interet pour|"
+    r"objectif(?: d'apprentissage)?|futur projet|a l'etude|formation prevue|connaissances? theoriques?)\b.{0,45}$"
+)
+_LEARNING_AFTER = re.compile(
+    r"^\W*(?:(?:niveau\s+)?[abc][ -]?[12]\b\W*)?"
+    r"(?:en cours\b|en preparation\b|a apprendre\b|a developper\b|debutant\b|notions?\b|"
+    r"bases\b|initiation\b|a venir\b|formation prevue\b|prevue?\b|debut des cours\b)"
+)
+_CV_INTENTION = re.compile(
+    r"\b(?:je\s+)?(?:recherche|cherche|souhaite(?:\s+(?:trouver|decrocher))?)\s+"
+    r"(?:(?:d'|de\s+|un\s+|une\s+|du\s+))?(?:stage|alternance|emploi|poste|mission)\b.{0,60}$"
+)
+_PLANNED_ACTIVITY = re.compile(
+    r"\b(?:je\s+|j')(?:prevois|projette|envisage|compte|souhaite|vais)\s+"
+    r"(?:de\s+|d')?(?:apprendre|etudier|me former|m'initier|suivre|prendre|"
+    r"creer|developper|realiser|utiliser|travailler)\b.{0,70}$"
+)
+_TRAINING_CONTINUATION = re.compile(
+    r"^\s*(?:d'|de\s+)(?:apprendre|me former|m'initier|suivre (?:des cours|une formation))\b.{0,55}$"
+)
+_EXTERNAL_PRACTICE = re.compile(
+    r"\b(?:l'equipe|le siege|(?:mon|notre|leur|une(?: autre)?|les autres)\s+equipes?|"
+    r"(?:mes|nos|les)\s+collegues|(?:mon|notre|le)\s+(?:tuteur|prestataire|binome|collegue))"
+    r"(?:\s+(?:de\s+|du\s+|d')[a-z]+)?(?:,?\s+qui)?(?:\s+(?:a|ont|avait|avaient))?\s+"
+    r"(?:utilis(?:e|ent|ait|aient|ant)|travaill(?:e|ent|ait|aient|ant)\s+(?:sur|avec)|"
+    r"maitris(?:e|ent|ait|aient|ant)|developp(?:e|ent|ait|aient|ant)\s+avec|"
+    r"(?:prend|prennent|prenait|prenaient|pris)\s+en\s+charge|"
+    r"s'occup(?:e|ent|ait|aient|ant)\s+(?:de|du|des)|"
+    r"assur(?:e|ent|ait|aient|ant)\s+(?:(?:seule?s?)\s+)?"
+    r"(?:la\s+(?:configuration|maintenance)|le\s+deploiement|l'administration)|"
+    r"(?:ger|deploy|mainten|administr|configur)(?:e|ent|ait|aient|ant))\b.{0,35}$"
+)
+_EXTERNAL_AFTER = re.compile(
+    r"^\W*(?:(?:est|etait|a ete|ont ete)\s+)?"
+    r"(?:utilise|maintenu|gere|deploye|administre|configure|installe|pris en charge)e?s?\s+"
+    r"par\s+(?:l'equipe|(?:mon|notre|le)\s+(?:tuteur|prestataire|binome|collegue)|"
+    r"(?:mes|nos|les)\s+collegues)\b"
+)
+_OBSERVATION = re.compile(
+    r"\b(?:j'ai\s+)?(?:observe|observation de|assiste a|regarde|suivi une demonstration)\b.{0,60}$"
+    r"|\b(?:particip(?:e|ais)|assiste)\s+(?:aux|a (?:la|une))\s+(?:reunions?|presentations?|demonstrations?)\s*$"
+)
+_CREDENTIAL_PENDING_BEFORE = re.compile(r"\b(?:preparation|prepare|prepare actuellement|objectif)\b.{0,55}$")
+_CREDENTIAL_PENDING_AFTER = re.compile(r"^\W*(?:expiree?s?|perimee?s?|non renouvelee?s?|visee?s?)\b")
+_LANGUAGE_PROOF = re.compile(r"\b(?:certifi(?:e|ee|cation|cat)|attestation|justificatif|test officiel)\b")
+_TABLEAU_NON_TOOL = re.compile(r"\s+(?:de|des|du|recapitulatif|comparatif|croise|mensuel|statistique|general)\b")
+_CV_HEADINGS = re.compile(
+    r"^(?:competences(?: techniques| transversales)?|experiences?(?: professionnelles?)?|"
+    r"formations?|langues?|certifications?|(?:projets?|realisations?)(?: personnels?)?|"
+    r"interets|profil|resume|qualites|outils|informatique|diplomes?)$"
+)
+_CV_LEARNING_HEADINGS = re.compile(
+    r"^(?:apprentissages?(?: en cours)?|formations? en cours|en cours d'apprentissage|"
+    r"competences? a developper|a apprendre|objectifs? d'apprentissage|technologies? visees?|"
+    r"technologies? a apprendre|notions?)$"
+)
+_JOB_TITLE = re.compile(
+    r"^(?:intitule du poste|poste(?: de)?|offre(?: de)?|stage|alternance|emploi|"
+    r"developpeur(?:se)?|ingenieure?|technicien(?:ne)?|analyste|data analyst|"
+    r"consultante?|gestionnaire|comptable|responsable|assistant(?:e)?|"
+    r"chargee? de|chef(?:fe)? de projet)\b"
+)
+_INFORMATIONAL_HEADINGS = {
+    "intitule du poste", "a propos", "a propos de nous", "notre entreprise", "l'entreprise",
+    "presentation", "presentation de l'entreprise", "avantages", "candidature", "comment postuler",
+}
+_TECH_LIST_HEADINGS = {"competences", "competences techniques", "competences recherchees", "stack", "stack technique",
+                       "technologies", "outils", "logiciels", "langages"}
+_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+_LEVEL = re.compile(r"\b([abc])[ -]?([12])\b")
+_DESCRIPTOR = re.compile(
+    r"\b(?:bilingue|courant|professionnel(?:le)?|(?:langue\s+)?maternell?e?|"
+    r"intermediaire|elementaire|debutant|avance)e?\b"
+)
+_NUMBERS = {
+    "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7,
+    "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "treize": 13, "quatorze": 14,
+    "quinze": 15, "seize": 16, "vingt": 20, "trente": 30, "quarante": 40, "cinquante": 50, "soixante": 60,
+}
+_UNITS = r"(?:une?|deux|trois|quatre|cinq|six|sept|huit|neuf)"
+_UNDER_TWENTY = rf"(?:dix(?:[ -]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize|{_UNITS})"
+_WRITTEN_QUANTITY = (
+    rf"(?:quatre[ -]+vingt(?:s|[ -]+{_UNDER_TWENTY})?|soixante(?:[ -]+(?:et[ -]+)?{_UNDER_TWENTY})?|"
+    rf"(?:vingt|trente|quarante|cinquante)(?:[ -]+(?:et[ -]+)?{_UNITS})?|{_UNDER_TWENTY})"
+)
+_DIGIT_QUANTITY = r"\d{1,2}(?:[.,]\d+)?"
+_QUANTITY = rf"(?:{_DIGIT_QUANTITY}|{_WRITTEN_QUANTITY})"
+_DURATION = re.compile(
+    rf"\b(?:(?P<lower>{_QUANTITY})(?:\s*a\s*|\s+-\s+)|(?P<lower_digits>{_DIGIT_QUANTITY})\s*-\s*)?"
+    rf"(?P<amount>{_QUANTITY})"
+    rf"\s*\+?\s*(?P<unit>ans?|annees?|mois)\b"
+    rf"(?:\s+et\s+(?:(?P<extra>{_QUANTITY})\s+mois|(?P<half>demie?))\b)?"
+)
+_DURATION_BEFORE = re.compile(
+    r"\s*(?:(?:minimum|au moins)\s*)?"
+    r"(?:(?:d'|d |de |en )?(?:experience(?:\s+(?:professionnelle|pratique))?|pratique|utilisation)\s*)?"
+    r"(?:(?:avec|en|sur|de|du)\s*|d')?[:(\-]?\s*"
+)
+_DURATION_AFTER = re.compile(
+    r"\W*(?:(?:depuis|pendant|durant|sur|au moins|plus de|minimum|experience|utilisation|pratique|de)\s*){0,4}"
+)
+_DURATION_ACTION_LEAD = re.compile(r"\s*(?:[-*•]\s*)?(?:pendant|durant|depuis)\s+")
+_DURATION_ACTION_TAIL = re.compile(
+    r"\s*,?\s*(?:j'ai|nous avons)\s+"
+    r"(?:mis a jour|travaille|utilise|concu|dessine|modelise|cree|produit|realise|developpe|"
+    r"configure|automatise|administre|maintenu|programme|analyse|teste|deploie)\b"
+    r"(?:(?:(?!\b(?:qui|que|par|puis|ou|sans)\b)[^,;.!?]){0,60}\b(?:avec|dans|sous|sur|en))?\s*"
+)
+_DURATION_STRICT = re.compile(r"(?:\bplus de|(?<![=>])>)\s*$")
+_ITEM_BREAK = re.compile(
+    rf"(?<!\d),|,(?!\d)|;|\b(?:et(?!\s+(?:demie?|{_QUANTITY}\s+(?:mois|ans?|annees?))\b)|ou|ainsi que)\b"
+)
+_PROFICIENCY = re.compile(r"\b(?:niveau\s+(?:intermediaire|avance[e]?|confirme[e]?|expert[e]?)|expertise)\b")
+_PROFICIENCY_RANK = {"intermediaire": 1, "confirme": 2, "avance": 2, "expert": 3, "expertise": 3}
+_CHOICE_COMPOUND = re.compile(r"\b(?:et|ainsi que|ni|puis)\b|[;/]|(?<!\d),|,(?!\d)")
+_CHOICE_UNNAMED = re.compile(r"^(?:equivalents?|similaires?|analogues?|autres?|outils? similaires?|technologies? similaires?)\b")
+_CHOICE_TAIL_WORDS = re.compile(
+    r"\b(?:est|sont|sera|seront|serait|seraient|doit|doivent|etre|au|a|un|de|d|du|des|"
+    r"niveau|minimum|min|max|maximum|version|attendu[e]?s?|anglais|langue)\b"
+)
+
+
+def _fold_with_offsets(text: str) -> tuple[str, Sequence[int]]:
+    if text.isascii():
+        return text.lower(), range(len(text))
+
+    chunks = []
+    offsets = []
+    start = 0
+    for match in _NON_ASCII.finditer(text):
+        position = match.start()
+        if position > start:
+            chunks.append(text[start:position].lower())
+            offsets.extend(range(start, position))
+        folded = _fold(match[0])
+        chunks.append(folded)
+        offsets.extend([position] * len(folded))
+        start = position + 1
+    chunks.append(text[start:].lower())
+    offsets.extend(range(start, len(text)))
+    return "".join(chunks), offsets
+
+
+def _fold(text: str) -> str:
+    if text.isascii():
+        return text.lower()
+    normalized = unicodedata.normalize("NFKD", text.translate(_DASHES).casefold())
+    return "".join(char for char in normalized if char.isascii() or unicodedata.category(char)[0] != "M")
+
+
+def _build_aliases() -> tuple[re.Pattern, dict[str, tuple[str, set[str] | None]]]:
+    aliases = {}
+    for identifier, item in _CATALOG.items():
+        regular = item.get("aliases", [])
+        restricted = item.get("case_sensitive_aliases", [])
+        if item.get("case_sensitive_name"):
+            restricted = [*restricted, item["name"]]
+        else:
+            regular = [*regular, item["name"]]
+        for alias in restricted:
+            key = _ALIAS_SPACES.sub(" ", _fold(alias))
+            owner, spellings = aliases.setdefault(key, (identifier, set()))
+            if owner != identifier:
+                raise ValueError(f"Alias ambigu dans le catalogue : {alias}")
+            if spellings is not None:
+                spellings.add(alias)
+        for alias in regular:
+            key = _ALIAS_SPACES.sub(" ", _fold(alias))
+            if key in aliases and aliases[key][0] != identifier:
+                raise ValueError(f"Alias ambigu dans le catalogue : {alias}")
+            aliases[key] = (identifier, None)
+    patterns = [
+        r"[\s-]+".join(map(re.escape, alias.split()))
+        for alias in sorted(aliases, key=len, reverse=True)
+    ]
+    matcher = re.compile(r"(?<![\w+#])(?:" + "|".join(patterns) + r")(?![\w+#])")
+    return matcher, aliases
+
+
+_MATCHER, _ALIASES = _build_aliases()
+_SPELLING = spelling_index(_ALIASES, _CATALOG)
+_HEADINGS = {
+    _fold(title): kind for kind, titles in _SECTION_HEADINGS.items() for title in titles
+}
+_HEADINGS.update(_ENGLISH_HEADINGS)
+
+
+@dataclass(frozen=True)
+class _Mention:
+    identifier: str
+    term: str
+    excerpt: str
+    before: str
+    after: str
+    group_before: str
+    group_after: str
+    scope_before: str
+    scope_after: str
+    last_in_group: bool
+    learning_section: str | None
+    method: str
+
+    @property
+    def evidence(self) -> dict[str, str]:
+        return {"term": self.term, "excerpt": self.excerpt, "method": self.method}
+
+
+class _Hit(NamedTuple):
+    start: int
+    end: int
+    identifier: str
+    term: str
+    method: str
+
+
+class _Experience(NamedTuple):
+    months: float
+    strictly_more: bool
+
+
+def _label_and_body(line: str) -> tuple[str, str]:
+    line = re.sub(r"^\s*(?:(?:[-*•#>]+|\d{1,2}[.)])\s*)", "", line).strip()
+    parts = re.split(r"[:：]|\s+[–—-]\s+", line, maxsplit=1)
+    return parts[0].strip(), parts[1].strip() if len(parts) > 1 else ""
+
+
+def _offer_sections(text: str) -> list[dict[str, str]]:
+    sections = []
+    kind = "other"
+    title = _SECTION_TITLES[kind]
+    lines = []
+    offer_lines = text.splitlines()
+    structured_lines = []
+    for line in offer_lines:
+        label, remainder = _label_and_body(line)
+        heading = _HEADINGS.get(_fold(label).replace("-", " "))
+        structured_lines.append((line, label, remainder, heading))
+    if structured_lines:
+        first_line, _, _, first_heading = structured_lines[0]
+        first_text = _fold(first_line)
+        if (first_heading is None and len(first_line) <= 100 and _JOB_TITLE.search(first_text)
+                and not (_REQUIRED.search(first_text) or _PREFERRED.search(first_text))
+                and not re.search(r"[.!?;]$", first_line)
+                and any(heading in {"missions", "required", "preferred"} for *_, heading in structured_lines[1:])):
+            sections.append({"kind": "other", "title": "Intitulé du poste", "text": first_line})
+            structured_lines = structured_lines[1:]
+    for line, label, remainder, heading in structured_lines:
+        if heading:
+            if any(value.strip() for value in lines):
+                sections.append({"kind": kind, "title": title, "text": "\n".join(lines).strip()})
+            kind, title = heading, label
+            lines = [remainder] if remainder else []
+        else:
+            lines.append(line)
+    if any(value.strip() for value in lines):
+        sections.append({"kind": kind, "title": title, "text": "\n".join(lines).strip()})
+    return sections
+
+
+def _cv_blocks(text: str) -> list[tuple[str, str | None]]:
+    blocks = []
+    lines = []
+    learning = None
+    for line in text.splitlines():
+        label, remainder = _label_and_body(line)
+        normalized = _fold(label)
+        is_learning = bool(_CV_LEARNING_HEADINGS.fullmatch(normalized))
+        if is_learning or _CV_HEADINGS.fullmatch(normalized):
+            if lines:
+                blocks.append(("\n".join(lines), learning))
+            learning = label if is_learning else None
+            if remainder and is_learning:
+                blocks.append((remainder, learning))
+                learning = None
+                lines = []
+            else:
+                lines = [remainder] if remainder else []
+        else:
+            lines.append(line)
+    if lines:
+        blocks.append(("\n".join(lines), learning))
+    return blocks
+
+
+def _source_excerpt(text: str, offsets: Sequence[int], start: int, end: int, left: int, right: int) -> str:
+    excerpt_start = offsets[left] if left < len(offsets) else len(text)
+    excerpt_end = offsets[right - 1] + 1 if right else 0
+    if excerpt_end - excerpt_start > 240:
+        excerpt_start = max(excerpt_start, offsets[start] - 95)
+        excerpt_end = min(excerpt_end, offsets[end - 1] + 115)
+    return " ".join(text[excerpt_start:excerpt_end].split())
+
+
+def _find_matches(text: str, folded: str, offsets: Sequence[int]) -> list[_Hit]:
+    matches = []
+    for match in _MATCHER.finditer(folded):
+        start, end = match.span()
+        term = text[offsets[start]:offsets[end - 1] + 1]
+        key = _ALIAS_SPACES.sub(" ", match[0])
+        identifier, spellings = _ALIASES[key]
+        if spellings is not None and " ".join(term.split()) not in spellings:
+            continue
+        following = folded[end:end + 35]
+        if identifier == "tableau" and key == "tableau" and _TABLEAU_NON_TOOL.match(following):
+            continue
+        if term == "C" and re.match(r"['-]\w", following):
+            continue
+        if term == "R" and re.match(r"\s*&\s*d\b", following):
+            continue
+        if identifier == "machine_learning" and term == "ML" and re.search(r"\d\s*$", folded[max(0, start - 24):start]):
+            continue
+        matches.append(_Hit(start, end, identifier, term, "literal"))
+    for method, spans in (
+        ("paraphrase", concept_spans(folded)),
+        ("spelling", spelling_spans(folded, _SPELLING, _ALIASES)),
+    ):
+        ends = [hit.end for hit in matches]
+        extra = []
+        for start, end, identifier in sorted(spans):
+            next_hit = bisect_right(ends, start)
+            if (next_hit < len(matches) and matches[next_hit].start < end) or (extra and extra[-1].end > start):
+                continue
+            term = text[offsets[start]:offsets[end - 1] + 1]
+            extra.append(_Hit(start, end, identifier, term, method))
+        matches = sorted([*matches, *extra], key=lambda hit: hit.start)
+    return matches
+
+
+def _mention_groups(clause: str, matches: list[_Hit]) -> list[list[_Hit]]:
+    groups = []
+    for match in matches:
+        if groups and _JOIN.fullmatch(clause[groups[-1][-1].end:match.start]):
+            groups[-1].append(match)
+        else:
+            groups.append([match])
+    return groups
+
+
+def _extract(text: str, learning: str | None = None) -> list[_Mention]:
+    folded, offsets = _fold_with_offsets(text)
+    mentions = []
+    matches = _find_matches(text, folded, offsets)
+    breaks = iter(_BREAK.finditer(folded))
+    boundary = next(breaks, None)
+    left = 0
+    index = 0
+    while index < len(matches):
+        first_start, first_end = matches[index].start, matches[index].end
+        while boundary and boundary.start() < first_end:
+            if boundary.end() <= first_start:
+                left = boundary.end()
+            boundary = next(breaks, None)
+        right = boundary.start() if boundary else len(folded)
+        last_index = index + 1
+        while last_index < len(matches) and matches[last_index].end <= right:
+            last_index += 1
+        groups = _mention_groups(folded, matches[index:last_index])
+        for group_index, group in enumerate(groups):
+            previous_end = groups[group_index - 1][-1].end if group_index else left
+            next_start = groups[group_index + 1][0].start if group_index + 1 < len(groups) else right
+            scope_before = folded[previous_end:group[0].start]
+            scope_after = folded[group[-1].end:next_start]
+            group_before = _ITEM_BREAK.split(scope_before)[-1]
+            group_after = _ITEM_BREAK.split(scope_after)[0]
+            for position, (start, end, identifier, term, method) in enumerate(group):
+                last_in_group = position == len(group) - 1
+                before = group_before if position == 0 else ""
+                after = group_after if last_in_group else ""
+                mentions.append(_Mention(
+                    identifier, " ".join(term.split()),
+                    _source_excerpt(text, offsets, start, end, left, right),
+                    before[-100:], after[:100], group_before[-100:], group_after[:100],
+                    scope_before[-100:], scope_after[:100], last_in_group,
+                    learning, method,
+                ))
+        index = last_index
+    return mentions
+
+
+def _cv_state(mention: _Mention) -> str | None:
+    if (_NEGATED_BEFORE.search(mention.group_before) or _GROUP_NEGATED_AFTER.search(mention.scope_after)
+            or (mention.last_in_group and _NEGATED_AFTER.search(mention.scope_after))):
+        return "Le passage du CV indique une absence ou un manque de pratique."
+    if mention.learning_section:
+        return f"La mention apparaît dans la rubrique « {mention.learning_section} » du CV."
+    category = _CATALOG[mention.identifier]["category"]
+    if category in {"Diplôme", "Certification", "Langue"} and (
+        _CREDENTIAL_PENDING_BEFORE.search(mention.group_before) or _CREDENTIAL_PENDING_AFTER.search(mention.after)
+    ):
+        return "Le passage indique un justificatif en préparation, visé ou arrivé à expiration."
+    if _LEARNING_BEFORE.search(mention.group_before) or _LEARNING_AFTER.search(mention.group_after):
+        return "Le passage du CV indique des notions ou un apprentissage en cours."
+    if _PLANNED_ACTIVITY.search(mention.group_before) or _TRAINING_CONTINUATION.match(mention.group_before):
+        return "Le passage décrit une activité prévue. Sa réalisation reste à préciser."
+    if _CV_INTENTION.search(mention.group_before):
+        return "Le passage décrit une recherche de poste. La pratique de cette compétence reste à préciser."
+    if _EXTERNAL_PRACTICE.search(mention.scope_before) or _EXTERNAL_AFTER.search(mention.scope_after):
+        return "Le passage attribue l’usage à une équipe ou à un tiers. Votre pratique personnelle reste à préciser."
+    if _OBSERVATION.search(mention.group_before):
+        return "Le passage décrit une observation. La mise en pratique personnelle reste à préciser."
+    if mention.method == "spelling":
+        return "La graphie du CV est proche du terme de référence. Vérifiez qu’il s’agit de la même compétence."
+    return None
+
+
+def _priority(mention: _Mention, kind: str) -> str | None:
+    # Ne pas attribuer de poids à une mention déclarée non demandée.
+    context = f"{mention.group_before} compétence {mention.group_after}"
+    if _NOT_REQUESTED.search(context):
+        return None
+    if _OPTIONAL.search(context):
+        return "preferred"
+    if _REQUIRED.search(context):
+        return "required"
+    if _PREFERRED.search(context):
+        return "preferred"
+    return kind if kind in {"required", "preferred"} else "standard"
+
+
+def _language_level(mention: _Mention) -> str | None:
+    near = f"{mention.before[-22:]} {mention.after[:32]}"
+    if level := _LEVEL.search(near):
+        return f"{level[1].upper()}{level[2]}"
+    if descriptor := _DESCRIPTOR.search(near):
+        value = descriptor[0].replace("langue ", "")
+        return {"courante": "courant", "professionnelle": "professionnel",
+                "avancee": "avance", "maternelle": "maternel"}.get(value, value)
+    return None
+
+
+def _experience(mention: _Mention, allow_action_scope: bool = False) -> _Experience | None:
+    before = mention.group_before[-80:]
+    after = mention.after[:65]
+    duration = next((value for value in _DURATION.finditer(before)
+                     if _DURATION_BEFORE.fullmatch(before[value.end():])), None)
+    context = before
+    if duration is None:
+        duration = next((value for value in _DURATION.finditer(after)
+                         if _DURATION_AFTER.fullmatch(after[:value.start()])), None)
+        context = after
+    if duration is None and allow_action_scope:
+        # Le marqueur de durée, l'action personnelle et l'outil doivent former une même proposition.
+        context = mention.scope_before
+        if lead := _DURATION_ACTION_LEAD.match(context):
+            possible = _DURATION.match(context, lead.end())
+            if possible and _DURATION_ACTION_TAIL.fullmatch(context[possible.end():]):
+                duration = possible
+    if duration is None:
+        return None
+    lower = duration["lower"] or duration["lower_digits"]
+    scale = 1 if duration["unit"] == "mois" else 12
+    amount = _quantity(lower or duration["amount"]) * scale
+    if lower is None:
+        if duration["extra"]:
+            amount += _quantity(duration["extra"])
+        elif duration["half"]:
+            amount += scale / 2
+    return _Experience(amount, bool(_DURATION_STRICT.search(context[:duration.start()])))
+
+
+def _quantity(raw: str) -> float:
+    if raw[0].isdecimal():
+        return float(raw.replace(",", "."))
+    words = re.split(r"[ -]+", raw)
+    if len(words) > 1 and words[0] == "quatre" and words[1] in {"vingt", "vingts"}:
+        return 80.0 + sum(_NUMBERS[word] for word in words[2:])
+    return float(sum(_NUMBERS[word] for word in words if word != "et"))
+
+
+def _readable_duration(duration: _Experience) -> str:
+    months = duration.months
+    prefix = "plus de " if duration.strictly_more else ""
+    if months >= 12 and months % 12 == 0:
+        years = int(months // 12)
+        return f"{prefix}{years} {'an' if years == 1 else 'ans'}"
+    return f"{prefix}{months:g} mois".replace(".", ",")
+
+
+def _check_mention(cv: _Mention, offer: _Mention, category: str) -> str | None:
+    if state := _cv_state(cv):
+        return state
+    if category == "Langue":
+        expected = _language_level(offer)
+        found = _language_level(cv)
+        proof = _LANGUAGE_PROOF.search(f"{offer.group_before} {offer.group_after}")
+        if proof and not _LANGUAGE_PROOF.search(f"{cv.group_before} {cv.group_after}"):
+            return "L’offre demande une preuve du niveau. Le justificatif reste à préciser dans le CV."
+        if expected and not found:
+            return f"Le CV cite la langue. Le niveau demandé ({expected}) reste à préciser."
+        if expected in _LEVELS and found in _LEVELS and _LEVELS.index(found) >= _LEVELS.index(expected):
+            return None
+        if found == "maternel" and expected in _LEVELS[:4] and not proof:
+            return None
+        if expected and found != expected:
+            return f"Le CV indique le niveau {found}. L’offre demande {expected}."
+    elif expected := _proficiency(offer):
+        found = _proficiency(cv)
+        if found is None or _PROFICIENCY_RANK[found] < _PROFICIENCY_RANK[expected]:
+            level = {"avance": "avancé", "confirme": "confirmé"}.get(expected, expected)
+            detail = "une expertise" if level == "expertise" else f"un niveau {level}"
+            return f"L’offre demande {detail}. Le niveau indiqué dans le CV reste à vérifier."
+    expected_experience = _experience(offer)
+    if expected_experience is not None:
+        found_experience = _experience(cv, allow_action_scope=True)
+        expected = _readable_duration(expected_experience)
+        if found_experience is None:
+            return f"L’offre demande {expected} de pratique. La durée reste à préciser dans le CV."
+        if found_experience < expected_experience:
+            return f"Le CV indique {_readable_duration(found_experience)} de pratique. L’offre en demande {expected}."
+    if offer.method == "spelling":
+        return "La graphie dans l’offre est proche du terme de référence. Vérifiez la compétence demandée."
+    return None
+
+
+def _proficiency(mention: _Mention) -> str | None:
+    for context in (mention.group_before[-45:], mention.after[:40]):
+        if match := _PROFICIENCY.search(context):
+            level = match[0].removeprefix("niveau ")
+            return level if level in _PROFICIENCY_RANK else level.removesuffix("e")
+    return None
+
+
+def _detail_rank(mention: _Mention, category: str) -> tuple:
+    if category == "Langue":
+        level = _language_level(mention)
+        level_rank = _LEVELS.index(level) + 2 if level in _LEVELS else int(bool(level))
+    else:
+        level_rank = _PROFICIENCY_RANK.get(_proficiency(mention), 0)
+    return level_rank, _experience(mention) or _Experience(0, False), mention.method != "spelling"
+
+
+def _compare_known(mention: _Mention, priority: str, cv_mentions: dict[str, list[_Mention]]) -> dict:
+    identifier = mention.identifier
+    item = _CATALOG[identifier]
+    candidate = None
+    status = "missing"
+    reason = "Aucune mention équivalente n’a été repérée dans le CV."
+    for possible in sorted(cv_mentions.get(identifier, []), key=lambda value: value.method != "literal"):
+        issue = _check_mention(possible, mention, item["category"])
+        if not issue:
+            candidate, status = possible, "matched"
+            reason = (
+                "L’activité décrite correspond à la compétence demandée."
+                if "paraphrase" in (possible.method, mention.method)
+                else "La mention du CV correspond à l’exigence détectée."
+            )
+            break
+        if candidate is None or (_cv_state(candidate) and not _cv_state(possible)):
+            candidate, status, reason = possible, "uncertain", issue
+
+    return {
+        "id": identifier, "name": item["name"], "category": item["category"],
+        "priority": priority, "weight": _WEIGHTS[priority], "status": status,
+        "offer_evidence": mention.evidence, "cv_evidence": candidate.evidence if candidate else None,
+        "reason": reason,
+    }
+
+
+def _known_choice_tail(tail: str) -> bool:
+    # Un qualificatif autorisé ne transforme pas « Docker Compose » en « Docker ».
+    for pattern in (_DURATION, _LEVEL, _PROFICIENCY, _LANGUAGE_PROOF, _DESCRIPTOR,
+                    _OPTIONAL, _REQUIRED, _PREFERRED, _CHOICE_TAIL_WORDS):
+        tail = pattern.sub(" ", tail)
+    return not any(char.isalpha() for char in tail)
+
+
+def _choice_priority(clause: str, kind: str) -> str | None:
+    folded = _fold(clause)
+    if _NOT_REQUESTED.search(folded):
+        return None
+    if _OPTIONAL.search(folded):
+        return "preferred"
+    required = _REQUIRED.search(folded)
+    preferred = _PREFERRED.search(folded)
+    if required and preferred:
+        return None
+    if required:
+        return "required"
+    if preferred:
+        return "preferred"
+    return kind if kind in {"required", "preferred"} else "standard"
+
+
+def _resolve_choices(clause: str, branches: list[str], kind: str, cv: str,
+                     cv_mentions: dict[str, list[_Mention]]) -> list[dict] | None:
+    priority = _choice_priority(clause, kind)
+    if priority is None:
+        return None
+    options = []
+    for branch in branches:
+        mentions = _extract(branch)
+        if len(mentions) > 1:
+            return None
+        if mentions:
+            mention = mentions[0]
+            if _CHOICE_COMPOUND.search(mention.scope_before) or _CHOICE_COMPOUND.search(mention.scope_after):
+                return None
+            if _known_choice_tail(mention.scope_after):
+                options.append(_compare_known(mention, priority, cv_mentions))
+                continue
+
+        if _CHOICE_COMPOUND.search(branch) or _CHOICE_UNNAMED.search(_fold(branch)):
+            return None
+        # Le découpage a déjà établi un contexte d'exigence explicite pour chaque option nommée.
+        candidates = find_open_requirements([{"kind": "required", "title": "Choix", "text": branch}], cv, [])
+        if len(candidates) != 1 or _CHOICE_UNNAMED.search(_fold(candidates[0]["name"])):
+            return None
+        options.append({**candidates[0], "priority": priority, "weight": _WEIGHTS[priority]})
+    return options
+
+
+def _recommendation(requirement: dict) -> dict:
+    item = _CATALOG.get(requirement["id"], {})
+    name = requirement["name"]
+    status = requirement["status"]
+    category = requirement["category"]
+    practice = item.get("practice", "Cherchez une activité ou un justificatif qui répond précisément au libellé de l’offre.")
+    if requirement.get("alternatives"):
+        if status == "matched":
+            title = "Présenter l’option confirmée"
+            text = "Mettez en valeur l’option que vous avez vérifiée et associez-la à une réalisation ou à un justificatif réel."
+        elif status == "uncertain":
+            title = "Confirmer une des options"
+            text = "Vérifiez le niveau ou l’expérience d’une option, puis indiquez la preuve qui correspond à son libellé."
+        else:
+            title = "Choisir une option à travailler"
+            text = "Comparez les options de l’offre. Choisissez celle que vous pouvez démontrer par un exemple ou travailler en priorité."
+        return {"id": requirement["id"], "title": title, "text": text,
+                "priority": requirement["priority"], "status": status}
+    if status == "matched":
+        title = f"Mettre en valeur {name}"
+        if category in {"Diplôme", "Certification"}:
+            text = "Précisez l’intitulé exact, l’organisme et l’année d’obtention si ces informations sont vérifiables."
+        elif category == "Langue":
+            text = "Précisez votre niveau réel et, si possible, le contexte dans lequel vous utilisez cette langue."
+        else:
+            text = "Reliez cette compétence à une réalisation réelle. Décrivez votre rôle, le livrable et le résultat observable."
+    elif status == "uncertain":
+        title = f"Préciser {name}"
+        text = (
+            f"{requirement['reason']} Si vous pouvez confirmer l’exigence, indiquez un élément vérifiable. "
+            f"Sinon, utilisez cette piste. {practice}"
+        )
+    else:
+        title = f"Vérifier {name}"
+        text = (
+            "Si vous répondez déjà à cette exigence, indiquez un exemple ou un justificatif réel dans votre CV. "
+            f"Si vous souhaitez progresser, commencez ici. {practice}"
+        )
+    return {"id": requirement["id"], "title": title, "text": text, "priority": requirement["priority"], "status": status}
+
+
+def build_recommendations(requirements: list[dict]) -> list[dict]:
+    """Prépare les conseils à partir des décisions de couverture actuelles."""
+    ordered = sorted(requirements, key=lambda item: (-item["weight"], item["status"] == "matched"))
+    return [_recommendation(item) for item in ordered]
+
+
+def _extract_cv(cv: str) -> tuple[dict[str, list[_Mention]], list[dict]]:
+    cv_mentions: dict[str, list[_Mention]] = {}
+    for block, learning in _cv_blocks(cv):
+        for mention in _extract(block, learning):
+            cv_mentions.setdefault(mention.identifier, []).append(mention)
+
+    cv_skills = []
+    for identifier, mentions in cv_mentions.items():
+        item = _CATALOG[identifier]
+        evidence = min(mentions, key=lambda mention: (bool(_cv_state(mention)), mention.method != "literal"))
+        cv_skills.append({
+            "id": identifier, "name": item["name"], "category": item["category"],
+            "evidence": evidence.evidence,
+            "status": "uncertain" if _cv_state(evidence) else "mentioned",
+        })
+    return cv_mentions, cv_skills
+
+
+def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: list[dict],
+                   offer: str, excluded: list[str] | None = None) -> dict:
+    sections = _offer_sections(prepare_text(offer))
+    selected: dict[str, tuple[str, _Mention]] = {}
+    grouped: dict[str, dict] = {}
+    ordinary_sections = []
+    for section in sections:
+        heading = _fold(section["title"]).replace("-", " ")
+        if heading in _INFORMATIONAL_HEADINGS or heading in _ENGLISH_INFORMATIONAL_HEADINGS:
+            continue
+        kind = section["kind"]
+        if heading in _TECH_LIST_HEADINGS:
+            kind = "technical"
+        english = heading in _ENGLISH_HEADINGS
+        ordinary_text = section["text"]
+        choices = []
+        if english:
+            # La grammaire des termes libres est française. Une phrase anglaise ne doit pas devenir une compétence.
+            if _ENGLISH_WAIVER.search(ordinary_text):
+                clauses = _ENGLISH_CLAUSE_BREAK.split(ordinary_text)
+                ordinary_text = "\n".join(clause for clause in clauses if not _ENGLISH_WAIVER.search(clause))
+        else:
+            ordinary_text, choices = partition_alternatives(
+                ordinary_text, lambda clause, branches: _resolve_choices(clause, branches, kind, cv, cv_mentions),
+            )
+            ordinary_sections.append({**section, "kind": kind, "text": ordinary_text})
+        for choice in choices:
+            prior = grouped.get(choice["id"])
+            if prior is None or choice["weight"] > prior["weight"]:
+                grouped[choice["id"]] = choice
+        for mention in _extract(ordinary_text):
+            if english and mention.method != "literal":
+                continue
+            priority = _priority(mention, kind)
+            if priority is None:
+                continue
+            previous = selected.get(mention.identifier)
+            category = _CATALOG[mention.identifier]["category"]
+            rank = (_WEIGHTS[priority], _detail_rank(mention, category))
+            if previous is None or rank > (_WEIGHTS[previous[0]], _detail_rank(previous[1], category)):
+                selected[mention.identifier] = (priority, mention)
+
+    known_requirements = [_compare_known(mention, priority, cv_mentions) for priority, mention in selected.values()]
+    open_requirements = find_open_requirements(ordinary_sections, cv, known_requirements)
+    cv_identifiers = set(cv_mentions)
+    cv_skills = [{**skill, 'evidence': skill['evidence'].copy()} for skill in cv_skills]
+    options = [item for choice in grouped.values() for item in choice["alternatives"]]
+    for item in (*open_requirements, *options):
+        if item["cv_evidence"] is not None and item["id"] not in cv_identifiers:
+            cv_identifiers.add(item["id"])
+            cv_skills.append({
+                "id": item["id"], "name": item["name"], "category": item["category"],
+                "evidence": item["cv_evidence"], "status": "mentioned" if item["status"] == "matched" else "uncertain",
+            })
+
+    requirements = []
+    excluded_requirements = []
+    excluded_ids = set(excluded or ())
+    ordered = sorted((*known_requirements, *open_requirements, *grouped.values()), key=lambda item: -item['weight'])
+    for item in ordered:
+        destination = excluded_requirements if item["id"] in excluded_ids else requirements
+        destination.append(item)
+
+    return {
+        **calculate_coverage(requirements), "requirements": requirements,
+        "excluded_requirements": excluded_requirements, "cv_skills": cv_skills,
+        "recommendations": build_recommendations(requirements),
+        "sections": sections,
+    }
+
+
+def analyze(cv: str, offer: str, excluded: list[str] | None = None) -> dict:
+    """Compare des exigences vérifiables à des passages du CV."""
+    cv = prepare_text(cv)
+    return _analyze_offer(cv, *_extract_cv(cv), offer, excluded)
+
+
+def analyze_many(cv: str, offers: list[str]) -> list[dict]:
+    """Extrait les mentions du CV une fois pour comparer toutes les offres."""
+    cv = prepare_text(cv)
+    mentions, skills = _extract_cv(cv)
+    return [_analyze_offer(cv, mentions, skills, offer) for offer in offers]

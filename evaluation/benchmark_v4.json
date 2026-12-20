@@ -1,0 +1,282 @@
+{
+  "endpoints": {
+    "baseline": "http://127.0.0.1:56405/api/analyze",
+    "candidate": "http://127.0.0.1:56408/api/analyze"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows",
+    "machine": "AMD64"
+  },
+  "fixtures": {
+    "alternatives_fr.json": {
+      "pairs": 12,
+      "sha256": "49d8699e086b1f8f2df51f29ec0690033adffaad67ee4e06af20fc683f70b92f"
+    },
+    "challenge_fr.json": {
+      "pairs": 30,
+      "sha256": "c7c4090de34a2fe435aa4cad3650436e0f3fce44c59e1fba377e9d656e052905"
+    },
+    "confirmation_fr.json": {
+      "pairs": 10,
+      "sha256": "92ec9b8fb2d119c62262abeebe1149a38306338d56455f69b32103b93ab3ff16"
+    }
+  },
+  "configuration": {
+    "requests_per_round": 72,
+    "rounds": 3,
+    "warmup_per_scenario": 8,
+    "timeout_seconds": 4.0,
+    "connections": "one_reusable_per_worker"
+  },
+  "quality": {
+    "cases": 52,
+    "comparable_scores": 52,
+    "equal_scores": 51,
+    "comparable_status_lists": 52,
+    "equal_status_lists": 51,
+    "differences": [
+      {
+        "case": "CF07",
+        "baseline": {
+          "score": 0,
+          "earned_weight": 0,
+          "total_weight": 7,
+          "statuses": [
+            [
+              "autocad",
+              "uncertain",
+              []
+            ],
+            [
+              "revit",
+              "uncertain",
+              []
+            ],
+            [
+              "tekla_structures",
+              "missing",
+              []
+            ]
+          ]
+        },
+        "candidate": {
+          "score": 43,
+          "earned_weight": 3,
+          "total_weight": 7,
+          "statuses": [
+            [
+              "autocad",
+              "matched",
+              []
+            ],
+            [
+              "revit",
+              "uncertain",
+              []
+            ],
+            [
+              "tekla_structures",
+              "missing",
+              []
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "performance": [
+    {
+      "mode": "unique",
+      "concurrency": 1,
+      "baseline": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 6.232,
+        "p95_ms": 25.119,
+        "successful_requests_per_second": 110.79,
+        "round_seconds": [
+          0.5992,
+          0.6128,
+          0.7377
+        ]
+      },
+      "candidate": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 5.402,
+        "p95_ms": 7.257,
+        "successful_requests_per_second": 176.87,
+        "round_seconds": [
+          0.4194,
+          0.3843,
+          0.4175
+        ]
+      }
+    },
+    {
+      "mode": "unique",
+      "concurrency": 4,
+      "baseline": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 14.678,
+        "p95_ms": 33.187,
+        "successful_requests_per_second": 214.8,
+        "round_seconds": [
+          0.3115,
+          0.3461,
+          0.348
+        ]
+      },
+      "candidate": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 18.64,
+        "p95_ms": 24.112,
+        "successful_requests_per_second": 207.53,
+        "round_seconds": [
+          0.3415,
+          0.3824,
+          0.3169
+        ]
+      }
+    },
+    {
+      "mode": "unique",
+      "concurrency": 8,
+      "baseline": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 22.479,
+        "p95_ms": 35.371,
+        "successful_requests_per_second": 116.84,
+        "round_seconds": [
+          0.6044,
+          0.6244,
+          0.6199
+        ]
+      },
+      "candidate": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 28.828,
+        "p95_ms": 45.912,
+        "successful_requests_per_second": 253.69,
+        "round_seconds": [
+          0.2436,
+          0.2792,
+          0.3286
+        ]
+      }
+    },
+    {
+      "mode": "repeat",
+      "concurrency": 1,
+      "baseline": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 5.821,
+        "p95_ms": 24.008,
+        "successful_requests_per_second": 110.07,
+        "round_seconds": [
+          0.465,
+          0.7809,
+          0.7166
+        ]
+      },
+      "candidate": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 5.002,
+        "p95_ms": 8.169,
+        "successful_requests_per_second": 183.05,
+        "round_seconds": [
+          0.4526,
+          0.3466,
+          0.3808
+        ]
+      }
+    },
+    {
+      "mode": "repeat",
+      "concurrency": 4,
+      "baseline": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 14.588,
+        "p95_ms": 32.828,
+        "successful_requests_per_second": 233.23,
+        "round_seconds": [
+          0.3015,
+          0.3238,
+          0.3008
+        ]
+      },
+      "candidate": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 17.106,
+        "p95_ms": 24.807,
+        "successful_requests_per_second": 236.2,
+        "round_seconds": [
+          0.2866,
+          0.3157,
+          0.3122
+        ]
+      }
+    },
+    {
+      "mode": "repeat",
+      "concurrency": 8,
+      "baseline": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 21.88,
+        "p95_ms": 33.057,
+        "successful_requests_per_second": 114.76,
+        "round_seconds": [
+          0.6623,
+          0.6191,
+          0.6007
+        ]
+      },
+      "candidate": {
+        "requests": 216,
+        "successes": 216,
+        "errors": {},
+        "error_rate_percent": 0.0,
+        "p50_ms": 30.008,
+        "p95_ms": 41.243,
+        "successful_requests_per_second": 255.55,
+        "round_seconds": [
+          0.2632,
+          0.2719,
+          0.3102
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "version": "1.0",
+  "description": "Documents fictifs et annotations de référence rédigés en français par l’assistant de développement pour SkillMatch IA. Aucune candidature réelle.",
+  "cases": [
+    {
+      "id": "SM01",
+      "domain": "Données et BI",
+      "role": "Stage en analyse de données",
+      "scenario": "Exemple de référence à quatre exigences de même poids.",
+      "cv": "Profil étudiant en statistiques.\nProjets universitaires : développement Python 3, requêtes SQL et travail avec Git sur un jeu de données ouvert.",
+      "offer": "Stage en analyse de données\nPrérequis\nUne bonne maîtrise de Python, SQL, Git et Power BI.",
+      "cv_skills": ["python", "sql", "git"],
+      "requirements": {
+        "python": ["required", "matched"], "sql": ["required", "matched"],
+        "git": ["required", "matched"], "power_bi": ["required", "missing"]
+      }
+    },
+    {
+      "id": "SM02",
+      "domain": "Données et BI",
+      "role": "Alternance en apprentissage automatique",
+      "scenario": "Équivalence lexicale et compétence en cours d'acquisition.",
+      "cv": "Deux notebooks d’apprentissage automatique réalisés avec Python et pandas.\nJ’apprends Docker en autonomie depuis ce mois-ci.",
+      "offer": "Profil recherché\nML et Python obligatoires.\nAtouts\nDocker serait un plus.",
+      "cv_skills": ["machine_learning", "python", "pandas", "docker"],
+      "requirements": {
+        "machine_learning": ["required", "matched"], "python": ["required", "matched"],
+        "docker": ["preferred", "uncertain"]
+      }
+    },
+    {
+      "id": "SM03",
+      "domain": "Données et BI",
+      "role": "Analyste BI junior",
+      "scenario": "Compétences de mission, prérequis et outils facultatifs.",
+      "cv": "J’ai préparé les rapports mensuels avec Microsoft Excel et Power BI.\nAnalyse des données de ventes par famille de produits.",
+      "offer": "Missions : produire des tableaux de bord avec Power BI.\nCompétences requises : Excel et analyse de données.\nSouhaité : une première pratique de PostgreSQL.",
+      "cv_skills": ["excel", "power_bi", "analyse_donnees"],
+      "requirements": {
+        "power_bi": ["standard", "matched"], "excel": ["required", "matched"],
+        "analyse_donnees": ["required", "matched"], "postgresql": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM04",
+      "domain": "Développement logiciel",
+      "role": "Stage en développement web",
+      "scenario": "Compétences accolées et niveau introductif.",
+      "cv": "Site associatif en JavaScript, HTML/CSS et Git.\nNotions de React acquises pendant un atelier.",
+      "offer": "Prérequis\nJavaScript, HTML/CSS et React exigés.\nSerait un plus : Docker.",
+      "cv_skills": ["javascript", "html", "css", "git", "react"],
+      "requirements": {
+        "javascript": ["required", "matched"], "html": ["required", "matched"],
+        "css": ["required", "matched"], "react": ["required", "uncertain"],
+        "docker": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM05",
+      "domain": "Développement logiciel",
+      "role": "Développeur front-end confirmé",
+      "scenario": "Durée de pratique du CV inférieure au minimum demandé.",
+      "cv": "1 an d’expérience en TypeScript sur des interfaces internes.\nMaintenance de composants React et développement d’un service Node.js.",
+      "offer": "Profil recherché\n3 ans d’expérience en TypeScript exigés.\nReact requis.\nAtout : Node.js.",
+      "cv_skills": ["typescript", "react", "nodejs"],
+      "requirements": {
+        "typescript": ["required", "uncertain"], "react": ["required", "matched"],
+        "nodejs": ["preferred", "matched"]
+      }
+    },
+    {
+      "id": "SM06",
+      "domain": "Développement logiciel",
+      "role": "Développeur back-end junior",
+      "scenario": "Négation et proximité entre une base de données et son langage de requête.",
+      "cv": "Service Python relié à Postgres.\nVersionnement du code avec Git.\nJe n’ai jamais utilisé Docker.",
+      "offer": "Prérequis\nPython, Git, Docker et PostgreSQL.\nAtouts\nSQL souhaité.",
+      "cv_skills": ["python", "postgresql", "git", "docker"],
+      "requirements": {
+        "python": ["required", "matched"], "git": ["required", "matched"],
+        "docker": ["required", "uncertain"], "postgresql": ["required", "matched"],
+        "sql": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM07",
+      "domain": "Systèmes et cybersécurité",
+      "role": "Technicien systèmes",
+      "scenario": "Utilisation en projet, notions et exigence non retrouvée.",
+      "cv": "Maintenance de postes Linux et création d’images Docker.\nNotions de Kubernetes en formation.",
+      "offer": "Missions\nMaintenir les images Docker.\nExigences\nLinux et Kubernetes requis.\nAtouts\nCybersécurité appréciée.",
+      "cv_skills": ["linux", "docker", "kubernetes"],
+      "requirements": {
+        "docker": ["standard", "matched"], "linux": ["required", "matched"],
+        "kubernetes": ["required", "uncertain"], "cybersecurite": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM08",
+      "domain": "Systèmes et cybersécurité",
+      "role": "Stage en cybersécurité",
+      "scenario": "La maîtrise d’un outil est explicitement dispensée.",
+      "cv": "Atelier de sécurité informatique sur des machines Linux.\nUtilisation de Git pour suivre les scripts.",
+      "offer": "Prérequis : Linux et cybersécurité.\nAucune maîtrise de Docker n’est requise.\nLa pratique de Git est appréciée.",
+      "cv_skills": ["cybersecurite", "linux", "git"],
+      "requirements": {
+        "linux": ["required", "matched"], "cybersecurite": ["required", "matched"],
+        "git": ["preferred", "matched"]
+      }
+    },
+    {
+      "id": "SM09",
+      "domain": "Finance et comptabilité",
+      "role": "Assistant comptable",
+      "scenario": "Niveau linguistique documenté inférieur au niveau demandé.",
+      "cv": "Tenue de la comptabilité fournisseurs.\nSuivi des échéances sous Excel.\nAllemand A2.",
+      "offer": "Compétences requises\nComptabilité, Excel et allemand B1 minimum.\nAtout : SAP.",
+      "cv_skills": ["comptabilite", "excel", "allemand"],
+      "requirements": {
+        "comptabilite": ["required", "matched"], "excel": ["required", "matched"],
+        "allemand": ["required", "uncertain"], "sap": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM10",
+      "domain": "Finance et comptabilité",
+      "role": "Contrôleur de gestion junior",
+      "scenario": "Compétence transverse et niveau d’expérience exprimés dans l’offre.",
+      "cv": "Deux ans en contrôle de gestion.\nPréparation du budget et rapprochement des dépenses dans Excel.\nAnalyses ponctuelles dans Power BI.",
+      "offer": "Missions\nGestion budgétaire et tableaux de bord sous Power BI.\nPrérequis\n1 an en contrôle de gestion.\nAtouts\nSAP.",
+      "cv_skills": ["controle_gestion", "gestion_budget", "excel", "power_bi"],
+      "requirements": {
+        "gestion_budget": ["standard", "matched"], "power_bi": ["standard", "matched"],
+        "controle_gestion": ["required", "matched"], "sap": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM11",
+      "domain": "Logistique",
+      "role": "Coordinateur logistique",
+      "scenario": "Équivalence francophone d’un terme métier anglais.",
+      "cv": "Appui à la chaîne d’approvisionnement : suivi des réceptions et gestion des stocks.\nExport des écarts dans Microsoft Excel.",
+      "offer": "Prérequis\nSupply chain et gestion des stocks.\nMissions\nConsolidation des inventaires sous Excel.\nAtouts\nSAP.",
+      "cv_skills": ["supply_chain", "gestion_stocks", "excel"],
+      "requirements": {
+        "supply_chain": ["required", "matched"], "gestion_stocks": ["required", "matched"],
+        "excel": ["standard", "matched"], "sap": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM12",
+      "domain": "Relation client",
+      "role": "Conseiller support clientèle",
+      "scenario": "Langues avec niveaux et reconnaissance d’une expérience de relation client.",
+      "cv": "Relation clientèle au sein d’une petite équipe.\nTraitement des demandes dans le CRM.\nFrançais C1 et anglais B1.",
+      "offer": "Prérequis\nService client, français B2 minimum et anglais B2 minimum.\nCompétences souhaitées\nCRM.",
+      "cv_skills": ["service_client", "crm", "francais", "anglais"],
+      "requirements": {
+        "service_client": ["required", "matched"], "francais": ["required", "matched"],
+        "anglais": ["required", "uncertain"], "crm": ["preferred", "matched"]
+      }
+    },
+    {
+      "id": "SM13",
+      "domain": "Marketing numérique",
+      "role": "Chargé de marketing numérique",
+      "scenario": "Synonymes de métier et pratique d’un produit précis.",
+      "cv": "Stage en marketing numérique.\nOptimisation du référencement naturel pour une boutique WordPress.\nRapport hebdomadaire avec Google Analytics.",
+      "offer": "Compétences requises\nMarketing digital et SEO.\nMissions\nSuivre les conversions dans Google Analytics.\nAtout : WordPress.",
+      "cv_skills": ["marketing_digital", "seo", "wordpress", "google_analytics"],
+      "requirements": {
+        "marketing_digital": ["required", "matched"], "seo": ["required", "matched"],
+        "google_analytics": ["standard", "matched"], "wordpress": ["preferred", "matched"]
+      }
+    },
+    {
+      "id": "SM14",
+      "domain": "Gestion de projet",
+      "role": "Coordinateur de projet",
+      "scenario": "Rapprochement de formulations et pratique déclarée incertaine.",
+      "cv": "Pilotage de projets associatifs et travail en équipe avec des bénévoles.\nCommunication des décisions aux partenaires.\nJe débute avec les méthodes agiles.",
+      "offer": "Profil recherché\nGestion de projet et travail d’équipe.\nMissions\nCommunication régulière avec les partenaires.\nAtouts\nAgile.",
+      "cv_skills": ["gestion_projet", "travail_equipe", "communication", "agile"],
+      "requirements": {
+        "gestion_projet": ["required", "matched"], "travail_equipe": ["required", "matched"],
+        "communication": ["standard", "matched"], "agile": ["preferred", "uncertain"]
+      }
+    },
+    {
+      "id": "SM15",
+      "domain": "Conception industrielle",
+      "role": "Dessinateur-projeteur",
+      "scenario": "Langue mentionnée sans niveau et compétence de mission.",
+      "cv": "Conception de pièces avec SOLIDWORKS.\nLecture de plans et mise au propre sous AutoCAD.\nAnglais utilisé en cours.",
+      "offer": "Missions\nMettre à jour les plans dans AutoCAD.\nPrérequis\nSolidWorks et anglais B2 minimum.",
+      "cv_skills": ["solidworks", "autocad", "anglais"],
+      "requirements": {
+        "autocad": ["standard", "matched"], "solidworks": ["required", "matched"],
+        "anglais": ["required", "uncertain"]
+      }
+    },
+    {
+      "id": "SM16",
+      "domain": "Conception industrielle",
+      "role": "Technicien métrologie",
+      "scenario": "Exigences spécialisées hors vocabulaire de départ.",
+      "cv": "Mesures de pièces sur machine tridimensionnelle.\nProgrammation PC-DMIS en atelier.\nUtilisation d’Excel pour les relevés.",
+      "offer": "Prérequis\nProgrammation PC-DMIS et interférométrie laser obligatoires.",
+      "cv_skills": ["pc_dmis", "excel"],
+      "requirements": {
+        "pc_dmis": ["required", "matched"], "interferometrie_laser": ["required", "missing"]
+      }
+    },
+    {
+      "id": "SM17",
+      "domain": "Données et BI",
+      "role": "Data engineer junior",
+      "scenario": "Une exigence spécialisée absente du CV peut gonfler le taux si elle est omise.",
+      "cv": "Développement de flux Python, requêtes SQL et livraison sous Docker.",
+      "offer": "Exigences\nPython et SQL obligatoires.\nSnowflake exigé.\nAtout : Docker.",
+      "cv_skills": ["python", "sql", "docker"],
+      "requirements": {
+        "python": ["required", "matched"], "sql": ["required", "matched"],
+        "snowflake": ["required", "missing"], "docker": ["preferred", "matched"]
+      }
+    },
+    {
+      "id": "SM18",
+      "domain": "Services administratifs",
+      "role": "Stage administratif",
+      "scenario": "Offre sans compétence explicite, avec score indéfini attendu.",
+      "cv": "Tenue d’un fichier Excel et accueil des visiteurs pendant un stage.",
+      "offer": "Stage de découverte de deux mois.\nL’équipe propose un accompagnement à la prise de poste.\nIndiquez votre période de disponibilité.",
+      "cv_skills": ["excel"],
+      "requirements": {}
+    },
+    {
+      "id": "SM19",
+      "domain": "Développement logiciel",
+      "role": "Développeur junior polyvalent",
+      "scenario": "Priorités contradictoires et répétitions dans une offre continue.",
+      "cv": "Deux scripts en Python et tests d’intégration exécutés dans Docker.",
+      "offer": "Python est obligatoire, tandis que Docker serait un plus. L’équipe utilise Python pour automatiser les contrôles. Git est également exigé.",
+      "cv_skills": ["python", "docker"],
+      "requirements": {
+        "python": ["required", "matched"], "docker": ["preferred", "matched"],
+        "git": ["required", "missing"]
+      }
+    },
+    {
+      "id": "SM20",
+      "domain": "Données et BI",
+      "role": "Assistant d’études statistiques",
+      "scenario": "Fausse mention issue de coordonnées fictives et niveau déclaré faible.",
+      "cv": "Contact : expert.docker@example.test\nTéléphone : 0600000000\nProjet universitaire avec SQL.\nNotions de Python.",
+      "offer": "Prérequis\nSQL et Python.\nAtout : Docker.",
+      "cv_skills": ["sql", "python"],
+      "requirements": {
+        "sql": ["required", "matched"], "python": ["required", "uncertain"],
+        "docker": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM21",
+      "domain": "Systèmes et cybersécurité",
+      "role": "Technicien infrastructure junior",
+      "scenario": "Une expérience documentée après une mention incertaine.",
+      "cv": "Premières notions de Docker en cours.\nProjet suivant : construction et publication de trois images Docker.\nAdministration d’un serveur Linux.",
+      "offer": "Missions\nMaintenir les conteneurs Docker.\nPrérequis\nDocker et Linux.\nKubernetes est apprécié.",
+      "cv_skills": ["docker", "linux"],
+      "requirements": {
+        "docker": ["required", "matched"], "linux": ["required", "matched"],
+        "kubernetes": ["preferred", "missing"]
+      }
+    },
+    {
+      "id": "SM22",
+      "domain": "Relation client",
+      "role": "Conseiller bilingue en magasin",
+      "scenario": "Aucune exigence reconnue dans le CV.",
+      "cv": "Montage de vidéos pour une association locale.\nOrganisation de créneaux de tournage et préparation du matériel.",
+      "offer": "Exigences\nService client et anglais B2 requis.\nAtout : CRM.",
+      "cv_skills": [],
+      "requirements": {
+        "service_client": ["required", "missing"], "anglais": ["required", "missing"],
+        "crm": ["preferred", "missing"]
+      }
+    }
+  ]
+}

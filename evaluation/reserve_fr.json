@@ -1,0 +1,96 @@
+{
+  "version": "reserve-fr-1.0",
+  "description": "Paires fictives supplémentaires rédigées après le premier diagnostic de la version 2. Ces scénarios restent réservés à la mesure finale.",
+  "cases": [
+    {
+      "id": "RE01",
+      "domain": "Systèmes et cybersécurité",
+      "scenario": "Attribution d’un outil au prestataire et pratique personnelle dans le même CV.",
+      "cv": "J’ai migré des serveurs Linux et adapté les scripts Bash.\nLe prestataire assurait seul la configuration d’Ansible. Je réceptionnais son compte rendu.",
+      "offer": "Prérequis\nLinux et Ansible sont indispensables.\nAtout : Bash.",
+      "cv_skills": ["linux", "bash", "ansible"],
+      "requirements": {"linux": ["required", "matched"], "ansible": ["required", "uncertain"], "bash": ["preferred", "matched"]}
+    },
+    {
+      "id": "RE02",
+      "domain": "Développement logiciel",
+      "scenario": "Négation coordonnée de deux langages et preuve séparée pour le troisième.",
+      "cv": "Je ne suis intervenu ni sur Java ni sur PHP. En revanche, j’ai livré le script de calcul en Python.",
+      "offer": "Profil recherché : Java, Python.\nSouhaité : PHP.",
+      "cv_skills": ["java", "php", "python"],
+      "requirements": {"java": ["required", "uncertain"], "python": ["required", "matched"], "php": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "RE03",
+      "domain": "Achats et logistique",
+      "scenario": "Sélection de fournisseurs et mise en concurrence formulées comme des actions.",
+      "cv": "Je comparais les offres de plusieurs fournisseurs et établissais les bons de commande après arbitrage.\nJ’enregistrais le calendrier des commandes dans Google Sheets.",
+      "offer": "Missions : gérer les achats de fournitures et les commandes.\nPrérequis : Excel.\nAtouts : Google Sheets.",
+      "cv_skills": ["achats", "google_sheets"],
+      "requirements": {"achats": ["standard", "matched"], "excel": ["required", "missing"], "google_sheets": ["preferred", "matched"]}
+    },
+    {
+      "id": "RE04",
+      "domain": "Relation client",
+      "scenario": "Diplôme acquis, niveau déclaré, projet d’une nouvelle langue.",
+      "cv": "Bac +2 obtenu.\nJe peux répondre aux demandes en français (C1), et mon niveau d’anglais est B2.\nJe prévois de prendre des cours d’allemand en septembre.",
+      "offer": "Prérequis\nBac +2, anglais B2 et français B2.\nCompétence souhaitée : allemand.",
+      "cv_skills": ["diplome_bac2", "francais", "anglais", "allemand"],
+      "requirements": {"diplome_bac2": ["required", "matched"], "anglais": ["required", "matched"], "francais": ["required", "matched"], "allemand": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "RE05",
+      "domain": "Données et BI",
+      "scenario": "Outils spécialisés avec une preuve et une absence nette.",
+      "cv": "Je créais les tableaux de suivi dans Metabase et j’écrivais les requêtes SQL pour les équipes commerciales.",
+      "offer": "Compétences requises : Metabase et SQL.\nAtout : ClickHouse.",
+      "cv_skills": ["metabase", "sql"],
+      "requirements": {"metabase": ["required", "matched"], "sql": ["required", "matched"], "clickhouse": ["preferred", "missing"]}
+    },
+    {
+      "id": "RE06",
+      "domain": "Données et BI",
+      "scenario": "Description d’une chaîne de traitement complète et distinction entre deux bases SQL.",
+      "cv": "Un script extrait les commandes des fichiers, nettoie les codes et charge chaque nuit les résultats dans PostgreSQL. Je maintenais le script en Python.",
+      "offer": "Missions\nMaintenir les flux ETL existants.\nPrérequis : Python et MySQL.\nAtouts : PostgreSQL.",
+      "cv_skills": ["etl", "postgresql", "python"],
+      "requirements": {"etl": ["standard", "matched"], "python": ["required", "matched"], "mysql": ["required", "missing"], "postgresql": ["preferred", "matched"]}
+    },
+    {
+      "id": "RE07",
+      "domain": "Relation client",
+      "scenario": "Deux niveaux voisins reliés aux bonnes langues, dont une insuffisante.",
+      "cv": "Langues : espagnol C1 ; anglais A2.\nJ’ai suivi les demandes entrantes dans Salesforce.",
+      "offer": "Prérequis : anglais B1 et espagnol B2.\nSouhaité : Salesforce.",
+      "cv_skills": ["espagnol", "anglais", "salesforce"],
+      "requirements": {"anglais": ["required", "uncertain"], "espagnol": ["required", "matched"], "salesforce": ["preferred", "matched"]}
+    },
+    {
+      "id": "RE08",
+      "domain": "Développement logiciel",
+      "scenario": "Expérience avérée suivie d’un futur projet et d’une autre compétence seulement envisagée.",
+      "cv": "Au stage, j’ai livré quatre écrans React accessibles et documenté leurs composants.\nJe projette de créer un nouveau site en React et d’apprendre Vue.js.",
+      "offer": "Prérequis : React et TypeScript.\nCompétence souhaitée : Vue.js.",
+      "cv_skills": ["react", "vue"],
+      "requirements": {"react": ["required", "matched"], "typescript": ["required", "missing"], "vue": ["preferred", "uncertain"]}
+    },
+    {
+      "id": "RE09",
+      "domain": "Services administratifs",
+      "scenario": "Rupture de ligne au milieu d’un nom produit, avec outil explicitement dispensé.",
+      "cv": "Création de présentations avec Power-\nPoint, puis mise en forme des courriers dans Word.",
+      "offer": "Prérequis : PowerPoint et Microsoft Word.\nAucune expérience avec Google Sheets n’est demandée.",
+      "cv_skills": ["powerpoint", "word"],
+      "requirements": {"powerpoint": ["required", "matched"], "word": ["required", "matched"]}
+    },
+    {
+      "id": "RE10",
+      "domain": "Marketing numérique",
+      "scenario": "Présentation de l’entreprise et preuve forte d’une compétence dans l’activité du candidat.",
+      "cv": "J’animais les réseaux sociaux du club : calendrier de publications, réponses aux commentaires et suivi hebdomadaire de l’engagement.\nJ’utilise Figma pour préparer les visuels.",
+      "offer": "À propos de nous\nNotre maison mère est certifiée Google Ads.\nMissions : animation des réseaux sociaux.\nPrérequis : Figma.\nAtouts : rédaction web.",
+      "cv_skills": ["community_management", "figma"],
+      "requirements": {"community_management": ["standard", "matched"], "figma": ["required", "matched"], "redaction_web": ["preferred", "missing"]}
+    }
+  ]
+}

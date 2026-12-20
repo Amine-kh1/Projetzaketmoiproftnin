@@ -1,0 +1,1233 @@
+{
+  "corpus": {
+    "version": "1.0",
+    "cases": 22,
+    "domains": {
+      "Conception industrielle": 2,
+      "Données et BI": 5,
+      "Développement logiciel": 4,
+      "Finance et comptabilité": 2,
+      "Gestion de projet": 1,
+      "Logistique": 1,
+      "Marketing numérique": 1,
+      "Relation client": 2,
+      "Services administratifs": 1,
+      "Systèmes et cybersécurité": 3
+    },
+    "cv_mentions": 65,
+    "reference_requirements": 76,
+    "catalog_entries": 110,
+    "annotated_ids_outside_catalog": [
+      "interferometrie_laser",
+      "pc_dmis",
+      "snowflake"
+    ]
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows",
+    "repeats_per_case": 10
+  },
+  "skillmatch": {
+    "extraction": {
+      "cv": {
+        "tp": 62,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.9688,
+        "recall": 0.9538,
+        "f1": 0.9612
+      },
+      "offer": {
+        "tp": 73,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9605,
+        "f1": 0.9799
+      },
+      "combined": {
+        "tp": 135,
+        "fp": 2,
+        "fn": 6,
+        "precision": 0.9854,
+        "recall": 0.9574,
+        "f1": 0.9712
+      }
+    },
+    "comparison": {
+      "requirements_in_reference": 76,
+      "status_correct": 71,
+      "status_agreement": 0.9342,
+      "priority_correct": 73,
+      "priority_agreement": 0.9605,
+      "per_status": {
+        "matched": {
+          "tp": 47,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.94,
+          "f1": 0.9691
+        },
+        "missing": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "uncertain": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": {
+        "matched": {
+          "matched": 47,
+          "missing": 2,
+          "undetected": 1
+        },
+        "missing": {
+          "missing": 14,
+          "undetected": 2
+        },
+        "uncertain": {
+          "uncertain": 10
+        },
+        "extra_requirement": {}
+      }
+    },
+    "coverage": {
+      "comparable": 20,
+      "exact_scores": 17,
+      "missing_scores": 1,
+      "unexpected_scores": 0,
+      "mae_points": 4.25,
+      "mean_signed_error_points": -1.25,
+      "max_abs_error_points": 30
+    },
+    "latency_ms": {
+      "runs": 220,
+      "p50": 1.509,
+      "p95": 2.405
+    },
+    "cases": [
+      {
+        "id": "SM01",
+        "cv_missing": [],
+        "cv_extra": [
+          "statistiques"
+        ],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 75,
+        "predicted_score": 75
+      },
+      {
+        "id": "SM02",
+        "cv_missing": [],
+        "cv_extra": [
+          "autonomie"
+        ],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 86,
+        "predicted_score": 86
+      },
+      {
+        "id": "SM03",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 89,
+        "predicted_score": 89
+      },
+      {
+        "id": "SM04",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 69,
+        "predicted_score": 69
+      },
+      {
+        "id": "SM05",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 57,
+        "predicted_score": 57
+      },
+      {
+        "id": "SM06",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 69,
+        "predicted_score": 69
+      },
+      {
+        "id": "SM07",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 56,
+        "predicted_score": 56
+      },
+      {
+        "id": "SM08",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 100,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM09",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 60,
+        "predicted_score": 60
+      },
+      {
+        "id": "SM10",
+        "cv_missing": [
+          "gestion_budget"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "gestion_budget",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [],
+        "reference_score": 88,
+        "predicted_score": 63
+      },
+      {
+        "id": "SM11",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 89,
+        "predicted_score": 89
+      },
+      {
+        "id": "SM12",
+        "cv_missing": [
+          "service_client"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "service_client",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [],
+        "reference_score": 70,
+        "predicted_score": 40
+      },
+      {
+        "id": "SM13",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 100,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM14",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 89,
+        "predicted_score": 89
+      },
+      {
+        "id": "SM15",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 63,
+        "predicted_score": 63
+      },
+      {
+        "id": "SM16",
+        "cv_missing": [
+          "pc_dmis"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [
+          "interferometrie_laser",
+          "pc_dmis"
+        ],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 50,
+        "predicted_score": null
+      },
+      {
+        "id": "SM17",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [
+          "snowflake"
+        ],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 70,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM18",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": null,
+        "predicted_score": null
+      },
+      {
+        "id": "SM19",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 57,
+        "predicted_score": 57
+      },
+      {
+        "id": "SM20",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 43,
+        "predicted_score": 43
+      },
+      {
+        "id": "SM21",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 86,
+        "predicted_score": 86
+      },
+      {
+        "id": "SM22",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 0,
+        "predicted_score": 0
+      }
+    ],
+    "recommendation_checks": {
+      "total": 73,
+      "structurally_linked": 73,
+      "grounded_in_reference": 71,
+      "gap_requirements": 26,
+      "gap_requirements_with_advice": 24,
+      "structurally_linked_rate": 1.0,
+      "grounded_in_reference_rate": 0.9726,
+      "reference_gap_advice_rate": 0.9231,
+      "discrepancies": [
+        {
+          "case": "SM10",
+          "requirement": "gestion_budget",
+          "structurally_linked": true
+        },
+        {
+          "case": "SM12",
+          "requirement": "service_client",
+          "structurally_linked": true
+        }
+      ]
+    }
+  },
+  "lexical_baseline": {
+    "extraction": {
+      "cv": {
+        "tp": 54,
+        "fp": 3,
+        "fn": 11,
+        "precision": 0.9474,
+        "recall": 0.8308,
+        "f1": 0.8852
+      },
+      "offer": {
+        "tp": 70,
+        "fp": 2,
+        "fn": 6,
+        "precision": 0.9722,
+        "recall": 0.9211,
+        "f1": 0.9459
+      },
+      "combined": {
+        "tp": 124,
+        "fp": 5,
+        "fn": 17,
+        "precision": 0.9612,
+        "recall": 0.8794,
+        "f1": 0.9185
+      }
+    },
+    "comparison": {
+      "requirements_in_reference": 76,
+      "status_correct": 51,
+      "status_agreement": 0.6711,
+      "priority_correct": 8,
+      "priority_agreement": 0.1053,
+      "per_status": {
+        "matched": {
+          "tp": 38,
+          "fp": 10,
+          "fn": 12,
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755
+        },
+        "missing": {
+          "tp": 13,
+          "fp": 11,
+          "fn": 3,
+          "precision": 0.5417,
+          "recall": 0.8125,
+          "f1": 0.65
+        },
+        "uncertain": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion": {
+        "matched": {
+          "matched": 38,
+          "undetected": 3,
+          "missing": 9
+        },
+        "missing": {
+          "missing": 13,
+          "undetected": 2,
+          "matched": 1
+        },
+        "uncertain": {
+          "matched": 9,
+          "undetected": 1
+        },
+        "extra_requirement": {
+          "missing": 2
+        }
+      }
+    },
+    "coverage": {
+      "comparable": 20,
+      "exact_scores": 1,
+      "missing_scores": 1,
+      "unexpected_scores": 0,
+      "mae_points": 26.95,
+      "mean_signed_error_points": -2.85,
+      "max_abs_error_points": 57
+    },
+    "latency_ms": {
+      "runs": 220,
+      "p50": 1.674,
+      "p95": 2.416
+    },
+    "cases": [
+      {
+        "id": "SM01",
+        "cv_missing": [],
+        "cv_extra": [
+          "statistiques"
+        ],
+        "requirements_missing": [],
+        "requirements_extra": [
+          "analyse_donnees"
+        ],
+        "status_errors": [],
+        "priority_errors": [
+          {
+            "id": "git",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "power_bi",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "python",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sql",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 75,
+        "predicted_score": 60
+      },
+      {
+        "id": "SM02",
+        "cv_missing": [
+          "machine_learning"
+        ],
+        "cv_extra": [
+          "autonomie"
+        ],
+        "requirements_missing": [
+          "machine_learning"
+        ],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "docker",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "docker",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "python",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 86,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM03",
+        "cv_missing": [
+          "analyse_donnees"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "analyse_donnees",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "analyse_donnees",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "excel",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "postgresql",
+            "expected": "preferred",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 89,
+        "predicted_score": 50
+      },
+      {
+        "id": "SM04",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "react",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "css",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "docker",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "html",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "javascript",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "react",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 69,
+        "predicted_score": 80
+      },
+      {
+        "id": "SM05",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "typescript",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "nodejs",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "react",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "typescript",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 57,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM06",
+        "cv_missing": [
+          "postgresql"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "docker",
+            "expected": "uncertain",
+            "actual": "matched"
+          },
+          {
+            "id": "postgresql",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "docker",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "git",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "postgresql",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "python",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sql",
+            "expected": "preferred",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 69,
+        "predicted_score": 60
+      },
+      {
+        "id": "SM07",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "kubernetes",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "cybersecurite",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "kubernetes",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "linux",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 56,
+        "predicted_score": 75
+      },
+      {
+        "id": "SM08",
+        "cv_missing": [
+          "cybersecurite"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [
+          "docker"
+        ],
+        "status_errors": [
+          {
+            "id": "cybersecurite",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "cybersecurite",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "git",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "linux",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 100,
+        "predicted_score": 50
+      },
+      {
+        "id": "SM09",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "allemand",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "allemand",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "comptabilite",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "excel",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sap",
+            "expected": "preferred",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 60,
+        "predicted_score": 75
+      },
+      {
+        "id": "SM10",
+        "cv_missing": [
+          "gestion_budget"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "gestion_budget",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "controle_gestion",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sap",
+            "expected": "preferred",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 88,
+        "predicted_score": 50
+      },
+      {
+        "id": "SM11",
+        "cv_missing": [
+          "supply_chain"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "supply_chain",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "gestion_stocks",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sap",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "supply_chain",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 89,
+        "predicted_score": 50
+      },
+      {
+        "id": "SM12",
+        "cv_missing": [
+          "service_client"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "anglais",
+            "expected": "uncertain",
+            "actual": "matched"
+          },
+          {
+            "id": "service_client",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "anglais",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "crm",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "francais",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "service_client",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 70,
+        "predicted_score": 75
+      },
+      {
+        "id": "SM13",
+        "cv_missing": [
+          "marketing_digital",
+          "seo"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "marketing_digital",
+            "expected": "matched",
+            "actual": "missing"
+          },
+          {
+            "id": "seo",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "marketing_digital",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "seo",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "wordpress",
+            "expected": "preferred",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 100,
+        "predicted_score": 50
+      },
+      {
+        "id": "SM14",
+        "cv_missing": [
+          "gestion_projet"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [
+          "agile",
+          "travail_equipe"
+        ],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "gestion_projet",
+            "expected": "matched",
+            "actual": "missing"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "gestion_projet",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 89,
+        "predicted_score": 50
+      },
+      {
+        "id": "SM15",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "anglais",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "anglais",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "solidworks",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 63,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM16",
+        "cv_missing": [
+          "pc_dmis"
+        ],
+        "cv_extra": [],
+        "requirements_missing": [
+          "interferometrie_laser",
+          "pc_dmis"
+        ],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": 50,
+        "predicted_score": null
+      },
+      {
+        "id": "SM17",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [
+          "snowflake"
+        ],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [
+          {
+            "id": "docker",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "python",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sql",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 70,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM18",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [],
+        "reference_score": null,
+        "predicted_score": null
+      },
+      {
+        "id": "SM19",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [
+          {
+            "id": "docker",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "git",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "python",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 57,
+        "predicted_score": 67
+      },
+      {
+        "id": "SM20",
+        "cv_missing": [],
+        "cv_extra": [
+          "docker"
+        ],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [
+          {
+            "id": "docker",
+            "expected": "missing",
+            "actual": "matched"
+          },
+          {
+            "id": "python",
+            "expected": "uncertain",
+            "actual": "matched"
+          }
+        ],
+        "priority_errors": [
+          {
+            "id": "docker",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "python",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "sql",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 43,
+        "predicted_score": 100
+      },
+      {
+        "id": "SM21",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [
+          {
+            "id": "docker",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "kubernetes",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "linux",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 86,
+        "predicted_score": 67
+      },
+      {
+        "id": "SM22",
+        "cv_missing": [],
+        "cv_extra": [],
+        "requirements_missing": [],
+        "requirements_extra": [],
+        "status_errors": [],
+        "priority_errors": [
+          {
+            "id": "anglais",
+            "expected": "required",
+            "actual": "standard"
+          },
+          {
+            "id": "crm",
+            "expected": "preferred",
+            "actual": "standard"
+          },
+          {
+            "id": "service_client",
+            "expected": "required",
+            "actual": "standard"
+          }
+        ],
+        "reference_score": 0,
+        "predicted_score": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "pairs": 84,
+  "changed_results": [
+    {
+      "case": "CH01",
+      "score_v3": 14,
+      "score_current": 14
+    },
+    {
+      "case": "CF07",
+      "score_v3": 0,
+      "score_current": 43
+    }
+  ],
+  "baseline_v3": {
+    "requests": 2016,
+    "p50_ms": 1.684,
+    "p95_ms": 2.784
+  },
+  "current": {
+    "requests": 2016,
+    "p50_ms": 1.353,
+    "p95_ms": 2.218
+  }
+}
