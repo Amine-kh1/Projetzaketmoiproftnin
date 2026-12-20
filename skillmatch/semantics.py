@@ -41,6 +41,17 @@ _CONCEPTS = {
     "analyse_donnees": (
         _action_object(r"analys(?:er|ees?|es?|ent)|exploration|explor(?:er|ees?|es?|ent)",
                        r"(?:jeu[x]?\s+de\s+)?donnees"),
+        r"\banalyse(?= (?:et|ou) traitement des? donnees\b)",
+    ),
+    "data_processing": (
+        _action_object(r"trait(?:er|ees?|es?|ent|ais|ons)|transform(?:er|ees?|es?|ent|ais|ons)",
+                       r"(?:jeux? de )?donnees"),
+        r"\btraitement(?= (?:et|ou) analyse des? donnees\b)",
+    ),
+    "data_quality": (
+        _action_object(r"detect(?:er|e|ent|ons)|reper(?:er|e|ent|ons)|corrig(?:er|e|ent|eons)|"
+                       r"identifi(?:er|e|ent|ons)|recherch(?:er|e|ent|ons)|controle|detection",
+                       r"valeurs? (?:manquantes?|aberrantes?|nulles?)"),
     ),
     "visualisation_donnees": (
         _action_object(r"visualis(?:er|ees?|es?|ent)|represent(?:er|ees?|es?|ent)\s+graphiquement|"
@@ -79,6 +90,10 @@ _CONCEPT_PATTERNS = tuple(
     (identifier, re.compile("|".join(patterns))) for identifier, patterns in _CONCEPTS.items()
 )
 _TECH_WORD = re.compile(r"(?<![\w+#])[a-z]{5,25}(?![\w+#])")
+_MODEL_PAIR = re.compile(
+    r"\bmodeles? (?:descriptifs? (?:et|ou) (?P<predictif>predictifs?)|"
+    r"predictifs? (?:et|ou) (?P<descriptif>descriptifs?))\b"
+)
 
 
 def concept_spans(folded: str):
@@ -86,6 +101,11 @@ def concept_spans(folded: str):
     for identifier, pattern in _CONCEPT_PATTERNS:
         for match in pattern.finditer(folded):
             yield match.start(), match.end(), identifier
+    # Le premier modèle est déjà une entrée du catalogue. Garder le second adjectif
+    # à sa position d'origine pour conserver l'extrait, la négation et la priorité du groupe.
+    for match in _MODEL_PAIR.finditer(folded):
+        adjective = match.lastgroup
+        yield match.start(adjective), match.end(adjective), f"modeles_{adjective}s"
 
 
 def _deletions(word: str):

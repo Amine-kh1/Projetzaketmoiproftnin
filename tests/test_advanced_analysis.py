@@ -11,7 +11,8 @@ class OpenRequirementTests(unittest.TestCase):
             'Construction de modèles descriptifs exigée.\n'
             'Merci de préciser votre TJM.'
         )
-        role = analyze('Profil : Data Analyst junior.', offer)['requirements'][0]
+        rows = analyze('Profil : Data Analyst junior.', offer)['requirements']
+        role = next(row for row in rows if row['id'] == 'data_analyst')
         self.assertEqual((role['name'], role['status']), ('Data Analyst', 'uncertain'))
         result = analyze('J’ai exercé pendant cinq ans en tant que Data Analyst.\n'
                          'J’ai construit des modèles descriptifs.', offer)

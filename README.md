@@ -1,10 +1,10 @@
-# SkillMatch IA 6.2.0
+# SkillMatch IA 6.2.1
 
 **Recherchez des annonces publiées, puis comparez-les à votre CV.**
 
 SkillMatch IA interroge en ligne un fournisseur d’annonces et analyse le CV sur l’ordinateur du candidat. Les annonces comportent leur source et un lien lorsque le fournisseur en fournit un. Le bilan s’appuie sur les exigences de la description et les extraits du CV.
 
-La version 6.2 distingue mieux les missions réalisées, les intitulés de poste et les demandes de tarif journalier. Le bilan explique les scores nuls et indique les passages suggérés par MiniLM. Les suggestions aident à relire le CV et ne donnent aucun point.
+La version 6.2.1 distingue mieux la pratique personnelle des projets futurs, des observations et des tâches réalisées par des tiers. Elle reconnaît notamment Ab Initio, les modèles descriptifs et prédictifs, le traitement, la gouvernance, la qualité et la traçabilité des données. Elle conserve les demandes de tarif journalier hors du score. Les suggestions de MiniLM aident à relire le CV et ne donnent aucun point.
 
 ## Démarrer
 
@@ -50,6 +50,8 @@ Si le bilan indique qu’aucune exigence n’a été reconnue, consultez la fich
 Une exigence obligatoire pèse **3**, une exigence de priorité standard **2**, un atout **1**. Les exigences confirmées dans le texte du CV apportent leur poids entier. Les autres exigences conservées apportent zéro point. Le score affiche le rapport, en pourcentage arrondi, entre les points obtenus et la somme des poids retenus. Il est indisponible quand cette somme est nulle. Il mesure la **couverture documentaire** et sert à préparer la candidature.
 
 Une alternative explicite telle que « Python ou R » forme une seule exigence. Une option retrouvée suffit à couvrir le groupe. Les extraits et les niveaux de chaque option restent consultables. Les formulations qui mélangent plusieurs conditions ou qui utilisent une barre oblique méritent une relecture de l’offre.
+
+Les formulations « modèles descriptifs et prédictifs » et « analyse et traitement des données » expriment chacune deux exigences. À l’inverse, « traitement des données (Data Processing) » n’en exprime qu’une. Le total des points possibles peut donc changer avec la reconnaissance des exigences. Pour un poste qui demande une expérience confirmée, un simple intitulé ou une première mission courte reste à vérifier.
 
 Pour les annonces en anglais qui utilisent des rubriques explicites, les termes connus sous *Required qualifications* et *Preferred qualifications* reçoivent respectivement les poids 3 et 1. Les rubriques reconnues de présentation de l’entreprise ou d’avantages sont écartées du calcul. Les durées, les alternatives et les formulations libres en anglais peuvent nécessiter une vérification dans l’annonce originale.
 

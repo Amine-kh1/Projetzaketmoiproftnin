@@ -26,10 +26,13 @@ _EXPLICIT_NOUN = re.compile(
     r"(?:maitrise|pratique|connaissances?|experience|expertise|utilisation|programmation|construction)\s*"
     r"(?:(?:de|du|des|en|sur|avec|dans)\s+|d')"
 )
-_ROLE_PREFIX = re.compile(
+_EXPERIENCE_PREFIX = (
     r"^(?:(?:une|la)\s+)?(?:(?:premiere|solide|bonne)\s+)?experience\s+"
-    r"(?:(?:confirmee|professionnelle|averee|significative)\s+)?(?:en tant que|au poste de)\s+"
+    r"(?:(?:confirmee|professionnelle|averee|significative)\s+)?"
 )
+_ROLE_PREFIX = re.compile(_EXPERIENCE_PREFIX + r"(?:en tant que|au poste de)\s+")
+_SECTOR_PREFIX = re.compile(_EXPERIENCE_PREFIX + r"(?:dans le|du|en)\s+(?=secteur\s+\w)")
+_ESTABLISHED = re.compile(r"\b(?:confirmee|solide|averee|significative)\b")
 _TECH_LIST_INTRO = re.compile(r'^(?:stack(?: technique)?|technologies|outils|logiciels|langages)\s*:\s*')
 _FOLLOWING_PROSE = re.compile(
     r"\b(?:vous\s+(?:avez|maitrisez|connaissez|serez|pourrez|utiliserez|devrez|souhaitez)|"
@@ -59,28 +62,48 @@ _UNCONFIRMED = re.compile(
     r"\b(?:sans|aucun|aucune|jamais|pas de|pas d'|ne (?:connais|maitrise|pratique) pas|n'ai pas|"
     r"a apprendre|a developper|a venir|decouverte|debutant|initiation|notions?|en cours|"
     r"j'apprends|je prepare|je vise|je souhaite|je prevois|je compte|j'envisage|objectif|formation prevue|"
-    r"interet pour|environnement de l'equipe)\b"
+    r"je (?:re)?cherche|a la recherche|je voudrais|j'aimerais|interet pour|environnement de l'equipe)\b"
 )
 _OTHER_ACTOR = re.compile(
     r"\b(?:un(?:e)? autre (?:equipe|personne|service)|(?:mes|nos|des|les) (?:collegues|clients|prestataires|formateurs|fournisseurs|partenaires)|"
+    r"son experience|(?:il|elle) (?:a|avait|possede|justifie)|"
     r"(?:le|un|notre) (?:prestataire|fournisseur|client|partenaire|sous-traitant)|"
-    r"(?:mon|ma|le|la) (?:responsable|manager|tuteur|tutrice)|(?:la|l')\s*(?:equipe|entreprise)\s+(?:a|utilisait|emploie|gere)|"
+    r"(?:mon|ma|le|la|notre) (?:responsable|manager|tuteur|tutrice|collegue|dpo)|"
+    r"(?:la|l')\s*(?:equipe|entreprise)\s+(?:a|utilisait|emploie|gere)|"
     r"(?:utilise|gere|assure|realise|maintenu|administre)e?s? par|"
     r"par\s+(?:l'|la |le |une |un |les |des |mon |mes )?(?:equipe|service|prestataire|collegue|manager)s?)\b"
 )
 _PERSONAL_ACTION = re.compile(r"\b(?:je\s+(?!n['e])|j'ai|moi)\b")
-_ROLE_PRACTICE = re.compile(
+_WORK_HISTORY = (
     r"\b(?:(?:j'ai (?:exerce|travaille)|j'exerce|je travaille)"
-    r"(?: (?:pendant|durant|depuis) [\w-]+ (?:ans?|annees?|mois))?"
-    r"|experience(?: professionnelle| confirmee)?) (?:en tant que|au poste de) $"
+    r"(?: (?:(?:pendant|durant|depuis) )?[\w-]+ (?:ans?|annees?|mois|semaines?|jours?))?"
+    r"|experience(?: professionnelle| confirmee| averee| significative)?) "
+)
+_ROLE_PRACTICE = re.compile(
+    _WORK_HISTORY + r"(?:en tant que|au poste de) $"
     r"|\bj'ai (?:occupe le poste de |ete )$"
+)
+_SECTOR_PRACTICE = re.compile(_WORK_HISTORY + r"(?:dans le|du|en) $")
+# Le niveau doit être étayé par une indication d'ancienneté ou de qualification.
+# Les offres qualitatives ne fixent pas un nombre minimal d'années.
+_SENIORITY_EVIDENCE = re.compile(
+    r"\b(?:confirmee?|solide|averee|significative|experimentee?|senior|pluriannuelle|"
+    r"[\w-]+ (?:ans?|annees?|mois))\b"
+)
+_LIMITED_EXPERIENCE = re.compile(
+    r"\b(?:junior|stagiaire|stage|premiere experience|courte (?:mission|experience)|"
+    r"(?:une?|1|quelques) (?:mois|semaines?|jours?))\b"
 )
 _DELIVERY = re.compile(
     r"\b(?:j'ai|et|puis) (?:produit|elabore|redige|construit|pilote|suivi)"
     r" (?:(?:une?|des|les?|la|du|de) |l'|d')?$"
 )
 _DELIVERABLE = re.compile(r"\b(?:construction|production|redaction|elaboration|pilotage) (?:de |du |des |d')$")
-_INCIDENTAL = re.compile(r"\b(?:mention|reference a|demonstration|observation|j'ai observe|j'ai consulte)\b")
+_INCIDENTAL = re.compile(
+    r"\b(?:mention|reference a|demonstration|observation|assiste a|"
+    r"j'ai (?:observe|consulte|recu|lu|relu|regarde))\b"
+)
+_OTHER_SYNTHESIS = re.compile(r"^\s+(?:vocale|sonore|chimique|musicale|d'images?)\b")
 _CLAIMED_PRACTICE = re.compile(
     r"\b(?:utilisation|programmation|developpement|conception|creation|migration|maintenance|administration|"
     r"mise en (?:place|service)|integration|realisation|configuration|certifie|experimentation|pratique|"
@@ -92,7 +115,10 @@ _CLAIMED_PRACTICE = re.compile(
 )
 _SKILLS_HEADING = re.compile(r'^(?:competences(?: techniques)?|outils|technologies|langages|certifications?)\b\s*:?\s*$')
 _INLINE_CV_SKILLS = re.compile(r'^(?:competences(?: techniques)?|outils|logiciels|technologies|langages|certifications?)\s*:\s*\S')
-_SCOPE_BREAK = re.compile(r"[;!?]|\.(?=\s|$)|,\s+(?=mais\b|je\b|j'ai\b)|\b(?:mais|tandis que|alors que)\b")
+_SCOPE_BREAK = re.compile(
+    r"[;!?]|\.(?=\s|$)|,\s+(?=(?:mais|je|j'ai|le|la|les|un|une|mon|ma|mes|notre|nos)\b)"
+    r"|\b(?:mais|tandis que|alors que)\b"
+)
 _LEARNING_HEADING = re.compile(r"^(?:a apprendre|objectifs? d'apprentissage|competences? a developper|apprentissages?|formations? en cours)\s*:?")
 _CV_HEADING = re.compile(r'^(?:experiences?|projets?|competences?|langues?|formations?|certifications?)(?: [a-z]+){0,2}\s*:')
 _CREDENTIAL = re.compile(r'\b(?:certification|certifie|certificat|habilitation|attestation|diplome|obtenu|titulaire)e?s?\b')
@@ -126,7 +152,7 @@ def _literal(value):
     return re.compile(r'(?<!\w)' + r"[ \t._'-]+".join(map(re.escape, parts)) + r'(?!\w)')
 
 
-def _find_cv(term, cv, credential, qualifier, role):
+def _find_cv(term, cv, credential, qualifier, experience):
     pattern = _literal(term)
     fallback = None
     learning = False
@@ -134,9 +160,10 @@ def _find_cv(term, cv, credential, qualifier, role):
     skills_list = False
     for line in cv.splitlines():
         folded = _fold(line)
+        inline = _INLINE_CV_SKILLS.match(folded)
         if _LEARNING_HEADING.search(folded):
             learning, certified, skills_list = True, False, False
-        elif _SKILLS_HEADING.fullmatch(folded) or _INLINE_CV_SKILLS.match(folded):
+        elif _SKILLS_HEADING.fullmatch(folded) or inline:
             learning, skills_list = False, True
             certified = folded.startswith('certification')
         elif _CV_HEADING.search(folded) or folded.rstrip(':') in (
@@ -165,10 +192,21 @@ def _find_cv(term, cv, credential, qualifier, role):
                 reason = 'Le CV mentionne ce domaine, mais le justificatif demandé reste à vérifier.'
             elif qualifier and not re.search(rf'(?<!\w){re.escape(qualifier)}(?!\w)', context):
                 reason = 'Le CV mentionne ce terme. La condition de niveau, de version ou de durée reste à vérifier.'
-            elif role:
-                if not _ROLE_PRACTICE.search(before) or _INCIDENTAL.search(before):
+            elif _INCIDENTAL.search(before):
+                reason = 'Le passage décrit une observation ou une consultation. La pratique personnelle reste à vérifier.'
+            elif experience == 'sector':
+                if not _SECTOR_PRACTICE.search(before):
+                    reason = 'Le secteur est cité. Vérifiez que le passage décrit une expérience personnelle dans ce secteur.'
+            elif experience:
+                if not _ROLE_PRACTICE.search(before):
                     reason = 'L’intitulé figure dans le CV. Vérifiez que le passage décrit une expérience à ce poste.'
-            elif _INCIDENTAL.search(before) or not (
+                elif experience == 'established' and (
+                    _LIMITED_EXPERIENCE.search(context) or not _SENIORITY_EVIDENCE.search(context)
+                ):
+                    reason = 'Le poste est attesté. Le niveau d’expérience demandé reste à vérifier.'
+            elif _fold(term) == 'synthese' and _OTHER_SYNTHESIS.match(after):
+                reason = 'Le mot « synthèse » désigne ici une technique. La capacité de synthèse reste à vérifier.'
+            elif not (
                 _CLAIMED_PRACTICE.search(before) or _CREDENTIAL.search(context) or _DELIVERABLE.search(before)
                 or (_PERSONAL_ACTION.search(before) and _DELIVERY.search(before))
                 or (skills_list and len(folded.split()) <= 12 and not _OTHER_ACTOR.search(context))
@@ -178,6 +216,9 @@ def _find_cv(term, cv, credential, qualifier, role):
             if reason is None:
                 return 'matched', evidence, 'Le terme de l’offre apparaît explicitement dans le CV.'
             fallback = ('uncertain', evidence, reason)
+        if inline:
+            # Une liste introduite et renseignée sur la même ligne ne couvre pas le récit suivant.
+            skills_list = certified = False
     return fallback or ('missing', None, 'Le terme explicite de l’offre n’a pas été repéré dans le CV.')
 
 
@@ -191,8 +232,16 @@ def _candidate(part):
         if prefix := pattern.match(folded[start:]):
             start += prefix.end()
             explicit = True
-    role = _ROLE_PREFIX.match(folded[start:])
-    if prefix := (role or _EXPLICIT_NOUN.match(folded[start:]) or _PREFIX.match(folded[start:])):
+    experience = None
+    if role := _ROLE_PREFIX.match(folded[start:]):
+        experience = 'established' if _ESTABLISHED.search(role.group()) else 'role'
+        prefix = role
+    elif sector := _SECTOR_PREFIX.match(folded[start:]):
+        experience = 'sector'
+        prefix = sector
+    else:
+        prefix = _EXPLICIT_NOUN.match(folded[start:]) or _PREFIX.match(folded[start:])
+    if prefix:
         start += prefix.end()
         explicit = True
     if punctuation := re.match(r"(?:\s*[:–—-]\s*|\s+)", folded[start:]):
@@ -212,7 +261,7 @@ def _candidate(part):
             or _RATE_REQUEST.search(folded_term)
             or _STOP_WORDS.intersection(words) or _FOLLOWING_PROSE.search(folded_term)):
         return None
-    return term, explicit, qualifier.group() if qualifier else None, bool(role)
+    return term, explicit, qualifier.group() if qualifier else None, experience
 
 
 def _technical_name(term):
@@ -228,7 +277,7 @@ def _short_label(term):
 def _unstructured_exigence(folded, parts, known):
     if _CONTEXTUAL_PROSE.search(folded):
         return False
-    if any(pattern.match(folded) for pattern in (_SKILL_INTRO, _ROLE_PREFIX, _EXPLICIT_NOUN, _TECH_LIST_INTRO)):
+    if any(pattern.match(folded) for pattern in (_SKILL_INTRO, _ROLE_PREFIX, _SECTOR_PREFIX, _EXPLICIT_NOUN, _TECH_LIST_INTRO)):
         return True
     if len(parts) < 2 or any(candidate is None or not _short_label(candidate[0]) for candidate in parts):
         return False
@@ -236,12 +285,9 @@ def _unstructured_exigence(folded, parts, known):
     return any(_technical_name(candidate[0]) or _identifier(candidate[0]) in known for candidate in parts)
 
 
-def find_open_requirements(sections, cv, requirements):
+def find_open_requirements(sections, cv, known_terms):
     """Ajoute les termes libres assez explicites pour être vérifiables dans l'offre."""
-    known = {
-        _identifier(term) for item in requirements
-        for term in (item['offer_evidence']['term'], item['name'])
-    } - {''}
+    known = {_identifier(term) for term in known_terms} - {''}
     detected = {}
     for section in sections:
         kind = section['kind']
@@ -270,7 +316,7 @@ def find_open_requirements(sections, cv, requirements):
                 for part, candidate in zip(parts, candidates):
                     if not candidate:
                         continue
-                    term, prefixed, qualifier, role = candidate
+                    term, prefixed, qualifier, experience = candidate
                     identifier = _identifier(term)
                     # Une forme déjà reconnue garde son identifiant canonique et son contexte.
                     padded = f'_{identifier}_'
@@ -291,7 +337,7 @@ def find_open_requirements(sections, cv, requirements):
                     if previous and previous['weight'] >= _WEIGHTS[priority]:
                         continue
                     credential = bool(_CREDENTIAL.search(part_folded))
-                    status, cv_evidence, reason = _find_cv(term, cv, credential, qualifier, role)
+                    status, cv_evidence, reason = _find_cv(term, cv, credential, qualifier, experience)
                     detected[identifier] = {
                         'id': identifier, 'name': term, 'category': 'Hors catalogue',
                         'priority': priority, 'weight': _WEIGHTS[priority], 'status': status,

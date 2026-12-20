@@ -99,7 +99,15 @@ _DASHES = str.maketrans("’‘‐‑‒–—−", "''------")
 _NON_ASCII = re.compile(r"[^\x00-\x7f]")
 _ALIAS_SPACES = re.compile(r"[\s-]+")
 _BREAK = re.compile(r"\n|[.!?;](?=\s|$)|\b(?:mais|tandis que|alors que|en revanche|cependant|toutefois)\b")
-_JOIN = re.compile(r"(?:[\s,/&+•-]|\b(?:et|ou|ni|ainsi que)\b)+")
+_CONTINUED_ACTION = re.compile(
+    r"^\s*,?\s*(?:et|ou|ni|puis)\s+(?:(?:de |d')?(?:utilis|document|trait|pilot|control|developp|"
+    r"assur|configur|cre|realis|analys|collabor|travaill|ger|suiv)(?:e|er|i|re|ent|ait|aient)|"
+    r"(?:de |d')?(?:construit|construire|concu|concevoir|fait|faire))\b"
+)
+_JOIN = re.compile(
+    r"(?:[\s/&+•-]|(?:,|\b(?:et|ou|ni|ainsi que)\b)"
+    r"(?: (?:de|du|des|avec|sur|en|a)\b)?(?: (?:la|le|les)\b| [dl]')?)+"
+)
 _REQUIRED = re.compile(
     r"\b(?:obligatoire|imperative?|indispensable|exigee?|necessaire|requise?)s?\b"
     r"|\bau (?:moins|minimum)\b|\bminimum requis\b"
@@ -121,21 +129,25 @@ _NEGATED_BEFORE = re.compile(
     r"(?:utiliser|pratiquer|configurer|administrer|installer|deployer|travailler|programmer)"
     r"(?:\s+(?:avec|sur|en))?\s*$"
     r"|\b(?:aucune?|sans|pas de|pas d')\s*"
-    r"(?:(?:experience|pratique|connaissances?|maitrise|formation|usage)\s+)?"
-    r"(?:(?:en|de|du|sur|avec|dans)\s+|d')?$"
-    r"|\b(?:jamais|pas(?: encore)?|sans avoir)\s+"
-    r"(?:utilise|pratique|appris|etudie|travaille|administre|deploye|installe|configure|manipule|gere|developpe)"
-    r"(?:\s+(?:avec|sur|en))?\s*$"
-    r"|\b(?:ne |n')\s*(?:connais|connait|maitrise|pratique|utilise|possede|sais|ai)\b"
-    r".{0,22}\b(?:pas|jamais)\s*(?:encore\s+)?$"
-    r"|\bni(?:\s+(?:sur|en|avec|dans|a|pour))?\s*$"
+    r"(?:(?:experience|pratique|competences?|connaissances?|maitrise|formation|usage)\s+)?"
+    r"(?:(?:en|de|du|sur|avec|dans)\s+|d')?(?:(?:la|le|les)\s+|l')?$"
+    r"|\b(?:jamais|pas(?: encore)?|sans avoir|ni)\s+"
+    r"(?:utilise|pratique|appris|etudie|travaille|administre|deploye|installe|configure|manipule|gere|developpe|"
+    r"assure|fait|realise|construit|concu|cree|produit|pilote|suivi|documente|controle|maitrise|traite|"
+    r"elabore|entraine|mis en place|mis en oeuvre|teste|employe|exploite|applique|valide|"
+    r"participe a (?:la |l')?(?:construction|creation|conception|mise en place))\s+"
+    r"(?:(?:avec|sur|en|dans|de|du|des)\s+|d')?(?:(?:la|le|les|une?|des)\s+|l')?$"
+    r"|\b(?:ne |n')\s*(?:connais|connait|maitrise|pratique|utilise|possede|sais|ai|avais)\b"
+    r".{0,22}\b(?:pas|jamais)\s+(?:encore\s+)?(?:(?:la|le|les|une?|des)\s+|l')?$"
+    r"|\b(?:sans|jamais|pas)\s+avoir\s+$"
+    r"|\bni\s+(?:(?:sur|en|avec|dans|a|pour|de|du|des)\s+|d')?(?:(?:la|le|les)\s+|l')?$"
 )
 _NEGATED_AFTER = re.compile(
     r"^\W*(?:sans\s+(?:que\s+(?:je|j'y)\s+sois\s+intervenue?\b|(?:y\s+)?(?:participer|intervenir)\b)|"
     r"(?:non|pas)\s+(?:encore\s+)?(?:maitris|pratiqu|utilis|connu|acquis)|"
     r"jamais\s+(?:pratiqu|utilis)|inconnu|(?:que\s+je\s+)?n[' ](?:ai|est)\s+"
     r"(?:jamais|pas(?:\s+encore)?)\s+(?:utilis|pratiqu|connu|maitris|appris|"
-    r"administr|deploy|install|configur|manipul|ger|developp))"
+    r"administr|deploy|install|configur|manipul|ger|developp|assur|fait|construit|realise|documente))"
 )
 _GROUP_NEGATED_AFTER = re.compile(
     r"^\W*(?:(?:non|pas|jamais)\s+(?:encore\s+)?(?:maitrises|pratiques|utilises|connus|acquis)|inconnus)\b"
@@ -155,39 +167,49 @@ _CV_INTENTION = re.compile(
     r"(?:(?:d'|de\s+|un\s+|une\s+|du\s+))?(?:stage|alternance|emploi|poste|mission)\b.{0,60}$"
 )
 _PLANNED_ACTIVITY = re.compile(
-    r"\b(?:je\s+|j')(?:prevois|projette|envisage|compte|souhaite|vais)\s+"
+    r"\b(?:je\s+|j')(?:prevois|projette|envisage|compte|souhaite|souhaiterais|voudrais|aimerais|vais)\s+"
     r"(?:de\s+|d')?(?:apprendre|etudier|me former|m'initier|suivre|prendre|"
-    r"creer|developper|realiser|utiliser|travailler)\b.{0,70}$"
+    r"creer|developper|realiser|utiliser|travailler|collaborer|assurer|faire|pratiquer|construire|"
+    r"analyser|piloter|maitriser|documenter|concevoir|participer|traiter|transformer|detecter|"
+    r"reperer|corriger|identifier|rechercher|controler)\b.{0,70}$"
 )
 _TRAINING_CONTINUATION = re.compile(
     r"^\s*(?:d'|de\s+)(?:apprendre|me former|m'initier|suivre (?:des cours|une formation))\b.{0,55}$"
 )
 _EXTERNAL_PRACTICE = re.compile(
     r"\b(?:l'equipe|le siege|(?:mon|notre|leur|une(?: autre)?|les autres)\s+equipes?|"
-    r"(?:mes|nos|les)\s+collegues|(?:mon|notre|le)\s+(?:tuteur|prestataire|binome|collegue))"
+    r"(?:mes|nos|les)\s+collegues|(?:mon|ma|notre|le|la|une?)\s+"
+    r"(?:tuteur|tutrice|prestataire|binome|collegue|manager|responsable|dpo|partenaire))"
     r"(?:\s+(?:de\s+|du\s+|d')[a-z]+)?(?:,?\s+qui)?(?:\s+(?:a|ont|avait|avaient))?\s+"
-    r"(?:utilis(?:e|ent|ait|aient|ant)|travaill(?:e|ent|ait|aient|ant)\s+(?:sur|avec)|"
-    r"maitris(?:e|ent|ait|aient|ant)|developp(?:e|ent|ait|aient|ant)\s+avec|"
+    r"(?:(?:utilis|pratiqu|travaill|collabor|maitris|developp|assur|realis|pilot|document|control|ger|deploy|"
+    r"mainten|administr|configur|trait|transform|detect|reper|corrig|identifi|recherch|analys)(?:e|ent|ait|aient|ant)|"
+    r"suiv(?:i|ait|aient|ent|ant)|suit|fait|font|faisai(?:t|ent)|construi(?:t|sent|sait|saient)|"
     r"(?:prend|prennent|prenait|prenaient|pris)\s+en\s+charge|"
-    r"s'occup(?:e|ent|ait|aient|ant)\s+(?:de|du|des)|"
-    r"assur(?:e|ent|ait|aient|ant)\s+(?:(?:seule?s?)\s+)?"
-    r"(?:la\s+(?:configuration|maintenance)|le\s+deploiement|l'administration)|"
-    r"(?:ger|deploy|mainten|administr|configur)(?:e|ent|ait|aient|ant))\b.{0,35}$"
+    r"s'occup(?:e|ent|ait|aient|ant)\s+(?:de|du|des))\b(?:(?!\b(?:je\b|j'|nous\b)).){0,35}$"
 )
 _EXTERNAL_AFTER = re.compile(
     r"^\W*(?:(?:est|etait|a ete|ont ete)\s+)?"
-    r"(?:utilise|maintenu|gere|deploye|administre|configure|installe|pris en charge)e?s?\s+"
+    r"(?:utilise|maintenu|gere|deploye|administre|configure|installe|pris en charge|assure|realise|construit|suivi)e?s?\s+"
     r"par\s+(?:l'equipe|(?:mon|notre|le)\s+(?:tuteur|prestataire|binome|collegue)|"
     r"(?:mes|nos|les)\s+collegues)\b"
 )
 _OBSERVATION = re.compile(
-    r"\b(?:j'ai\s+)?(?:observe|observation de|assiste a|regarde|suivi une demonstration)\b.{0,60}$"
+    r"\b(?:observe|observation de|assiste a|regarde|suivi une demonstration|entendu parler|pris connaissance)\b.{0,60}$"
+    r"|\b(?:consulte|lu|recu|visionne)\s+(?:(?:un|une|le|la|les|des)\s+|l')?"
+    r"(?:(?:rapports?|documents?|documentation|articles?|bilans?|presentations?|demonstrations?|videos?|exemples?)\b.{0,45})?$"
+    r"|\b(?:a la |aux |a une )(?:presentations?|demonstrations?)\s+(?:de |du |des |d')(?:la |le |l')?$"
     r"|\b(?:particip(?:e|ais)|assiste)\s+(?:aux|a (?:la|une))\s+(?:reunions?|presentations?|demonstrations?)\s*$"
+)
+_COMMUNICATION_PROTOCOL = re.compile(r"\b(?:protocoles?|bus|ports?|liaisons?)\s+de\s+$")
+_SYSTEM_COMMUNICATION = re.compile(
+    r"^\s+(?:entre\s+(?:(?:les|des|deux)\s+)?(?:serveurs?|machines?|applications?|systemes?|processus)|"
+    r"inter[- ]?(?:processus|machines?|serveurs?)|client[- ]serveur|serie|tcp|udp)\b"
 )
 _CREDENTIAL_PENDING_BEFORE = re.compile(r"\b(?:preparation|prepare|prepare actuellement|objectif)\b.{0,55}$")
 _CREDENTIAL_PENDING_AFTER = re.compile(r"^\W*(?:expiree?s?|perimee?s?|non renouvelee?s?|visee?s?)\b")
 _LANGUAGE_PROOF = re.compile(r"\b(?:certifi(?:e|ee|cation|cat)|attestation|justificatif|test officiel)\b")
 _TABLEAU_NON_TOOL = re.compile(r"\s+(?:de|des|du|recapitulatif|comparatif|croise|mensuel|statistique|general)\b")
+_AB_INITIO_NON_TOOL = re.compile(r"\b(?:calculs?|methodes?|simulations?|modelisations?)\s+$")
 _CV_HEADINGS = re.compile(
     r"^(?:competences(?: techniques| transversales)?|experiences?(?: professionnelles?)?|"
     r"formations?|langues?|certifications?|(?:projets?|realisations?)(?: personnels?)?|"
@@ -343,6 +365,7 @@ class _Mention:
     last_in_group: bool
     learning_section: str | None
     method: str
+    inherited_issue: str | None = None
 
     @property
     def evidence(self) -> dict[str, str]:
@@ -447,6 +470,8 @@ def _find_matches(text: str, folded: str, offsets: Sequence[int]) -> list[_Hit]:
         following = folded[end:end + 35]
         if identifier == "tableau" and key == "tableau" and _TABLEAU_NON_TOOL.match(following):
             continue
+        if identifier == "ab_initio" and _AB_INITIO_NON_TOOL.search(folded[max(0, start - 24):start]):
+            continue
         if term == "C" and re.match(r"['-]\w", following):
             continue
         if term == "R" and re.match(r"\s*&\s*d\b", following):
@@ -480,7 +505,7 @@ def _mention_groups(clause: str, matches: list[_Hit]) -> list[list[_Hit]]:
     return groups
 
 
-def _extract(text: str, learning: str | None = None) -> list[_Mention]:
+def _extract(text: str, learning: str | None = None, *, for_cv: bool = False) -> list[_Mention]:
     folded, offsets = _fold_with_offsets(text)
     mentions = []
     matches = _find_matches(text, folded, offsets)
@@ -506,6 +531,11 @@ def _extract(text: str, learning: str | None = None) -> list[_Mention]:
             scope_after = folded[group[-1].end:next_start]
             group_before = _ITEM_BREAK.split(scope_before)[-1]
             group_after = _ITEM_BREAK.split(scope_after)[0]
+            # Deux actions qui partagent un sujet partagent aussi son intention ou sa négation.
+            # Un nouveau sujet (« et j’ai … ») ou une nouvelle phrase arrête la propagation.
+            inherited_issue = None
+            if for_cv and group_index and _CONTINUED_ACTION.match(scope_before):
+                inherited_issue = _action_issue(mentions[-1])
             for position, (start, end, identifier, term, method) in enumerate(group):
                 last_in_group = position == len(group) - 1
                 before = group_before if position == 0 else ""
@@ -515,14 +545,34 @@ def _extract(text: str, learning: str | None = None) -> list[_Mention]:
                     _source_excerpt(text, offsets, start, end, left, right),
                     before[-100:], after[:100], group_before[-100:], group_after[:100],
                     scope_before[-100:], scope_after[:100], last_in_group,
-                    learning, method,
+                    learning, method, inherited_issue,
                 ))
         index = last_index
     return mentions
 
 
+def _action_issue(mention: _Mention) -> str | None:
+    if mention.inherited_issue:
+        return mention.inherited_issue
+    if _NEGATED_BEFORE.search(mention.group_before):
+        return "Le passage du CV indique une absence ou un manque de pratique."
+    # Une paraphrase comme « travailler en équipe » inclut le verbe de la proposition.
+    verb = _fold(mention.term.split()[0]) if mention.method == "paraphrase" else ""
+    if _PLANNED_ACTIVITY.search(mention.group_before + verb) or _TRAINING_CONTINUATION.match(mention.group_before):
+        return "Le passage décrit une activité prévue. Sa réalisation reste à préciser."
+    if _CV_INTENTION.search(mention.group_before):
+        return "Le passage décrit une recherche de poste. La pratique de cette compétence reste à préciser."
+    if _EXTERNAL_PRACTICE.search(mention.scope_before + verb):
+        return "Le passage attribue l’usage à une équipe ou à un tiers. Votre pratique personnelle reste à préciser."
+    if _OBSERVATION.search(mention.group_before):
+        return "Le passage décrit une observation. La mise en pratique personnelle reste à préciser."
+    return None
+
+
 def _cv_state(mention: _Mention) -> str | None:
-    if (_NEGATED_BEFORE.search(mention.group_before) or _GROUP_NEGATED_AFTER.search(mention.scope_after)
+    if issue := _action_issue(mention):
+        return issue
+    if (_GROUP_NEGATED_AFTER.search(mention.scope_after)
             or (mention.last_in_group and _NEGATED_AFTER.search(mention.scope_after))):
         return "Le passage du CV indique une absence ou un manque de pratique."
     if mention.learning_section:
@@ -534,14 +584,12 @@ def _cv_state(mention: _Mention) -> str | None:
         return "Le passage indique un justificatif en préparation, visé ou arrivé à expiration."
     if _LEARNING_BEFORE.search(mention.group_before) or _LEARNING_AFTER.search(mention.group_after):
         return "Le passage du CV indique des notions ou un apprentissage en cours."
-    if _PLANNED_ACTIVITY.search(mention.group_before) or _TRAINING_CONTINUATION.match(mention.group_before):
-        return "Le passage décrit une activité prévue. Sa réalisation reste à préciser."
-    if _CV_INTENTION.search(mention.group_before):
-        return "Le passage décrit une recherche de poste. La pratique de cette compétence reste à préciser."
-    if _EXTERNAL_PRACTICE.search(mention.scope_before) or _EXTERNAL_AFTER.search(mention.scope_after):
+    if _EXTERNAL_AFTER.search(mention.scope_after):
         return "Le passage attribue l’usage à une équipe ou à un tiers. Votre pratique personnelle reste à préciser."
-    if _OBSERVATION.search(mention.group_before):
-        return "Le passage décrit une observation. La mise en pratique personnelle reste à préciser."
+    if mention.identifier == "communication" and (
+        _COMMUNICATION_PROTOCOL.search(mention.before) or _SYSTEM_COMMUNICATION.match(mention.after)
+    ):
+        return "Le passage évoque une communication technique. Les échanges avec des personnes restent à préciser."
     if mention.method == "spelling":
         return "La graphie du CV est proche du terme de référence. Vérifiez qu’il s’agit de la même compétence."
     return None
@@ -730,6 +778,14 @@ def _resolve_choices(clause: str, branches: list[str], kind: str, cv: str,
     priority = _choice_priority(clause, kind)
     if priority is None:
         return None
+    # Une partie peut emprunter un nom à l'autre (« modèles descriptifs ou
+    # prédictifs »). Relire ensemble ces deux options sans inventer d'extrait.
+    if len(branches) == 2 and re.search(r"\b(?:descriptifs?|predictifs?|analyse|traitement) ou ", _fold(clause)):
+        pair = _extract(clause)
+        if (len(pair) == 2 and any(item.method == "paraphrase" for item in pair)
+                and all(item.term in branch for item, branch in zip(pair, branches))
+                and not _CHOICE_COMPOUND.search(pair[0].scope_before) and _known_choice_tail(pair[1].scope_after)):
+            return [_compare_known(item, priority, cv_mentions) for item in pair]
     options = []
     for branch in branches:
         mentions = _extract(branch)
@@ -803,7 +859,7 @@ def build_recommendations(requirements: list[dict]) -> list[dict]:
 def _extract_cv(cv: str) -> tuple[dict[str, list[_Mention]], list[dict]]:
     cv_mentions: dict[str, list[_Mention]] = {}
     for block, learning in _cv_blocks(cv):
-        for mention in _extract(block, learning):
+        for mention in _extract(block, learning, for_cv=True):
             cv_mentions.setdefault(mention.identifier, []).append(mention)
 
     cv_skills = []
@@ -822,6 +878,7 @@ def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: l
                    offer: str, excluded: list[str] | None = None) -> dict:
     sections = _offer_sections(prepare_text(offer))
     selected: dict[str, tuple[str, _Mention]] = {}
+    known_terms = set()
     grouped: dict[str, dict] = {}
     ordinary_sections = []
     for section in sections:
@@ -851,6 +908,10 @@ def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: l
         for mention in _extract(ordinary_text):
             if english and mention.method != "literal":
                 continue
+            # Conserver aussi les autres graphies rencontrées dans l'offre. Seule la
+            # mention la plus contraignante sera affichée, mais aucune variante ne
+            # doit revenir comme deuxième exigence hors catalogue.
+            known_terms.update((mention.term, _CATALOG[mention.identifier]["name"]))
             priority = _priority(mention, kind)
             if priority is None:
                 continue
@@ -861,7 +922,7 @@ def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: l
                 selected[mention.identifier] = (priority, mention)
 
     known_requirements = [_compare_known(mention, priority, cv_mentions) for priority, mention in selected.values()]
-    open_requirements = find_open_requirements(ordinary_sections, cv, known_requirements)
+    open_requirements = find_open_requirements(ordinary_sections, cv, known_terms)
     cv_identifiers = set(cv_mentions)
     cv_skills = [{**skill, 'evidence': skill['evidence'].copy()} for skill in cv_skills]
     options = [item for choice in grouped.values() for item in choice["alternatives"]]
