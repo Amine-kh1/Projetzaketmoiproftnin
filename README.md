@@ -1,10 +1,10 @@
-# SkillMatch IA 6.3.0
+# SkillMatch IA 6.3.1
 
 **Recherchez des annonces publiées, puis comparez-les à votre CV.**
 
 SkillMatch IA interroge en ligne un fournisseur d’annonces et analyse le CV sur l’ordinateur du candidat. Les annonces comportent leur source et un lien lorsque le fournisseur en fournit un. Le bilan s’appuie sur les exigences de la description et les extraits du CV.
 
-La version 6.3 étend la reconnaissance des compétences en comptabilité, logistique, marketing digital et développement Java. Elle distingue mieux les diplômes obtenus des formations en projet, et les missions personnelles des tâches réalisées par des tiers. Les suggestions de MiniLM aident à relire le CV et ne donnent aucun point.
+La version 6.3.1 améliore la comparaison des profils partiels en ressources humaines, support informatique, dessin technique et contrôle de gestion. Quand un minimum est indiqué, un diplôme de niveau supérieur peut satisfaire ce seuil. La spécialité et les équivalences de poste restent à vérifier. Les suggestions de MiniLM aident à relire le CV et ne donnent aucun point.
 
 ## Démarrer
 

@@ -14,6 +14,55 @@ def _action_object(action: str, target: str) -> str:
 
 
 _CONCEPTS = {
+    "communication": (
+        r"\b(?:bon|excellent) relationnel\b",
+    ),
+    "gestion_formations": (
+        _action_object(r"(?:organis|planifi|ger)(?:er|e|ais|ons|ent)", r"formations?(?: du personnel| des salaries)?"),
+    ),
+    "contrats_travail": (
+        _action_object(r"(?:prepar|redig|ger)(?:er|e|ais|ons|ent)|suivi|suivre", r"contrats? de travail"),
+    ),
+    "gestion_incidents": (
+        _action_object(r"(?:trait|ger|diagnostiqu)(?:er|e|ais|ons|ent)|resoudre|resolu", r"incidents?"),
+    ),
+    "documentation_interventions": (
+        _action_object(r"document(?:er|e|ais|ons|ent)", r"(?:interventions?|procedures?)"),
+    ),
+    "reporting": (
+        r"\b(?:rendre compte|rendu compte) de l'activite\b",
+    ),
+    "resolution_problemes": (
+        _action_object(r"resoudre|resolu|resolv(?:ais|ons|ent)", r"problemes?"),
+    ),
+    "documentation_technique": (
+        r"\bdocuments? techniques?\b",
+    ),
+    "analyse_ecarts": (
+        _action_object(r"analys(?:er|e|ais|ons|ent)|expliqu(?:er|e|ais|ons|ent)", r"ecarts?"),
+        r"\banalys(?:er|e|ons) (?:les resultats, )?les couts et les ecarts\b",
+    ),
+    "suivi_productivite": (
+        _action_object(r"suivre|suivi|mesurer|mesure|analyser|analyse", r"productivite"),
+    ),
+    "objectifs_commerciaux": (
+        _action_object(r"suivre|suivi|pilot(?:er|e)", r"objectifs commerciaux"),
+        r"\bobjectifs commerciaux(?= (?:atteints|suivis|mesures)\b)",
+    ),
+    "rentabilite": (
+        _action_object(r"suivre|suivi|analys(?:er|e)|evalu(?:er|e)", r"rentabilite"),
+    ),
+    "previsions_financieres": (
+        r"\bprevisions(?= et (?:les |des )?plans? a moyen terme\b)",
+        r"\bprevisions(?= (?:de tresorerie|de chiffre d'affaires|de depenses)\b)",
+    ),
+    "parametrage_erp": (
+        r"\bparametrage (?:des? |d')[^.;!?\n]{1,65} (?:sur|dans|via) (?:un |l')?erp\b",
+    ),
+    "tableaux_bord": (
+        _action_object(r"(?:elabor|produis|cre|concev|prepar)(?:er|e|ais|ons|ent)|produire|produit|concu|concevoir|mettre en place|mis en place",
+                       r"tableaux? de bord"),
+    ),
     "organisation": (
         r"\borganisation(?=(?:,| et) (?:rigueur|discretion|autonomie|polyvalence|reactivite)\b)",
     ),
@@ -38,6 +87,7 @@ _CONCEPTS = {
                        r"(?:encaissements?|paiements?|reglements?)(?! (?:interieurs?|internes?|sportifs?|de securite))"),
     ),
     "cloture_comptable": (
+        r"\bclotures? (?:mensuelles?|annuelles?|trimestrielles?)\b",
         _action_object(r"clotur(?:er|e|ais|ait|ons)", r"(?:comptes|exercice comptable)"),
     ),
     "archivage_comptable": (
@@ -104,6 +154,7 @@ _CONCEPTS = {
                        r"ecritures?\s+comptables?"),
     ),
     "travail_equipe": (
+        r"\bprojet(?: universitaire| professionnel)? en binome\b",
         r"\b(?:travaill(?:er|ees?|es?|ent)|collabor(?:er|ees?|es?|ent)|collaboration)\s+"
         r"(?:en\s+(?:equipe|binome)|avec\s+(?:une|des|les)\s+equipes?)\b",
     ),
@@ -144,6 +195,9 @@ _MODEL_PAIR = re.compile(
     r"predictifs? (?:et|ou) (?P<descriptif>descriptifs?))\b"
 )
 _TEST_PAIR = re.compile(r"\btests? unitaires? et (d'integration)\b")
+_FOLLOWED_OBJECTIVES = re.compile(
+    r"\b(?:suivre|suivi|pilot(?:er|e)) [^.;!?\n]{1,55} et (?:les |des )?(objectifs commerciaux)\b"
+)
 
 
 def concept_spans(folded: str):
@@ -158,6 +212,8 @@ def concept_spans(folded: str):
         yield match.start(adjective), match.end(adjective), f"modeles_{adjective}s"
     for match in _TEST_PAIR.finditer(folded):
         yield match.start(1), match.end(1), "tests_integration"
+    for match in _FOLLOWED_OBJECTIVES.finditer(folded):
+        yield match.start(1), match.end(1), "objectifs_commerciaux"
 
 
 def _deletions(word: str):

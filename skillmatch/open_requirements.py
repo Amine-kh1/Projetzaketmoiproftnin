@@ -8,7 +8,10 @@ _WEIGHTS = {'required': 3, 'standard': 2, 'preferred': 1}
 _REQUIRED = re.compile(r'\b(?:exige|requis|obligatoire|indispensable|imperatif|necessaire)e?s?\b')
 _PREFERRED = re.compile(r'\b(?:apprecie|souhaite|facultatif|optionnel|un plus|un atout|bonus)e?s?\b')
 _WAIVED = re.compile(r"\b(?:aucun|aucune|aucuns|aucunes|sans obligation|pas besoin|non (?:requis|exige|obligatoire)|n'est pas|n’est pas)\b")
-_QUALIFIER = re.compile(r'\b(?:[abc][12]|\d+(?:[,.]\d+)?\s*(?:ans?|annees?|mois)|(?:niveau|version)\s+[\w.]+)\b')
+_QUALIFIER = re.compile(
+    r'\b(?:[abc][12]|(?:\d+(?:[,.]\d+)?\s*(?:a|[-–])\s*)?\d+(?:[,.]\d+)?\s*(?:ans?|annees?|mois)'
+    r'|(?:niveau|version)\s+[\w.]+)\b'
+)
 _QUALIFIER_PREFIX = re.compile(r"^(?:au moins\s+)?\d+(?:[,.]\d+)?\s*(?:ans?|annees?|mois)\s+(?:d'|de\s+)?")
 _SEPARATORS = re.compile(r'\s*(?:(?<!\d),|,(?!\d)|[;•·▪◦|]|\bet\b|\bou\b|\bainsi que\b|\s/\s)\s*', re.IGNORECASE)
 _CLAUSES = re.compile(r'[!?;]|\.(?=\s|$)|\b(?:tandis que|alors que)\b', re.IGNORECASE)

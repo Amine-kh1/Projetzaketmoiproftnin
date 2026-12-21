@@ -143,6 +143,7 @@ _NEGATED_BEFORE = re.compile(
     r"assure|fait|realise|construit|concu|cree|produit|pilote|suivi|documente|controle|maitrise|traite|"
     r"elabore|entraine|mis en place|mis en oeuvre|teste|employe|exploite|applique|valide|"
     r"saisi|enregistre|effectue|verifie|archive|classe|assiste a|encadre|supervise|redige|negocie|"
+    r"dessine|modelise|prepare|parametre|analyse|resolu|organise|participe (?:a|aux|au)|"
     r"participe a (?:la |l')?(?:construction|creation|conception|mise en place))\s+"
     r"(?:(?:avec|sur|en|dans|de|du|des)\s+|d')?(?:(?:la|le|les|une?|des)\s+|l')?$"
     r"|\b(?:ne |n')\s*(?:connais|connait|maitrise|pratique|utilise|possede|sais|ai|avais)\b"
@@ -226,6 +227,10 @@ _OBSERVATION = re.compile(
     r"|\b(?:particip(?:e|ais)|assiste)\s+(?:aux|a (?:la|une))\s+(?:reunions?|presentations?|demonstrations?)\s*$"
 )
 _COMMUNICATION_PROTOCOL = re.compile(r"\b(?:protocoles?|bus|ports?|liaisons?)\s+de\s+$")
+_PERSONAL_RECIPIENT = re.compile(
+    r"\b(?:beneficie|victime|subi|consulte|convoque|suivi par|pris rendez-vous|rendu chez)"
+    r"\b.{0,35}$"
+)
 _SYSTEM_COMMUNICATION = re.compile(
     r"^\s+(?:entre\s+(?:(?:les|des|deux)\s+)?(?:serveurs?|machines?|applications?|systemes?|processus)|"
     r"inter[- ]?(?:processus|machines?|serveurs?)|client[- ]serveur|serie|tcp|udp)\b"
@@ -645,7 +650,7 @@ def _cv_state(mention: _Mention) -> str | None:
         return f"La mention apparaît dans la rubrique « {mention.learning_section} » du CV."
     category = _CATALOG[mention.identifier]["category"]
     if category in {"Diplôme", "Certification"} and qualifications.diploma_pending(
-        mention.group_before, mention.group_after
+        mention.group_before, mention.group_after, _fold(mention.term), _fold(mention.excerpt)
     ):
         return "Le passage ne confirme pas l’obtention personnelle du titre."
     if category in {"Diplôme", "Certification", "Langue"} and (
@@ -656,6 +661,11 @@ def _cv_state(mention: _Mention) -> str | None:
         return "Le passage du CV indique des notions ou un apprentissage en cours."
     if _EXTERNAL_AFTER.search(mention.scope_after):
         return "Le passage attribue l’usage à une équipe ou à un tiers. Votre pratique personnelle reste à préciser."
+    if mention.identifier in {"accidents_travail", "medecine_travail"} and _PERSONAL_RECIPIENT.search(mention.before):
+        return "La gestion administrative de ces dossiers reste à confirmer."
+    if (mention.identifier == "gestion_formations" and _fold(mention.term).startswith("suivi ")
+            and re.search(r"\b(?:j'ai|j'avais|nous avons|avoir)\s+$", mention.before)):
+        return "Le passage indique une participation à une formation. Son organisation reste à confirmer."
     if mention.identifier == "communication" and (
         _COMMUNICATION_PROTOCOL.search(mention.before) or _SYSTEM_COMMUNICATION.match(mention.after)
     ):
@@ -688,6 +698,8 @@ def _language_level(mention: _Mention) -> str | None:
         return plural[1][:-1]
     if level := _LEVEL.search(near):
         return f"{level[1].upper()}{level[2]}"
+    if re.match(r"^\s*:?\s*(?:niveau\s+)?technique\b", mention.after):
+        return "technique"
     if descriptor := _DESCRIPTOR.search(near):
         value = descriptor[0].replace("langue ", "")
         return {"courante": "courant", "professionnelle": "professionnel",
@@ -748,7 +760,7 @@ def _readable_duration(duration: _Experience) -> str:
     return f"{prefix}{months:g} mois".replace(".", ",")
 
 
-def _general_experience(sections, selected, cv_mentions):
+def _general_experience(sections, selected, cv_mentions, study_fields):
     """Une durée isolée nécessite une activité documentée en rapport avec cette offre."""
     thresholds = []
     for section in sections:
@@ -765,7 +777,10 @@ def _general_experience(sections, selected, cv_mentions):
     weight, target, line, priority = max(thresholds)
     evidence = None
     best = None
-    for identifier in selected:
+    # Un domaine de formation admis peut situer une expérience, même lorsque
+    # l'offre laisse le choix entre plusieurs disciplines.
+    domains = {m.identifier for field in study_fields for m in _extract(field)}
+    for identifier in dict.fromkeys([*selected, *sorted(domains)]):
         if _CATALOG[identifier]["category"] not in {"Métier", "Technique", "Langage", "Méthode"}:
             continue
         for mention in cv_mentions.get(identifier, []):
@@ -785,6 +800,30 @@ def _general_experience(sections, selected, cv_mentions):
         "priority": priority, "weight": weight, "cv_evidence": evidence,
         "offer_evidence": {"term": line, "excerpt": line, "method": "literal"},
     }
+
+
+def _similar_experience(sections, introduction, cv):
+    for section in sections:
+        for line in section["text"].splitlines():
+            folded = _fold(line)
+            phrase = qualifications.SIMILAR_ROLE.search(folded)
+            if not phrase or _DURATION.search(folded) or _NOT_REQUESTED.search(folded):
+                continue
+            priority = _choice_priority(line, section["kind"])
+            if not priority:
+                continue
+            confirmed = bool(re.search(r"\b(?:confirmee|averee|significative)\b", phrase[0]))
+            matched, evidence = qualifications.held_role(cv, introduction, confirmed, _fold)
+            return {
+                "id": "experience_similaire", "category": "Expérience",
+                "name": "Expérience confirmée à un poste similaire" if confirmed else "Expérience à un poste similaire",
+                "status": "matched" if matched else "uncertain" if evidence else "missing",
+                "reason": ("Le CV indique que vous avez exercé le poste cité dans l’offre." if matched else
+                           "Vérifiez l’intitulé, les responsabilités et le niveau d’expérience demandé."),
+                "priority": priority, "weight": _WEIGHTS[priority], "cv_evidence": evidence,
+                "offer_evidence": {"term": line[phrase.start():phrase.end()], "excerpt": line, "method": "literal"},
+            }
+    return None
 
 
 def _check_mention(cv: _Mention, offer: _Mention, category: str) -> str | None:
@@ -850,6 +889,9 @@ def _compare_known(mention: _Mention, priority: str, cv_mentions: dict[str, list
     if identifier == "formation_superieure":
         mentions = [*mentions, *(m for key, values in cv_mentions.items()
                                   if key.startswith('diplome_') for m in values)]
+    elif item["category"] == "Diplôme":
+        levels = qualifications.higher_bac_levels(identifier, mention.before, mention.scope_after)
+        mentions = [*mentions, *(m for level in levels for m in cv_mentions.get(f"diplome_bac{level}", []))]
     for possible in sorted(mentions, key=lambda value: value.method != "literal"):
         issue = _check_mention(possible, mention, item["category"])
         if not issue:
@@ -999,9 +1041,11 @@ def _extract_cv(cv: str) -> tuple[dict[str, list[_Mention]], list[dict]]:
 
 def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: list[dict],
                    offer: str, excluded: list[str] | None = None) -> dict:
-    sections = _offer_sections(prepare_text(offer))
+    offer = prepare_text(offer)
+    sections = _offer_sections(offer)
     selected: dict[str, tuple[str, _Mention]] = {}
     known_terms = set()
+    study_fields = set()
     grouped: dict[str, dict] = {}
     ordinary_sections = []
     for section in sections:
@@ -1023,7 +1067,7 @@ def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: l
             def resolve(clause, branches):
                 return _resolve_choices(clause, branches, kind, cv, cv_mentions)
 
-            ordinary_text, degrees = qualifications.partition_degrees(ordinary_text, resolve)
+            ordinary_text, degrees = qualifications.partition_degrees(ordinary_text, resolve, study_fields)
             ordinary_text, choices = partition_alternatives(ordinary_text, resolve)
             choices.extend(degrees)
             ordinary_sections.append({**section, "kind": kind, "text": ordinary_text})
@@ -1031,8 +1075,16 @@ def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: l
             prior = grouped.get(choice["id"])
             if prior is None or choice["weight"] > prior["weight"]:
                 grouped[choice["id"]] = choice
-        for mention in _extract(ordinary_text):
+        mentions = _extract(ordinary_text)
+        for index, mention in enumerate(mentions):
             if english and mention.method != "literal":
+                continue
+            # Dans une mission « produire des tableaux de bord avec [outil] »,
+            # garder l'outil avec son extrait sans pondérer deux fois la même tâche.
+            if (mention.identifier == "tableaux_bord" and mention.method == "paraphrase"
+                    and re.fullmatch(r"\s+(?:avec|sous|via|sur)\s+", mention.scope_after)
+                    and index + 1 < len(mentions)
+                    and _CATALOG[mentions[index + 1].identifier]["category"] == "Outil"):
                 continue
             # Conserver aussi les autres graphies rencontrées dans l'offre. Seule la
             # mention la plus contraignante sera affichée, mais aucune variante ne
@@ -1060,8 +1112,10 @@ def _analyze_offer(cv: str, cv_mentions: dict[str, list[_Mention]], cv_skills: l
                 "evidence": item["cv_evidence"], "status": "mentioned" if item["status"] == "matched" else "uncertain",
             })
 
-    if duration := _general_experience(ordinary_sections, selected, cv_mentions):
+    if duration := _general_experience(ordinary_sections, selected, cv_mentions, study_fields):
         known_requirements.append(duration)
+    elif similar := _similar_experience(ordinary_sections, offer[:800], cv):
+        known_requirements.append(similar)
     requirements = []
     excluded_requirements = []
     excluded_ids = set(excluded or ())
